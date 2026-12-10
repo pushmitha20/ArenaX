@@ -174,4 +174,5 @@ it('deduplicates stored summaries and strips unsupported fields before writing',
   expect(await storage.read('1')).toEqual([team]);
   const raw = await AsyncStorage.getItem(favouritesKey('1'));
   expect(raw).not.toContain('must-not-persist');
+  expect(JSON.parse(raw!).teams).toHaveLength(1);
 });

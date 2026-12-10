@@ -56,7 +56,10 @@ export function createFavouritesStorage(
       const snapshot = collectionSchema.safeParse({ version: 1, teams });
       if (!snapshot.success)
         return Promise.reject(new Error('These favourites could not be saved. Please try again.'));
-      const serialized = JSON.stringify(snapshot.data);
+      const serialized = JSON.stringify({
+        ...snapshot.data,
+        teams: [...new Map(snapshot.data.teams.map((team) => [team.id, team])).values()],
+      });
       return serial(ownerId, async () => {
         try {
           await storage.setItem(favouritesKey(ownerId), serialized);
