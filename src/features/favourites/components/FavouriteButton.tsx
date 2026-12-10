@@ -18,6 +18,7 @@ export function FavouriteButton({
       onPress={onPress}
       disabled={disabled}
       accessibilityLabel={`${selected ? 'Remove' : 'Save'} ${teamName} ${selected ? 'from' : 'to'} favourites`}
+      accessibilityHint="Selections last for this session. Persistent favourites arrive in Phase 4."
     />
   );
 }
