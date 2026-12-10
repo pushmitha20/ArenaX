@@ -8,7 +8,11 @@ import {
   validateSession,
 } from '../src/features/auth/store/authThunks';
 import { toggleFavourite } from '../src/features/favourites/store/favouritesSlice';
-import { userDisplayName, userInitials } from '../src/features/auth/userDisplay';
+import {
+  userDisplayName,
+  userDisplayProfile,
+  userInitials,
+} from '../src/features/auth/userDisplay';
 
 const user: AuthUser = {
   id: 1,
@@ -227,6 +231,9 @@ it('uses memory-only browser sessions that disappear in a fresh service', async 
 });
 it('handles missing optional profile fields', () => {
   const minimal = { id: 1, username: 'athlete' };
+  expect(userDisplayProfile(minimal)).toBe(minimal);
+  expect(userDisplayProfile({ ...user, id: 2 })).toEqual({ ...user, id: 2 });
+  expect(userDisplayProfile(null)).toBeNull();
   expect(userDisplayName(minimal)).toBe('athlete');
   expect(userInitials(minimal)).toBe('AT');
   expect(userDisplayName(null)).toBe('ArenaX athlete');

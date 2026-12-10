@@ -17,7 +17,7 @@ import { useAppearance } from '../../settings/hooks/useAppearance';
 import { DiscoveryHero } from '../components/DiscoveryHero';
 import { TeamCard } from '../components/TeamCard';
 import { useAppDispatch, useAppSelector } from '../../../app/store/hooks';
-import { userDisplayName } from '../../auth/userDisplay';
+import { userDisplayName, userDisplayProfile } from '../../auth/userDisplay';
 import { SessionNotice } from '../../auth/components/SessionNotice';
 import { useGetTeamsByLeagueQuery } from '../api/sportsApi';
 import { sportsErrorMessage } from '../api/sportsErrors';
@@ -35,7 +35,8 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
   const t = useAppTheme();
   const dispatch = useAppDispatch();
   const { selectTheme } = useAppearance();
-  const user = useAppSelector((state) => state.auth.user);
+  const account = useAppSelector((state) => state.auth.user);
+  const user = userDisplayProfile(account);
   const favourites = useAppSelector((state) => state.favourites.teams);
   const favouriteStatus = useAppSelector((state) => state.favourites.status);
   const [league, setLeague] = useState(DEFAULT_LEAGUE);
