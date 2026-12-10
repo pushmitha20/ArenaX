@@ -10,7 +10,7 @@ export const preferences = {
   async readTheme(): Promise<ThemeMode> {
     const value = await AsyncStorage.getItem(THEME_KEY);
     const parsed = themeSchema.safeParse(value);
-    return parsed.success ? parsed.data : 'light';
+    return parsed.success ? parsed.data : 'system';
   },
   writeTheme(mode: ThemeMode): Promise<void> {
     // Serialize fast successive changes so the last selected preference wins.

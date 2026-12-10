@@ -13,7 +13,7 @@ type SettingsState = {
   saveError: boolean;
   saveRequestId?: string;
 };
-const initialState: SettingsState = { themeMode: 'light', status: 'idle', saveError: false };
+const initialState: SettingsState = { themeMode: 'system', status: 'idle', saveError: false };
 
 const slice = createSlice({
   name: 'settings',

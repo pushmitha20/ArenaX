@@ -106,7 +106,7 @@ export function ProfileScreen() {
           {'\n'}Student index: {APP.studentIndex}
         </AppText>
         <AppText variant="caption" tone="secondary">
-          Sports · Smart Search · Phase 2
+          Sports · Smart Search · Persistent dark mode
         </AppText>
       </Surface>
       {confirmingLogout ? (

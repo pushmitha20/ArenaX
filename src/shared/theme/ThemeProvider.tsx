@@ -6,7 +6,7 @@ const ThemeContext = createContext(makeTheme(false));
 
 export function ThemeProvider({
   children,
-  mode = 'light',
+  mode = 'system',
 }: PropsWithChildren<{ mode?: ThemeMode }>) {
   const system = useColorScheme();
   const dark = mode === 'system' ? system === 'dark' : mode === 'dark';

@@ -14,9 +14,9 @@ beforeEach(async () => {
 
 describe('persistent appearance', () => {
   it('defaults safely on first launch and invalid stored values', async () => {
-    expect(await preferences.readTheme()).toBe('light');
+    expect(await preferences.readTheme()).toBe('system');
     await AsyncStorage.setItem('@arenax/theme/v1', 'invalid');
-    expect(await preferences.readTheme()).toBe('light');
+    expect(await preferences.readTheme()).toBe('system');
   });
 
   it('restores the last of several rapid changes in a new store', async () => {
