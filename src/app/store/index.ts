@@ -7,9 +7,15 @@ import { authReducer } from '../../features/auth/store/authSlice';
 import { favouritesReducer } from '../../features/favourites/store/favouritesSlice';
 import { settingsReducer } from '../../features/settings/store/settingsSlice';
 import { sportsApi } from '../../features/sports/api/sportsApi';
+import { createFavouritesStorage } from '../../features/favourites/storage/favouritesStorage';
+import { createFavouritesListeners } from '../../features/favourites/store/favouritesListeners';
 
-export const createAppStore = (session = createSessionService()) =>
-  configureStore({
+export const createAppStore = (
+  session = createSessionService(),
+  favourites = createFavouritesStorage(),
+) => {
+  const listeners = createFavouritesListeners();
+  return configureStore({
     reducer: {
       auth: authReducer,
       favourites: favouritesReducer,
@@ -18,9 +24,12 @@ export const createAppStore = (session = createSessionService()) =>
     },
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
-        thunk: { extraArgument: { session } },
-      }).concat(sportsApi.middleware),
+        thunk: { extraArgument: { session, favourites } },
+      })
+        .prepend(listeners.middleware)
+        .concat(sportsApi.middleware),
   });
+};
 export const store = createAppStore();
 export type AppStore = ReturnType<typeof createAppStore>;
 export type RootState = ReturnType<AppStore['getState']>;

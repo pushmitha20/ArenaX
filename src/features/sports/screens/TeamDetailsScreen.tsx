@@ -28,6 +28,7 @@ import { isTeamId } from '../api/sportsTransforms';
 import { sportsErrorMessage } from '../api/sportsErrors';
 import { SportsImage } from '../components/SportsImage';
 import type { Team } from '../types/team';
+import { FavouritesNotice } from '../../favourites/components/FavouritesNotice';
 import { favouriteSummary } from '../../favourites/types/favourite';
 import { toggleFavourite } from '../../favourites/store/favouritesSlice';
 import { openWebLink } from '../utils/openWebLink';
@@ -156,6 +157,7 @@ function InfoRow({
 function TeamProfile({ team }: { team: Team }) {
   const t = useAppTheme();
   const dispatch = useAppDispatch();
+  const favouriteStatus = useAppSelector((state) => state.favourites.status);
   const selected = useAppSelector((state) =>
     state.favourites.teams.some((item) => item.id === team.id),
   );
@@ -181,6 +183,7 @@ function TeamProfile({ team }: { team: Team }) {
   );
   return (
     <>
+      <FavouritesNotice />
       <Surface style={{ padding: 0, gap: 0, overflow: 'hidden' }}>
         <SportsImage
           uri={team.artworkUrl}
@@ -204,14 +207,15 @@ function TeamProfile({ team }: { team: Team }) {
             {team.league && <AppText tone="secondary">{team.league}</AppText>}
           </View>
           <AppButton
-            title={selected ? 'Remove from session favourites' : 'Save for this session'}
+            title={selected ? 'Remove from favourites' : 'Add to favourites'}
+            disabled={favouriteStatus !== 'ready'}
             icon="heart"
-            accessibilityLabel={`${selected ? 'Remove' : 'Save'} ${team.name} ${selected ? 'from' : 'to'} session favourites`}
+            accessibilityLabel={`${selected ? 'Remove' : 'Save'} ${team.name} ${selected ? 'from' : 'to'} favourites`}
             variant={selected ? 'secondary' : 'primary'}
             onPress={() => dispatch(toggleFavourite(favouriteSummary(team)))}
           />
           <AppText variant="caption" tone="secondary">
-            Selections clear after restart or logout. Persistent favourites arrive in Phase 4.
+            Your saved teams stay on this device for this account.
           </AppText>
         </View>
       </Surface>

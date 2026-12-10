@@ -14,12 +14,14 @@ export const TeamCard = memo(function TeamCard({
   onOpen,
   onToggleFavourite,
   disabled = false,
+  favouriteDisabled = false,
 }: {
   team: Team;
   favourite: boolean;
   onOpen: (teamId: string) => void;
   onToggleFavourite: (teamId: string) => void;
   disabled?: boolean;
+  favouriteDisabled?: boolean;
 }) {
   const t = useAppTheme();
   const [focused, setFocused] = useState(false);
@@ -64,7 +66,7 @@ export const TeamCard = memo(function TeamCard({
       <FavouriteButton
         teamName={team.name}
         selected={favourite}
-        disabled={disabled}
+        disabled={disabled || favouriteDisabled}
         onPress={() => onToggleFavourite(team.id)}
       />
     </Surface>

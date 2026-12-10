@@ -23,6 +23,7 @@ import { useGetTeamsByLeagueQuery } from '../api/sportsApi';
 import { sportsErrorMessage } from '../api/sportsErrors';
 import { DEFAULT_LEAGUE, DISCOVERY_LEAGUES } from '../constants/leagues';
 import { toggleFavourite } from '../../favourites/store/favouritesSlice';
+import { FavouritesNotice } from '../../favourites/components/FavouritesNotice';
 import { favouriteSummary } from '../../favourites/types/favourite';
 import type { Team } from '../types/team';
 
@@ -33,6 +34,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
   const { selectTheme } = useAppearance();
   const user = useAppSelector((state) => state.auth.user);
   const favourites = useAppSelector((state) => state.favourites.teams);
+  const favouriteStatus = useAppSelector((state) => state.favourites.status);
   const [league, setLeague] = useState(DEFAULT_LEAGUE);
   const {
     currentData: teams,
@@ -73,6 +75,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
           <TeamCard
             team={item}
             favourite={favourites.some((team) => team.id === item.id)}
+            favouriteDisabled={favouriteStatus !== 'ready'}
             onOpen={openTeam}
             onToggleFavourite={toggleTeam}
           />
@@ -95,6 +98,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
               title="Find your next favourite."
             />
             <SessionNotice />
+            <FavouritesNotice />
             <DiscoveryHero compact />
             <AppTextInput
               label="Smart Search"
