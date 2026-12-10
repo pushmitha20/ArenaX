@@ -25,9 +25,8 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- Use React Navigation native stacks and bottom tabs, as explicitly required by the ArenaX assignment. Do not use Expo Router. `src/app/` contains application infrastructure, not file-based routes.
+- Navigate to team details using only a team ID. Keep screen parameters strongly typed.
 
 ## Building with EAS
 
