@@ -24,6 +24,8 @@ export const loadFavourites =
     const state = getState();
     if (String(state.auth.user?.id) !== ownerId || state.auth.status !== 'authenticated') return;
     if (state.favourites.ownerId === ownerId && state.favourites.status === 'loading') return;
+    if (!reset && state.favourites.ownerId === ownerId && state.favourites.status === 'ready')
+      return;
     const requestId = nanoid();
     dispatch(favouritesLoading({ ownerId, requestId }));
     try {

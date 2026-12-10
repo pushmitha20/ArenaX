@@ -115,7 +115,8 @@ export function ProfileScreen() {
             Log out of ArenaX?
           </AppText>
           <AppText tone="secondary">
-            This clears your saved session on this device. You will need to sign in again.
+            This clears your saved session on this device. You will need to sign in again. Your
+            saved favourites stay on this device for your account.
           </AppText>
           <AppButton
             title="Confirm logout"

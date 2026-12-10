@@ -174,7 +174,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
                     : 'Discover your next team.'}
               </AppText>
             </View>
-            {error && !!teams?.length && (
+            {error && teams !== undefined && (
               <Surface>
                 <AppText variant="label">Could not refresh teams</AppText>
                 <AppText tone="danger" accessibilityLiveRegion="polite">
@@ -201,7 +201,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
           </View>
         }
         ListEmptyComponent={
-          waiting ? (
+          waiting && teams === undefined ? (
             <View
               style={{ gap: t.spacing.lg }}
               accessibilityLabel="Loading teams"
@@ -211,7 +211,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
               <SkeletonCard />
               <SkeletonCard />
             </View>
-          ) : error ? (
+          ) : error && teams === undefined ? (
             <ErrorState
               title="Teams could not load"
               description={sportsErrorMessage(error)}
