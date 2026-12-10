@@ -10,6 +10,7 @@ type Props = TextInputProps & {
   hint?: string;
   inputRef?: ComponentPropsWithRef<typeof TextInput>['ref'];
   icon?: React.ComponentProps<typeof Feather>['name'];
+  trailing?: React.ReactNode;
 };
 
 export function AppTextInput({
@@ -17,6 +18,7 @@ export function AppTextInput({
   error,
   hint,
   icon,
+  trailing,
   inputRef,
   style,
   onFocus,
@@ -71,6 +73,7 @@ export function AppTextInput({
             style,
           ]}
         />
+        {trailing}
       </View>
       {(error || hint) && (
         <AppText

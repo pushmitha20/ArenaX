@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import { useAppDispatch } from '../../../app/store/hooks';
-import { leaveGuestPreview } from '../../auth/store/authSlice';
+import { logout } from '../../auth/store/authThunks';
 import { useAppearance } from '../hooks/useAppearance';
 import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 import { ScreenContainer } from '../../../shared/components/ScreenContainer';
@@ -79,10 +79,10 @@ export function ProfileScreen() {
         </AppText>
       </Surface>
       <AppButton
-        title="Leave guest preview"
+        title="Log out"
         icon="log-out"
         variant="secondary"
-        onPress={() => dispatch(leaveGuestPreview())}
+        onPress={() => { void dispatch(logout()); }}
       />
     </ScreenContainer>
   );

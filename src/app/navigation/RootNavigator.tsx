@@ -2,8 +2,13 @@ import Feather from '@expo/vector-icons/Feather';
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { useMemo } from 'react';
-import { useAppSelector } from '../store/hooks';
+import { useEffect, useMemo } from 'react';
+import { AppState } from 'react-native';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+import { logout, restoreSession, validateSession } from '../../features/auth/store/authThunks';
+import { ScreenContainer } from '../../shared/components/ScreenContainer';
+import { LoadingState, ErrorState } from '../../shared/components/States';
+import { AppButton } from '../../shared/components/AppButton';
 import { useAppTheme } from '../../shared/theme/ThemeProvider';
 import { LoginScreen } from '../../features/auth/screens/LoginScreen';
 import { RegisterScreen } from '../../features/auth/screens/RegisterScreen';
@@ -99,7 +104,24 @@ function MainNavigator() {
 
 export function RootNavigator() {
   const t = useAppTheme();
-  const access = useAppSelector((state) => state.auth.access);
+  const dispatch = useAppDispatch();
+  const auth = useAppSelector((state) => state.auth);
+  useEffect(() => {
+    if (auth.initialization === 'idle') void dispatch(restoreSession());
+  }, [dispatch, auth.initialization]);
+  useEffect(() => {
+    if (auth.status !== 'authenticated') return;
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void dispatch(validateSession());
+    });
+    const interval = setInterval(() => {
+      if (AppState.currentState === 'active') void dispatch(validateSession());
+    }, 60000);
+    return () => {
+      subscription.remove();
+      clearInterval(interval);
+    };
+  }, [dispatch, auth.status]);
   const theme = useMemo(
     () => ({
       ...(t.dark ? DarkTheme : DefaultTheme),
@@ -116,10 +138,53 @@ export function RootNavigator() {
     }),
     [t],
   );
+  if (
+    auth.initialization === 'idle' ||
+    auth.initialization === 'loading' ||
+    auth.status === 'signingOut'
+  ) {
+    return (
+      <ScreenContainer>
+        <LoadingState
+          label={
+            auth.status === 'signingOut'
+              ? 'Clearing your session…'
+              : 'Restoring your secure session…'
+          }
+        />
+      </ScreenContainer>
+    );
+  }
+  if (auth.initialization === 'error') {
+    return (
+      <ScreenContainer>
+        <ErrorState
+          title={
+            auth.failedOperation === 'logout'
+              ? 'Logout needs attention'
+              : 'Session could not be restored'
+          }
+          description={auth.error ?? 'Please try again.'}
+          onRetry={() => {
+            void dispatch(auth.failedOperation === 'logout' ? logout() : restoreSession());
+          }}
+        />
+        {auth.failedOperation !== 'logout' && (
+          <AppButton
+            title="Clear session and sign in"
+            variant="secondary"
+            onPress={() => {
+              void dispatch(logout());
+            }}
+          />
+        )}
+      </ScreenContainer>
+    );
+  }
   return (
     <NavigationContainer theme={theme}>
       <Root.Navigator screenOptions={{ headerShown: false }}>
-        {access === 'signedOut' ? (
+        {auth.status !== 'authenticated' ? (
           <Root.Screen name="Auth" component={AuthNavigator} />
         ) : (
           <Root.Screen name="Application" component={MainNavigator} />

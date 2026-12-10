@@ -17,10 +17,14 @@ export const tokensSchema = z.object({
 const loginResponseSchema = userSchema.extend(tokensSchema.shape);
 export type AuthUser = z.infer<typeof userSchema>;
 export type SessionTokens = z.infer<typeof tokensSchema>;
-export type AuthErrorKind = 'credentials' | 'unauthorized' | 'network' | 'server' | 'response' | 'storage';
+export type AuthErrorKind =
+  'credentials' | 'unauthorized' | 'network' | 'server' | 'response' | 'storage';
 
 export class AuthError extends Error {
-  constructor(public readonly kind: AuthErrorKind, message: string) {
+  constructor(
+    public readonly kind: AuthErrorKind,
+    message: string,
+  ) {
     super(message);
     this.name = 'AuthError';
   }
@@ -45,23 +49,42 @@ async function request<T>(path: string, options: RequestInit, schema: z.ZodType<
       if (path === '/auth/login' && (response.status === 400 || response.status === 401)) {
         throw new AuthError('credentials', 'Incorrect username or password. Please try again.');
       }
-      if (response.status === 401 || response.status === 403 || (path === '/auth/refresh' && response.status === 400)) {
+      if (
+        response.status === 401 ||
+        response.status === 403 ||
+        (path === '/auth/refresh' && response.status === 400)
+      ) {
         throw new AuthError('unauthorized', 'Your session has expired. Please sign in again.');
       }
-      throw new AuthError('server', response.status >= 500
-        ? 'DummyJSON is temporarily unavailable. Please try again later.'
-        : 'DummyJSON could not complete this request. Please try again.');
+      throw new AuthError(
+        'server',
+        response.status >= 500
+          ? 'DummyJSON is temporarily unavailable. Please try again later.'
+          : 'DummyJSON could not complete this request. Please try again.',
+      );
     }
     let body: unknown;
-    try { body = await response.json(); } catch {
-      throw new AuthError('response', 'DummyJSON returned an unreadable response. Please try again.');
+    try {
+      body = await response.json();
+    } catch {
+      throw new AuthError(
+        'response',
+        'DummyJSON returned an unreadable response. Please try again.',
+      );
     }
     const parsed = schema.safeParse(body);
-    if (!parsed.success) throw new AuthError('response', 'DummyJSON returned an unexpected response. Please try again.');
+    if (!parsed.success)
+      throw new AuthError(
+        'response',
+        'DummyJSON returned an unexpected response. Please try again.',
+      );
     return parsed.data;
   } catch (error) {
     if (error instanceof AuthError) throw error;
-    throw new AuthError('network', 'Could not connect to DummyJSON. Check your internet connection and try again.');
+    throw new AuthError(
+      'network',
+      'Could not connect to DummyJSON. Check your internet connection and try again.',
+    );
   } finally {
     clearTimeout(timeout);
   }
@@ -74,7 +97,11 @@ export const DEMO_ACCOUNT = { username: 'emilys', password: 'emilyspass' } as co
 // passwords or tokens in Redux / Redux DevTools.
 export const authApi = {
   async login(values: LoginValues) {
-    const result = await request('/auth/login', post({ ...values, expiresInMins: 30 }), loginResponseSchema);
+    const result = await request(
+      '/auth/login',
+      post({ ...values, expiresInMins: 30 }),
+      loginResponseSchema,
+    );
     return { user: userSchema.parse(result), tokens: tokensSchema.parse(result) };
   },
   async me(accessToken: string): Promise<AuthUser> {
@@ -85,6 +112,10 @@ export const authApi = {
   },
   async register(values: RegisterValues): Promise<AuthUser> {
     const { firstName, lastName, username, email, password } = values;
-    return request('/users/add', post({ firstName, lastName, username, email, password }), userSchema);
+    return request(
+      '/users/add',
+      post({ firstName, lastName, username, email, password }),
+      userSchema,
+    );
   },
 };

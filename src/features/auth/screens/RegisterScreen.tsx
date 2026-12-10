@@ -31,9 +31,21 @@ export function RegisterScreen({
 }: NativeStackScreenProps<AuthStackParamList, 'Register'>) {
   const [error, setError] = useState<string | null>(null);
   const submitting = useRef(false);
-  const { control, handleSubmit, resetField, formState: { isSubmitting } } = useForm<RegisterValues>({
+  const {
+    control,
+    handleSubmit,
+    resetField,
+    formState: { isSubmitting },
+  } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { firstName: '', lastName: '', username: '', email: '', password: '', confirmPassword: '' },
+    defaultValues: {
+      firstName: '',
+      lastName: '',
+      username: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
+    },
   });
   const submit = handleSubmit(async (values) => {
     if (submitting.current) return;
@@ -76,11 +88,21 @@ export function RegisterScreen({
                 icon={item.icon}
                 secureTextEntry={item.name === 'password' || item.name === 'confirmPassword'}
                 editable={!isSubmitting}
-                autoCapitalize={item.name === 'firstName' || item.name === 'lastName' ? 'words' : 'none'}
+                autoCapitalize={
+                  item.name === 'firstName' || item.name === 'lastName' ? 'words' : 'none'
+                }
                 autoCorrect={false}
                 keyboardType={item.name === 'email' ? 'email-address' : 'default'}
                 autoComplete={
-                  item.name === 'firstName' ? 'given-name' : item.name === 'lastName' ? 'family-name' : item.name === 'username' ? 'username' : item.name === 'email' ? 'email' : 'new-password'
+                  item.name === 'firstName'
+                    ? 'given-name'
+                    : item.name === 'lastName'
+                      ? 'family-name'
+                      : item.name === 'username'
+                        ? 'username'
+                        : item.name === 'email'
+                          ? 'email'
+                          : 'new-password'
                 }
                 value={value}
                 onChangeText={onChange}
@@ -95,7 +117,9 @@ export function RegisterScreen({
           title="Register"
           icon="arrow-right"
           loading={isSubmitting}
-          onPress={() => { void submit(); }}
+          onPress={() => {
+            void submit();
+          }}
         />
         {error && (
           <AppText variant="caption" tone="danger" accessibilityLiveRegion="polite">
@@ -103,7 +127,12 @@ export function RegisterScreen({
           </AppText>
         )}
       </Surface>
-      <AppButton title="Back to sign in" variant="ghost" disabled={isSubmitting} onPress={() => navigation.goBack()} />
+      <AppButton
+        title="Back to sign in"
+        variant="ghost"
+        disabled={isSubmitting}
+        onPress={() => navigation.goBack()}
+      />
     </ScreenContainer>
   );
 }
