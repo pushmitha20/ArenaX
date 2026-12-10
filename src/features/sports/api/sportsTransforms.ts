@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Team } from '../types/team';
 import type { League } from '../types/league';
+import type { Venue } from '../types/venue';
 import { safeWebUrl } from '../utils/webUrl';
 
 export const isTeamId = (value: unknown): value is string =>
@@ -108,4 +109,29 @@ export function normalizeLeaguesResponse(input: unknown): League[] {
   }
   if (rows.length && !unique.size) throw new Error('No valid league records in response.');
   return [...unique.values()];
+}
+
+// Current team records reference idVenue instead of carrying capacity.
+// The separately verified free venue lookup returns venues[].intCapacity.
+const venueSchema = z.object({ idVenue: id, strVenue: text, intCapacity: text });
+export interface SportsDbVenuesResponse {
+  venues: z.infer<typeof venueSchema>[] | null;
+}
+export function normalizeVenueResponse(input: unknown, venueId: string): Venue | null {
+  const rows = z.object({ venues: z.array(z.unknown()).nullable() }).parse(input).venues ?? [];
+  for (const row of rows) {
+    const parsed = venueSchema.safeParse(row);
+    if (!parsed.success || parsed.data.idVenue !== venueId) continue;
+    const raw = parsed.data;
+    const capacity =
+      raw.intCapacity && /^\d+(,\d{3})*$/.test(raw.intCapacity)
+        ? Number(raw.intCapacity.replace(/,/g, ''))
+        : 0;
+    return {
+      id: raw.idVenue,
+      name: raw.strVenue,
+      capacity: Number.isSafeInteger(capacity) && capacity > 0 ? capacity : undefined,
+    };
+  }
+  return null;
 }

@@ -7,11 +7,13 @@ import {
 import { env } from '../../../shared/constants/env';
 import type { Team } from '../types/team';
 import type { League } from '../types/league';
+import type { Venue } from '../types/venue';
 import {
   normalizeLeaguesResponse,
   normalizeTeamResponse,
   normalizeTeamsResponse,
   isTeamId,
+  normalizeVenueResponse,
 } from './sportsTransforms';
 import { normalizeSportsError, type SportsApiError } from './sportsErrors';
 
@@ -54,7 +56,7 @@ const invalid = (message: string): { error: SportsApiError } => ({
 export const sportsApi = createApi({
   reducerPath: 'sportsApi',
   baseQuery: sportsBaseQuery,
-  tagTypes: ['Team', 'League'],
+  tagTypes: ['Team', 'League', 'Venue'],
   keepUnusedDataFor: 300,
   refetchOnMountOrArgChange: 120,
   endpoints: (build) => ({
@@ -95,6 +97,17 @@ export const sportsApi = createApi({
       keepUnusedDataFor: 3600,
       providesTags: ['League'],
     }),
+    getVenue: build.query<Venue | null, string>({
+      queryFn: async (venueId, _api, _options, baseQuery) => {
+        if (!isTeamId(venueId)) return invalid('The stadium ID is invalid.');
+        return transformed(
+          await baseQuery({ url: 'lookupvenue.php', params: { id: venueId } }),
+          (input) => normalizeVenueResponse(input, venueId),
+        );
+      },
+      keepUnusedDataFor: 600,
+      providesTags: (_venue, _error, id) => [{ type: 'Venue', id }],
+    }),
   }),
 });
 export const {
@@ -102,4 +115,5 @@ export const {
   useGetTeamQuery,
   useSearchTeamsQuery,
   useGetLeaguesQuery,
+  useGetVenueQuery,
 } = sportsApi;
