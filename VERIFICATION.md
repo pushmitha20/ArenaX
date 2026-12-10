@@ -1,3 +1,63 @@
+# Phase 2 verification
+
+Verified on **10 December 2026**, Windows. Phase 1 historical results are retained below.
+
+## Phase 2 automated checks
+
+| Check                                                              | Result                                                                                         |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `npm run typecheck`                                                | Passed; strict source and test checking                                                        |
+| `npm run lint`                                                     | Passed; zero errors or warnings                                                                |
+| `npm test`                                                         | Passed; 6 suites, 55 tests                                                                     |
+| `npm run format:check`                                             | Passed                                                                                         |
+| `npm run export:web -- --output-dir artifacts/phase2-web-verified` | Passed with subprocess permission; 686 modules, web bundle and assets exported                 |
+| `npm run export:android -- --output-dir artifacts/phase2-android`  | Passed with compiler subprocess permission; 1,028 modules, Hermes bytecode and assets exported |
+| `git diff --check`                                                 | Passed                                                                                         |
+
+## Live DummyJSON contract checks
+
+Actual calls were made before defining response schemas. No live tokens/password responses were saved to disk or logged.
+
+| Endpoint / case                                | Observed result                                                   |
+| ---------------------------------------------- | ----------------------------------------------------------------- |
+| POST /auth/login, emilys / emilyspass          | 200; profile fields plus accessToken and refreshToken             |
+| GET /auth/me with returned access token        | 200; full provider user; minimal safe profile mapped by allowlist |
+| POST /auth/refresh with returned refresh token | 200; accessToken and refreshToken                                 |
+| POST /auth/login with incorrect password       | 400; Invalid credentials                                          |
+| GET /auth/me with invalid token                | 401; Invalid/Expired Token!                                       |
+| POST /users/add with synthetic demo data       | 201; simulated user response with id 209 and echoed fields        |
+
+The /auth/me response includes a password, bank and other unnecessary data. The app strips these at the API boundary. Registration is simulated and never persists an account; the UI explains this before submitting and after returning to Login. Public demonstration credentials: **emilys / emilyspass**.
+
+The initial sandboxed Android export could not spawn Hermes (`EPERM`); the permitted retry succeeded. The sandboxed web export generated assets but stayed open after completion; its permitted retry exited successfully. Outputs use separate ignored artifact directories to avoid sharing an export destination.
+
+## Phase 2 tests exercised
+
+- Login required fields and short public-account credentials; trimming without changing passwords; valid/international names, invalid email/username, short password and confirmation mismatch.
+- Real API adapter request construction, response allowlisting, simulated registration without confirmation, credential vs authorization errors, service failures, malformed responses and 15-second abort timeout. Network requests are mocked in Jest.
+- Native encrypted atomic token pairs, device-only accessibility, unavailable secure storage, corrupt entries, sanitized native errors, current/legacy key deletion and failed-deletion reporting. No AsyncStorage token fallback.
+- Login requires /me and successful secure storage; fresh-store restoration; expired access-token refresh and revalidation; invalid refresh cleanup; temporary network/server/response failures preserve credentials; retry recovery.
+- Duplicate login and registration protection; disabled pending registration; credentials excluded from Redux state; logout clears account state; failed logout gates navigation and retries; in-flight refresh cannot resurrect logout; browser memory-only sessions disappear in a fresh service.
+- Root startup gate, offline restoration retry, empty login, password reveal, incorrect login, registration validation and simulation notice, authenticated Home/Profile identity, logout confirmation/cancellation, removal of protected screens, and ID-only details from both discovery stacks.
+- Phase 1 preference tests retained.
+
+## Phase 2 browser review and remaining limits
+
+Started Metro with `npx expo start --localhost --port 8081`. The browser-access host was unavailable, so native Chrome automation was used. The web bundle mounted Login, showed the public demo option, disabled sign-in controls with a loading indicator during submission, then completed real DummyJSON sign-in and displayed **WELCOME, Emily Johnson**. Profile displayed EJ initials, full name, username and email. Light/dark profile themes and the confirmation interaction were inspected visually; confirmed logout returned to Login with no authenticated tabs. Browser autofill can populate existing localhost credentials; use the public-demo fill before testing. No unrelated saved credentials were submitted.
+
+Metro emitted a sandbox `spawn EPERM` while attempting to install React Native DevTools, but continued, bundled the web app and supported the complete live sign-in/profile/logout review. This optional tooling warning did not prevent the app from running. The temporary Metro server was stopped after review; run `npm start` to restart it.
+
+**No Android/iOS device or emulator testing was performed.** Jest SecureStore mocks establish JavaScript contracts, not actual Keychain/Keystore security or restart behaviour. Native persistence, hardware back, keyboard avoidance, screen readers, dynamic text and narrow phone layouts still need device QA. Browser sessions intentionally do not persist across reloads. DummyJSON is a public mock service with simulated registration and no server token revocation.
+
+## Phase 2 commits
+
+- ff89851 - feat(auth): implement DummyJSON authentication
+- 554e528 - feat(auth): add secure session persistence
+- 192e8c9 - feat(profile): implement user profile and logout
+- The subsequent test(auth): cover authentication validation commit includes tests, fixes and updated documentation. Use `git log --oneline` for its hash.
+
+---
+
 # Phase 1 verification
 
 Verified on **10 December 2026**, Windows, Node.js **24.16.0**, npm **11.13.0**.

@@ -47,27 +47,33 @@ export function RegisterScreen({
       confirmPassword: '',
     },
   });
-  const submit = handleSubmit(async (values) => {
+  const submit = async () => {
+    // Lock before asynchronous validation so a second press cannot finish a
+    // second handleSubmit and prematurely clear RHF's submitting state.
     if (submitting.current) return;
     submitting.current = true;
-    setError(null);
     try {
-      await authApi.register(values);
-      resetField('password');
-      resetField('confirmPassword');
-      navigation.popTo('Login', { registrationSimulated: true });
-    } catch (cause) {
-      setError(authErrorMessage(cause));
+      await handleSubmit(async (values) => {
+        setError(null);
+        try {
+          await authApi.register(values);
+          resetField('password');
+          resetField('confirmPassword');
+          navigation.popTo('Login', { registrationSimulated: true });
+        } catch (cause) {
+          setError(authErrorMessage(cause));
+        }
+      })();
     } finally {
       submitting.current = false;
     }
-  });
+  };
   return (
     <ScreenContainer>
       <AppHeader
         eyebrow="JOIN THE DISCOVERY"
         title="Make it your game."
-        onBack={() => navigation.goBack()}
+        onBack={isSubmitting ? undefined : () => navigation.goBack()}
       />
       <AppText tone="secondary">Your teams. Your leagues. One place to discover them all.</AppText>
       <Surface>

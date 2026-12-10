@@ -1,4 +1,4 @@
-# AI usage disclosure — foundation
+# AI usage disclosure - ArenaX
 
 Project: ArenaX · University of Moratuwa · IN3210 · Assignment 2 · Index 234214X.
 
@@ -28,3 +28,20 @@ Automated checks, JavaScript bundle results and environment limitations are reco
 | To complete | Phase 1 foundation       | Record your own review and modifications | Record your own validation |
 
 Update this disclosure for later phases and follow the university’s current academic integrity and AI-use requirements. This file records assistance; it does not assert university approval or replace the student’s declaration.
+
+## Phase 2 assistance - 10 December 2026
+
+OpenAI Codex inspected the Phase 1 implementation and plan, read Expo SDK 58 SecureStore guidance and DummyJSON documentation, and called the real login, /auth/me, refresh and /users/add endpoints. Token values and returned passwords were excluded from inspection output. The authenticated-user response includes unnecessary sensitive fields; an explicit schema allowlist now discards these before Redux/UI use.
+
+Codex implemented the authentication API adapter, login/registration forms, native encrypted token-pair storage, browser memory-only sessions, typed non-sensitive Redux state and closure-based async logic, startup/session gates, refresh/retry behaviour, conditional navigation, profile and logout confirmation. It added tests for validation, API mapping/errors, storage, restoration, expiry, concurrency, logout recovery and navigation, and maintained the project documentation and requested feature commits.
+
+The registration UI explains DummyJSON's simulated account creation before submission and after returning to Login. Public credentials emilys / emilyspass were verified against DummyJSON. They are intentionally public fixtures; no private passwords or live tokens were added to the repository. Passwords/tokens are excluded from Redux actions, async-thunk metadata, query caches and persistence. No dependency additions were needed.
+
+Verification used TypeScript, ESLint, Jest with mocked native services, live API calls and a Chrome UI review of real sign-in, Home identity, Profile, appearance and confirmed logout. See VERIFICATION.md for exact results and limits. Codex did not perform physical Android/iOS tests or claim that mocks verify real Keychain/Keystore behaviour. Student review and official assignment acceptance of simulated registration remain the student's responsibility.
+
+Additional references:
+
+- DummyJSON authentication: https://dummyjson.com/docs/auth
+- DummyJSON simulated user creation: https://dummyjson.com/docs/users
+- Expo SDK 58 SecureStore: https://docs.expo.dev/versions/v58.0.0/sdk/securestore/
+- React Native AppState and keyboard handling: https://reactnative.dev/docs/appstate and https://reactnative.dev/docs/0.88/keyboardavoidingview

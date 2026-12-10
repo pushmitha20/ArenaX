@@ -59,7 +59,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
           <AppText variant="heading">Built for what’s next</AppText>
         </View>
         <AppText tone="secondary">
-          You're signed in to ArenaX. Live teams and Smart Search arrive in Phase 3; your appearance
+          You’re signed in to ArenaX. Live teams and Smart Search arrive in Phase 3; your appearance
           preference is already saved on this device.
         </AppText>
         <AppButton

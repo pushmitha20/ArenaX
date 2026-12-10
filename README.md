@@ -6,20 +6,27 @@ University of Moratuwa · IN3210 — Mobile Applications Development
 Assignment 2 — Build Your Own Discovery App · Student index **234214X**  
 Assigned domain: **Sports** · Twist: **Smart Search** · Bonus: **Persistent dark mode**
 
-## Phase 1 scope
+## Completed scope - Phases 1 and 2
 
-This phase delivers a runnable application foundation, not a completed discovery service:
+- Expo/strict TypeScript, feature architecture, reusable theme-aware components and strongly typed React Navigation native stacks and bottom tabs. Team Details receives only `teamId` from Home and Favourites.
+- Real DummyJSON username/password sign-in, /auth/me validation and refresh, React Hook Form/Zod forms, accessible errors, password reveal, demo credentials and guarded loading states.
+- Six-field registration calls /users/add, then returns to Login with a clear simulation notice. **DummyJSON does not persist registered accounts; newly submitted credentials cannot sign in.**
+- Native access/refresh tokens are stored together in Expo SecureStore. Passwords are never persisted; credentials never enter Redux, AsyncStorage, RTK Query caches or logs. Provider responses are filtered to a minimal profile before Redux use.
+- Startup waits for session validation; invalid access attempts refresh; explicit invalid sessions are cleared. Temporary network/server failures retain credentials and offer retry. Active sessions revalidate on foreground and every 60 seconds while active.
+- Conditional navigation removes Login after sign-in and protected tabs after logout. Confirmed logout clears current/legacy secure credentials and account-specific in-memory state. Failed credential deletion blocks navigation and offers retry.
+- Profile displays initials, name, username, email and account information. Light/dark/system appearance persists independently in AsyncStorage.
+- **Browser preview sessions are memory-only** and end on reload/close; persistent web authentication would require a separate secure backend/cookie strategy. Native sessions require working SecureStore; there is no insecure storage fallback.
 
-- React Navigation authentication stack and application tabs (Home, Favourites, Profile).
-- Home and Favourites each open the shared Team Details screen with **only `teamId`**.
-- Guest preview allows navigation review without pretending an account is authenticated. Leaving preview removes the application flow from the root navigator.
-- Login and registration forms use React Hook Form and Zod. Buttons validate inputs and explain that the service is pending; they do not create accounts, send credentials, or sign users in.
-- Light, dark and system appearance settings persist in AsyncStorage. Preferences load before navigation appears. Storage failures offer retry or default-theme recovery.
-- Central theme tokens and reusable, accessible components with 48 dp minimum touch targets, safe-area handling, scalable text and keyboard-aware forms.
-- Typed Redux store and hooks, a favourites state contract, and RTK Query middleware/service with deliberately empty endpoints. **No API calls or fake team records** are used.
-- SecureStore session adapter for future native authentication. Web has no insecure credential fallback.
+The guest preview has been removed. Sports data, Smart Search and persistent favourites remain in Phases 3-4. See [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md).
 
-Search, leagues, team data, account authentication and persistent favourites remain visibly marked as future work. See [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md).
+## Demo sign-in
+
+Verified against the live DummyJSON API on **10 December 2026**:
+
+- Username: **emilys**
+- Password: **emilyspass**
+
+Choose **Use public demo credentials**, then **Sign In**. These are intentionally public test credentials; only use demo information with this mock service. No API key is required. The registration flow demonstrates a POST request; it cannot create a permanently usable account. DummyJSON has no server logout/revocation endpoint; ArenaX clears its local credentials.
 
 ## Run locally
 
@@ -31,7 +38,7 @@ npm ci
 npm start
 ```
 
-Scan the Expo QR code with an SDK 58 compatible Expo Go installation. The phone and development computer must be able to communicate over the network. The development UI opens on Login; choose **Explore the foundation** to inspect the tabs.
+Scan the Expo QR code with an SDK 58 compatible Expo Go installation. The phone and development computer must be able to communicate over the network. The development UI validates a saved native session before showing Login or the application tabs. On a fresh install, use the demo sign-in above.
 
 ```powershell
 npm run android   # Launch on a configured Android emulator / connected device
@@ -49,7 +56,7 @@ Copy-Item .env.example .env
 
 Environment configuration is optional in Phase 1. Leave `EXPO_PUBLIC_SPORTS_API_URL` unset until the sports provider and endpoints are chosen in Phase 3. When set, it must be a valid absolute URL. Zod validates it at startup. Public Expo variables are embedded in the application and **must never contain secrets**. Restart Metro after changing environment configuration.
 
-Commit `package-lock.json`; use `npm ci`, rather than regenerating dependencies, for a clean checkout. Add native libraries through `npx expo install <package>` and check compatibility with `npx expo install --check`. No credentials are required to review Phase 1.
+Commit `package-lock.json`; use `npm ci`, rather than regenerating dependencies, for a clean checkout. Add native libraries through `npx expo install <package>` and check compatibility with `npx expo install --check`. No private credentials are required; the public demo account is provided above.
 
 ## Source structure
 
@@ -61,7 +68,7 @@ src/
     providers/                 Redux, safe area, theme, font and preference bootstrap
     store/                     Store factory, API middleware, typed hooks
   features/
-    auth/                      Form schemas, screens, brand, guest access state
+    auth/                      API adapter, schemas, screens, session service and auth state
     sports/                    API service, Team model, TeamCard, discovery screens
     favourites/                FavouriteButton, screen and ID-only state
     search/types/              Future search/filter contract
@@ -96,8 +103,8 @@ npm run export:android
 npm run doctor
 ```
 
-Jest uses `jest-expo`, React Native Testing Library and isolated native storage mocks. Tests cover form validation, secure-storage availability, preference recovery and restart restoration, plus navigation from both discovery stacks. Mocked native tests do not establish real device behaviour. Verification results and outstanding environment limitations are recorded in [VERIFICATION.md](VERIFICATION.md).
+Jest uses `jest-expo`, React Native Testing Library and isolated native storage mocks. Tests cover API response filtering/errors, authentication validation, secure storage, refresh, restart restoration, transient failures, concurrent logout, preference recovery and protected navigation from both discovery stacks. Mocked native tests do not establish real device behaviour. Verification results and outstanding environment limitations are recorded in [VERIFICATION.md](VERIFICATION.md).
 
 ## Next phases
 
-Phase 2 connects authentication; Phase 3 builds discovery and Smart Search; Phase 4 completes favourites and recovery flows; Phase 5 performs device QA, accessibility review and assignment handover. The implementation plan maps the supplied assignment requirements to those phases.
+Phase 2 is complete; Phase 3 builds discovery and Smart Search; Phase 4 completes favourites and recovery flows; Phase 5 performs device QA, accessibility review and assignment handover. The implementation plan maps the supplied assignment requirements to those phases.

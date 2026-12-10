@@ -28,7 +28,6 @@ const slice = createSlice({
     },
     validationStarted(state) {
       state.validating = true;
-      state.error = null;
     },
     loginStarted(state) {
       state.status = 'signingIn';
