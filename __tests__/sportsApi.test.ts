@@ -9,9 +9,11 @@ beforeEach(() => {
   global.fetch = fetchMock;
   store = createAppStore();
 });
-afterEach(() => {
+afterEach(async () => {
   store.dispatch(sportsApi.util.resetApiState());
   global.fetch = originalFetch;
+  // Drain Redux auto-batch's pending RN animation frame before Jest teardown.
+  await new Promise((resolve) => setTimeout(resolve, 0));
 });
 it('fetches Details independently without a Home cache and caches only normalized data', async () => {
   fetchMock.mockResolvedValueOnce(jsonResponse({ teams: [arsenal] }));

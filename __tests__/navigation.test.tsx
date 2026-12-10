@@ -1,5 +1,8 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { sportsApi } from '../src/features/sports/api/sportsApi';
+import { arsenal, chelsea, hawks, emirates, jsonResponse } from './fixtures/sports';
 import { Provider } from 'react-redux';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { createAppStore } from '../src/app/store';
 import { RootNavigator } from '../src/app/navigation/RootNavigator';
@@ -27,19 +30,35 @@ const tokens = { accessToken: 'test-access', refreshToken: 'test-refresh' };
 function response(body: unknown, status = 200) {
   return { ok: status >= 200 && status < 300, status, json: async () => body };
 }
-beforeEach(() => {
+const stores: ReturnType<typeof createAppStore>[] = [];
+beforeEach(async () => {
+  await AsyncStorage.clear();
   jest.clearAllMocks();
   fetchMock.mockReset();
+  fetchMock.mockImplementation(async (input: string | Request) => {
+    const url = typeof input === 'string' ? input : input.url;
+    if (url.includes('search_all_teams.php'))
+      return jsonResponse({ teams: url.includes('NBA') ? [hawks] : [arsenal, chelsea] });
+    if (url.includes('lookupteam.php')) return jsonResponse({ teams: [arsenal] });
+    if (url.includes('lookupvenue.php')) return jsonResponse({ venues: [emirates] });
+    throw new Error('Unexpected test request');
+  });
   global.fetch = fetchMock;
   jest.mocked(secureSession.read).mockResolvedValue(null);
   jest.mocked(secureSession.write).mockResolvedValue(undefined);
   jest.mocked(secureSession.clear).mockResolvedValue(undefined);
+});
+afterEach(async () => {
+  cleanup();
+  stores.splice(0).forEach((store) => store.dispatch(sportsApi.util.resetApiState()));
+  await new Promise((resolve) => setTimeout(resolve, 0));
 });
 afterAll(() => {
   global.fetch = originalFetch;
 });
 function renderApplication() {
   const appStore = createAppStore();
+  stores.push(appStore);
   render(
     <Provider store={appStore}>
       <SafeAreaProvider>
@@ -136,25 +155,38 @@ it('validates registration and explains the successful simulated response on Log
   expect(secureSession.write).not.toHaveBeenCalled();
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
-it('signs in, preserves ID-only detail routes, shows profile and confirms logout', async () => {
+it('synchronizes saved teams across Home, Details and Favourites, then logs out safely', async () => {
   const store = renderApplication();
   await login();
   expect(store.getState().auth.status).toBe('authenticated');
-  expect(screen.getByText('WELCOME, Emily Johnson')).toBeTruthy();
-  expect(screen.queryByText('Welcome to ArenaX')).toBeNull();
-  fireEvent.press(screen.getByRole('button', { name: 'Preview team details screen' }));
-  await screen.findByText('Team ID: foundation-preview');
+  expect(screen.getByText('WELCOME, Emily')).toBeTruthy();
+  await screen.findByRole('button', { name: 'View Arsenal, English Premier League' });
+  await waitFor(() =>
+    expect(screen.getByRole('button', { name: 'Save Arsenal to favourites' })).toBeEnabled(),
+  );
+  fireEvent.press(screen.getByRole('button', { name: 'Save Arsenal to favourites' }));
+  expect(screen.queryByText('Behind the badge.')).toBeNull();
+  expect(store.getState().favourites.teams).toHaveLength(1);
+  fireEvent.press(screen.getByRole('button', { name: 'View Arsenal, English Premier League' }));
+  await screen.findByText('At a glance');
+  fireEvent.press(screen.getByRole('button', { name: 'Remove Arsenal from favourites' }));
+  expect(store.getState().favourites.teams).toHaveLength(0);
+  fireEvent.press(screen.getByRole('button', { name: 'Save Arsenal to favourites' }));
   fireEvent.press(screen.getByRole('button', { name: 'Go back' }));
   await screen.findByText('Find your next favourite.');
+  expect(screen.getByRole('button', { name: 'Remove Arsenal from favourites' })).toBeTruthy();
+  const requestsBeforeFavourites = fetchMock.mock.calls.length;
   fireEvent.press(screen.getByLabelText('Favourite teams'));
-  await screen.findByText('Close to the heart.');
-  fireEvent.press(screen.getByRole('button', { name: 'Preview team details screen' }));
-  await screen.findByText('Team ID: foundation-preview');
+  await screen.findByText('1 saved team');
+  expect(fetchMock).toHaveBeenCalledTimes(requestsBeforeFavourites);
+  fireEvent.press(screen.getByRole('button', { name: 'View Arsenal, English Premier League' }));
+  await screen.findByText('Behind the badge.');
   fireEvent.press(screen.getByLabelText('Profile and appearance'));
   await screen.findByText('Your corner.');
   expect(screen.getByText('Emily Johnson')).toBeTruthy();
   expect(screen.getByText('@emilys')).toBeTruthy();
   expect(screen.getByText('emily@example.com')).toBeTruthy();
+  await waitFor(() => expect(store.getState().favourites.saving).toBe(false));
   fireEvent.press(screen.getByRole('button', { name: 'Log out' }));
   expect(store.getState().auth.status).toBe('authenticated');
   fireEvent.press(screen.getByRole('button', { name: 'Stay signed in' }));
@@ -166,6 +198,52 @@ it('signs in, preserves ID-only detail routes, shows profile and confirms logout
   expect(screen.queryByText('Find your next favourite.')).toBeNull();
   expect(screen.queryByRole('button', { name: 'Go back' })).toBeNull();
   expect(secureSession.clear).toHaveBeenCalled();
+  expect(await AsyncStorage.getItem('@arenax/favourites/v1/1')).toContain('Arsenal');
+});
+it('debounces local search, clears no-match results and preserves query across cached league changes', async () => {
+  renderApplication();
+  await login();
+  await screen.findByRole('button', { name: 'View Chelsea, English Premier League' });
+  const input = screen.getByLabelText('Smart Search');
+  const initialRequests = fetchMock.mock.calls.length;
+  fireEvent.changeText(input, 'A');
+  fireEvent.changeText(input, ' ARS ');
+  expect(screen.getByLabelText('Smart Search').props.value).toBe(' ARS ');
+  expect(screen.getByRole('button', { name: 'View Chelsea, English Premier League' })).toBeTruthy();
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  });
+  await waitFor(() =>
+    expect(
+      screen.queryByRole('button', { name: 'View Chelsea, English Premier League' }),
+    ).toBeNull(),
+  );
+  expect(fetchMock).toHaveBeenCalledTimes(initialRequests);
+  fireEvent.changeText(input, 'nonexistent');
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  });
+  await screen.findByText('No teams found');
+  fireEvent.press(screen.getByRole('button', { name: 'Clear Search' }));
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  });
+  await screen.findByRole('button', { name: 'View Chelsea, English Premier League' });
+  fireEvent.changeText(input, 'hawks');
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  });
+  await screen.findByText('No teams found');
+  fireEvent.press(screen.getByRole('button', { name: 'NBA' }));
+  await screen.findByRole('button', { name: 'View Atlanta Hawks, NBA' });
+  expect(screen.getByLabelText('Smart Search').props.value).toBe('hawks');
+  expect(screen.queryByRole('button', { name: 'View Arsenal, English Premier League' })).toBeNull();
+  const withNba = fetchMock.mock.calls.length;
+  fireEvent.press(screen.getByRole('button', { name: 'Premier League' }));
+  await screen.findByText('No teams found');
+  fireEvent.press(screen.getByRole('button', { name: 'NBA' }));
+  await screen.findByRole('button', { name: 'View Atlanta Hawks, NBA' });
+  expect(fetchMock).toHaveBeenCalledTimes(withNba);
 });
 it('keeps registration disabled during a pending request and prevents duplicate submissions', async () => {
   renderApplication();

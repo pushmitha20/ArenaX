@@ -123,7 +123,7 @@ it.each([
   expect(safeWebUrl(url, true)).toBeUndefined();
 });
 it('opens only validated HTTP(S) website links and handles platform errors', async () => {
-  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
   try {
     await openWebLink('https://www.arsenal.com');
     expect(open).toHaveBeenCalledWith('https://www.arsenal.com/');
