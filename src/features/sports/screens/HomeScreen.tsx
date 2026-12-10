@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { FlatList, ScrollView, View } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { HomeStackParamList } from '../../../app/navigation/types';
@@ -26,8 +26,11 @@ import { toggleFavourite } from '../../favourites/store/favouritesSlice';
 import { FavouritesNotice } from '../../favourites/components/FavouritesNotice';
 import { favouriteSummary } from '../../favourites/types/favourite';
 import type { Team } from '../types/team';
+import { useDebounce } from '../../../shared/hooks/useDebounce';
+import { filterTeams } from '../../search/utils/filterTeams';
 
 const teamKey = (team: Team) => team.id;
+const EMPTY_TEAMS: Team[] = [];
 export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParamList, 'Home'>) {
   const t = useAppTheme();
   const dispatch = useAppDispatch();
@@ -36,6 +39,8 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
   const favourites = useAppSelector((state) => state.favourites.teams);
   const favouriteStatus = useAppSelector((state) => state.favourites.status);
   const [league, setLeague] = useState(DEFAULT_LEAGUE);
+  const [query, setQuery] = useState('');
+  const debouncedQuery = useDebounce(query, 400);
   const {
     currentData: teams,
     isFetching,
@@ -44,6 +49,10 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
     error,
     refetch,
   } = useGetTeamsByLeagueQuery(league);
+  const matches = useMemo(
+    () => filterTeams(teams ?? EMPTY_TEAMS, debouncedQuery),
+    [teams, debouncedQuery],
+  );
   const openTeam = useCallback(
     (teamId: string) => navigation.navigate('TeamDetails', { teamId }),
     [navigation],
@@ -60,13 +69,16 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
   return (
     <ScreenContainer scroll={false} style={{ flex: 1, padding: 0, gap: 0 }}>
       <FlatList<Team>
+        testID="discovery-list"
         accessibilityLabel="Discover teams"
         style={{ flex: 1, width: '100%' }}
         contentContainerStyle={{ padding: t.spacing.xl, gap: t.spacing.lg, flexGrow: 1 }}
-        data={teams ?? []}
+        data={matches}
         keyExtractor={teamKey}
         extraData={favourites}
         initialNumToRender={5}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         refreshing={isFetching && teams !== undefined}
         onRefresh={() => {
           void refetch();
@@ -104,14 +116,34 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
               label="Smart Search"
               icon="search"
               placeholder="Your next team is out there"
-              editable={false}
-              hint="Smart Search and advanced filters arrive in Phase 4."
+              value={query}
+              onChangeText={setQuery}
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="off"
+              returnKeyType="search"
+              submitBehavior="blurAndSubmit"
+              hint="Search team names, country or league within this league’s available teams. Results update after 400 ms."
+              trailing={
+                query ? (
+                  <IconButton
+                    icon="x"
+                    accessibilityLabel="Clear search"
+                    onPress={() => setQuery('')}
+                  />
+                ) : undefined
+              }
             />
             <View style={{ gap: t.spacing.md }}>
               <AppText variant="heading" accessibilityRole="header">
                 Choose your league
               </AppText>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.sm }}>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={{ gap: t.spacing.sm, paddingVertical: t.spacing.xs }}
+              >
                 {DISCOVERY_LEAGUES.map((item) => (
                   <FilterChip
                     key={item.name}
@@ -120,7 +152,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
                     onPress={() => setLeague(item.name)}
                   />
                 ))}
-              </View>
+              </ScrollView>
             </View>
             <View style={{ gap: t.spacing.xs }}>
               <AppText variant="heading" accessibilityRole="header">
@@ -131,8 +163,15 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
                 {sport ? ` / ${sport}` : ''}
               </AppText>
               <AppText variant="caption" tone="secondary">
-                Free API preview: up to 10 teams per league. Favourites stay for this session;
-                persistence arrives in Phase 4.
+                Free API preview: up to 10 teams per league. Search covers the returned teams, not
+                the full league roster.
+              </AppText>
+              <AppText variant="caption" tone="primary" accessibilityLiveRegion="polite">
+                {query !== debouncedQuery
+                  ? 'Updating search...'
+                  : teams
+                    ? `${matches.length} of ${teams.length} available teams`
+                    : 'Discover your next team.'}
               </AppText>
             </View>
             {error && !!teams?.length && (
@@ -179,6 +218,13 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
               onRetry={() => {
                 void refetch();
               }}
+            />
+          ) : !!teams?.length && debouncedQuery.trim() ? (
+            <EmptyState
+              title="No teams found"
+              icon="search"
+              description={`No matches in the available ${league} teams. Try a shorter name, country or league, or select another league.`}
+              action={{ label: 'Clear Search', onPress: () => setQuery('') }}
             />
           ) : (
             <EmptyState
