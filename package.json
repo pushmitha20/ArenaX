@@ -1,7 +1,7 @@
 {
   "name": "arenax",
   "version": "1.0.0",
-  "description": "ArenaX — Discover Your Game. IN3210 Phase 1 foundation.",
+  "description": "ArenaX — sports discovery, Smart Search, secure sessions and saved teams.",
   "engines": {
     "node": ">=24.3.0 <25",
     "npm": ">=11 <12"

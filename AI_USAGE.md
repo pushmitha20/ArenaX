@@ -1,47 +1,58 @@
 # AI usage disclosure - ArenaX
 
-Project: ArenaX · University of Moratuwa · IN3210 · Assignment 2 · Index 234214X.
+Project: University of Moratuwa, IN3210 Mobile Applications Development, Assignment 2. Student index **234214X**. Domain: Sports. Twist: Smart Search. Bonus: persistent dark mode.
 
-## Phase 1 assistance
+## Tool and assistance record
 
-OpenAI Codex assisted with inspecting the empty workspace, creating the Expo application, dependency selection, feature structure, shared design system, typed navigation, Redux/RTK Query setup, form validation, persistence helpers, tests and project documentation.
+**OpenAI Codex** assisted with the implementation in the shared local workspace. No other AI coding or image-generation tool is known to have been used in this session. The student supplied the identity, assignment selections, design direction and successive phase requirements. This document does not assert university approval of AI use; the student must follow the actual course declaration requirements.
 
-The student supplied the application identity, Sports domain, Smart Search twist, persistent dark mode bonus, required technologies, visual palettes and Phase 1 scope. The Expo TypeScript starter generated the initial project and launcher assets. No existing student implementation was supplied.
+| Phase | Assistance actually provided                                                                                                                                                                                                                                                                                   |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | Inspected the initial workspace and created the Expo/TypeScript foundation, feature structure, theme/components, native stack/tab navigation, typed Redux/RTK Query setup, validation/storage foundations, tests and documentation. Expo's starter supplied the initial launcher assets.                       |
+| 2     | Inspected DummyJSON response structures, implemented the real auth adapter and safe user allowlist, username login and simulated registration, SecureStore sessions, restoration/refresh/error handling, protected navigation, Profile and confirmed logout. Added API/session/form/storage/navigation tests.  |
+| 3     | Investigated live free TheSportsDB endpoints and league limits, mapped actual fields into Team/League/Venue models, added RTK Query caching/error handling, FlatList Home, image fallbacks and independent Details/venue requests. Added API/normalization/state tests and a live probe script.                |
+| 4     | Implemented account-specific summary persistence, hydration/write guards and recovery, synchronized favourite screens, the typed 400 ms debounce hook and memoized local search, functional league chips and persistent appearance with a System default. Added isolation/race/timing and complete-flow tests. |
+| 5     | Reviewed source and UI states, corrected cached-refresh and collection safety issues, completed regression coverage, ran dependency and bundle checks, captured actual desktop Chrome UI, prepared the checklist/manual guide/README and optional APK profile, and drafted demo/viva preparation material.     |
 
-## Review and verification
+No subagents were used. No repository publication, release upload or cloud build was performed. No student video or human code correction was fabricated.
 
-Automated checks, JavaScript bundle results and environment limitations are recorded in `VERIFICATION.md`. Native modules are mocked in Jest; this is not evidence of real device testing. The student should review, understand and be able to explain each implementation before submission, then record their own changes and device tests below.
+## Verification actually performed
 
-## Sources consulted
+- Read the Expo SDK 58 documentation and relevant official React Native, React Navigation and Redux documentation before implementation.
+- Called real DummyJSON login, authenticated-user, refresh and simulated user-add endpoints. Verified public accounts emilys / emilyspass and michaelw / michaelwpass. Raw live tokens and returned passwords were not printed or saved. The documented passwords are intentionally public demonstration fixtures.
+- The DummyJSON `/auth/me` response includes unnecessary test fields including a password and bank information. Generated code uses an explicit allowlist before putting profile data in Redux. Credentials remain outside Redux/query caches and AsyncStorage.
+- Called real TheSportsDB free league, team search/lookup, league-list and venue endpoints. Inspected actual current image and capacity field names. Recorded rate-limit responses, capped data and a discrepancy between documented search restrictions and observed Chelsea availability. No mock team records were used in production code.
+- Ran strict TypeScript, ESLint, Jest, formatting, Expo Doctor and SDK compatibility checks, plus web and Android Hermes exports. The final verified code run contains 108 passing tests in 11 suites; exact evidence is in `VERIFICATION.md`.
+- Used native Chrome UI automation because the browser-access host was unavailable. Captured genuine browser screenshots, observed real discovery/Details/favourites/search/league switching and dark mode, and observed restored dark appearance and collection after reload/sign-in. A manual interaction occurred during the browser review; this was refreshed and observed rather than represented as an automated login action.
 
-- Expo SDK 58 documentation and the stable TypeScript template: https://docs.expo.dev/versions/v58.0.0/
-- Expo-compatible installation and library setup: https://docs.expo.dev/workflow/using-libraries/
-- Jest setup: https://docs.expo.dev/develop/unit-testing/
-- React Navigation setup and auth flows: https://reactnavigation.org/docs/getting-started/ and https://reactnavigation.org/docs/auth-flow/
-- Redux Toolkit query customization: https://redux.js.org/toolkit/rtk-query/usage/customizing-queries
-- React Native Pressable and TextInput API documentation: https://reactnative.dev/docs/pressable and https://reactnative.dev/docs/textinput
+## Corrections made during AI-assisted implementation
 
-## Student review log
+Codex corrected its own generated work when checks or review exposed issues: submitting-state handling, response field assumptions, a pending animation-frame teardown in tests, explicit React test timing around delayed filtering, and background-refresh display when cached results exist. Persistent summaries are canonicalized and stripped to safe fields. These are **AI-assisted corrections**, not the student's genuine correction example.
 
-| Date        | Files / feature reviewed | Student changes and explanation          | Checks / device evidence   |
-| ----------- | ------------------------ | ---------------------------------------- | -------------------------- |
-| To complete | Phase 1 foundation       | Record your own review and modifications | Record your own validation |
+## Remaining human review and limitations
 
-Update this disclosure for later phases and follow the university’s current academic integrity and AI-use requirements. This file records assistance; it does not assert university approval or replace the student’s declaration.
+There was no Android emulator tool or physical-device test in the environment. Mocked SecureStore/AsyncStorage tests do not prove actual Keychain/Keystore behaviour, process termination, screen readers, native keyboard/safe-area layout or hardware Back. Desktop images do not establish native responsiveness. TheSportsDB is a public capped/rate-limited source and can return inaccurate or missing facts. DummyJSON registration is simulated; browser authentication is memory-only. The native manual matrix, official rubric cross-check, video and final submission remain human tasks.
 
-## Phase 2 assistance - 10 December 2026
+The student should understand and review `sessionService.ts`, the favourites listener/thunks/write queue, API normalization and the debounce effect rather than merely memorizing narration. README's key-decision explanations and the demo/viva guides are drafts requiring student review and rewriting.
 
-OpenAI Codex inspected the Phase 1 implementation and plan, read Expo SDK 58 SecureStore guidance and DummyJSON documentation, and called the real login, /auth/me, refresh and /users/add endpoints. Token values and returned passwords were excluded from inspection output. The authenticated-user response includes unnecessary sensitive fields; an explicit schema allowlist now discards these before Redux/UI use.
+## Genuine student correction example - Pending
 
-Codex implemented the authentication API adapter, login/registration forms, native encrypted token-pair storage, browser memory-only sessions, typed non-sensitive Redux state and closure-based async logic, startup/session gates, refresh/retry behaviour, conditional navigation, profile and logout confirmation. It added tests for validation, API mapping/errors, storage, restoration, expiry, concurrency, logout recovery and navigation, and maintained the project documentation and requested feature commits.
+No genuine human correction or explanation has been supplied. Do not describe an AI-generated fix as your own correction.
 
-The registration UI explains DummyJSON's simulated account creation before submission and after returning to Login. Public credentials emilys / emilyspass were verified against DummyJSON. They are intentionally public fixtures; no private passwords or live tokens were added to the repository. Passwords/tokens are excluded from Redux actions, async-thunk metadata, query caches and persistence. No dependency additions were needed.
+Review concrete areas such as: the source and meaning of provider founding-year/capacity fields; how an actual narrow-phone layout behaves; the wording of a real API/storage error; or the treatment of missing optional fields. If you find and change a real issue, record your actual reasoning and rerun the relevant checks. Do not invent a change just to fill this table.
 
-Verification used TypeScript, ESLint, Jest with mocked native services, live API calls and a Chrome UI review of real sign-in, Home identity, Profile, appearance and confirmed logout. See VERIFICATION.md for exact results and limits. Codex did not perform physical Android/iOS tests or claim that mocks verify real Keychain/Keystore behaviour. Student review and official assignment acceptance of simulated registration remain the student's responsibility.
+| Date    | Actual file/behaviour reviewed | Student's genuine change | Why it was needed | Verification performed |
+| ------- | ------------------------------ | ------------------------ | ----------------- | ---------------------- |
+| Pending | Pending student review         | Not yet supplied         | Not yet supplied  | Not yet supplied       |
 
-Additional references:
+## Primary references consulted
 
-- DummyJSON authentication: https://dummyjson.com/docs/auth
-- DummyJSON simulated user creation: https://dummyjson.com/docs/users
-- Expo SDK 58 SecureStore: https://docs.expo.dev/versions/v58.0.0/sdk/securestore/
-- React Native AppState and keyboard handling: https://reactnative.dev/docs/appstate and https://reactnative.dev/docs/0.88/keyboardavoidingview
+- Expo SDK 58: https://docs.expo.dev/versions/v58.0.0/
+- Expo documentation index/corrections: https://docs.expo.dev/llms.txt
+- Expo SecureStore: https://docs.expo.dev/versions/v58.0.0/sdk/securestore/
+- Expo APK configuration: https://docs.expo.dev/build-reference/apk/
+- DummyJSON authentication and users: https://dummyjson.com/docs/auth and https://dummyjson.com/docs/users
+- TheSportsDB free V1 documentation: https://www.thesportsdb.com/documentation
+- React Native FlatList, Image and Linking: https://reactnative.dev/docs/0.88/flatlist, https://reactnative.dev/docs/0.88/image and https://reactnative.dev/docs/linking
+- React Navigation authentication flow: https://reactnavigation.org/docs/auth-flow/
+- RTK Query queries/customization: https://redux.js.org/toolkit/rtk-query/usage/queries and https://redux.js.org/toolkit/rtk-query/usage/customizing-queries

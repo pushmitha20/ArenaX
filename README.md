@@ -1,36 +1,28 @@
-# ArenaX
+# ArenaX - Discover Your Game
 
-**Discover Your Game** — a sports discovery mobile application.
+A sports discovery app for **University of Moratuwa, IN3210 - Mobile Applications Development, Assignment 2**.
 
-University of Moratuwa · IN3210 — Mobile Applications Development  
-Assignment 2 — Build Your Own Discovery App · Student index **234214X**  
-Assigned domain: **Sports** · Twist: **Smart Search** · Bonus: **Persistent dark mode**
+| Assignment item  | Selection                |
+| ---------------- | ------------------------ |
+| Student index    | **234214X**              |
+| Domain           | Sports                   |
+| Compulsory twist | **Smart Search**         |
+| Selected bonus   | **Persistent dark mode** |
 
-## Completed scope - Phases 1 and 2
+ArenaX connects to real public APIs, lets you browse teams from five sports, opens independent team profiles and saves a separate collection for each signed-in account. The implementation is ready for student review; native device QA and the final video remain student submission tasks.
 
-- Expo/strict TypeScript, feature architecture, reusable theme-aware components and strongly typed React Navigation native stacks and bottom tabs. Team Details receives only `teamId` from Home and Favourites.
-- Real DummyJSON username/password sign-in, /auth/me validation and refresh, React Hook Form/Zod forms, accessible errors, password reveal, demo credentials and guarded loading states.
-- Six-field registration calls /users/add, then returns to Login with a clear simulation notice. **DummyJSON does not persist registered accounts; newly submitted credentials cannot sign in.**
-- Native access/refresh tokens are stored together in Expo SecureStore. Passwords are never persisted; credentials never enter Redux, AsyncStorage, RTK Query caches or logs. Provider responses are filtered to a minimal profile before Redux use.
-- Startup waits for session validation; invalid access attempts refresh; explicit invalid sessions are cleared. Temporary network/server failures retain credentials and offer retry. Active sessions revalidate on foreground and every 60 seconds while active.
-- Conditional navigation removes Login after sign-in and protected tabs after logout. Confirmed logout clears current/legacy secure credentials and account-specific in-memory state. Failed credential deletion blocks navigation and offers retry.
-- Profile displays initials, name, username, email and account information. Light/dark/system appearance persists independently in AsyncStorage.
-- **Browser preview sessions are memory-only** and end on reload/close; persistent web authentication would require a separate secure backend/cookie strategy. Native sessions require working SecureStore; there is no insecure storage fallback.
+## Features
 
-The guest preview has been removed. Sports data, Smart Search and persistent favourites remain in Phases 3-4. See [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md).
+- DummyJSON username login, React Hook Form/Zod validation, password visibility, demo fill, clear errors and simulated registration.
+- Native encrypted access/refresh tokens, startup validation, refresh, retry recovery and confirmed logout. Conditional navigation protects Home, Favourites and Profile.
+- Real TheSportsDB league discovery with FlatList, badges, image fallbacks, skeletons, empty states, retry and pull-to-refresh. Details loads using only a team ID and separately retrieves venue capacity where available.
+- Account-scoped favourites with stored team summaries, synchronized hearts, offline summary display, corruption recovery and serialized AsyncStorage writes. Logout clears memory while retaining that account's collection.
+- A genuinely debounced local Smart Search: names, country and league; case-insensitive partial matching; whitespace normalization; clear and no-match actions; functional league chips.
+- Light, Dark and System appearance throughout shared components and navigation. Preference restoration gates the application UI; first-time users follow the device theme.
 
-## Demo sign-in
+## Run the application
 
-Verified against the live DummyJSON API on **10 December 2026**:
-
-- Username: **emilys**
-- Password: **emilyspass**
-
-Choose **Use public demo credentials**, then **Sign In**. These are intentionally public test credentials; only use demo information with this mock service. No API key is required. The registration flow demonstrates a POST request; it cannot create a permanently usable account. DummyJSON has no server logout/revocation endpoint; ArenaX clears its local credentials.
-
-## Run locally
-
-Use **Node.js 24 LTS** (tested with 24.16.0) and **npm 11** (11.13.0). The app uses Expo SDK 58, React 19.3.0 and React Native 0.88.2, as selected by the stable Expo template and Expo installer. No global Expo CLI is required.
+Use Node.js **24 LTS** and npm **11**. Verification used Node 24.16.0 and npm 11.13.0. An internet connection is needed for sign-in and new sports data. No paid API subscription or private API key is required.
 
 ```powershell
 cd "C:\Users\vpush\Desktop\Mobile App"
@@ -38,73 +30,166 @@ npm ci
 npm start
 ```
 
-Scan the Expo QR code with an SDK 58 compatible Expo Go installation. The phone and development computer must be able to communicate over the network. The development UI validates a saved native session before showing Login or the application tabs. On a fresh install, use the demo sign-in above.
+Scan the QR code with an **Expo SDK 58 compatible Expo Go** installation on a phone connected to the same network. Alternatively:
 
 ```powershell
-npm run android   # Launch on a configured Android emulator / connected device
+npm run android   # Requires an available Android emulator or connected device
+npm run ios       # iOS simulator requires macOS
 npm run web       # Browser preview
-npm run ios       # iOS simulator requires macOS / Xcode
 ```
 
-On Windows, an iPhone can use compatible Expo Go; a local iOS simulator cannot run. Native device and emulator testing must be recorded separately from web preview and JavaScript bundle checks.
+Windows cannot run the iOS simulator. A physical iPhone can use a compatible Expo Go installation. No native dependency was added during Phases 2-5. Generated `ios/` and `android/` directories are intentionally absent.
 
-## Configuration and reproducibility
+## Public demonstration accounts
 
-```powershell
-Copy-Item .env.example .env
-```
+Verified by actual login requests on **10 December 2026**:
 
-Environment configuration is optional in Phase 1. Leave `EXPO_PUBLIC_SPORTS_API_URL` unset until the sports provider and endpoints are chosen in Phase 3. When set, it must be a valid absolute URL. Zod validates it at startup. Public Expo variables are embedded in the application and **must never contain secrets**. Restart Metro after changing environment configuration.
+| Account                | Username   | Password       |
+| ---------------------- | ---------- | -------------- |
+| Primary demo           | `emilys`   | `emilyspass`   |
+| Account-isolation demo | `michaelw` | `michaelwpass` |
 
-Commit `package-lock.json`; use `npm ci`, rather than regenerating dependencies, for a clean checkout. Add native libraries through `npx expo install <package>` and check compatibility with `npx expo install --check`. No private credentials are required; the public demo account is provided above.
+On Login, choose **Use public demo credentials**, then **Sign In**. This fills the primary account. The second account can be entered manually to test collection isolation. These are intentionally public DummyJSON fixtures. Use demonstration information only.
 
-## Source structure
+**Registration is simulated.** POST `/users/add` returns a response but does not persist an account. The new username/password cannot subsequently sign in. ArenaX explains this before submission and on returning to Login. DummyJSON has no server token-revocation/logout endpoint; logout clears this app's local credentials.
+
+**Browser sessions are memory-only.** Reloading or closing a browser page requires signing in again. Saved favourites and appearance remain in browser AsyncStorage. Native sessions use SecureStore and support validated restart restoration. Do not interpret browser session behaviour as evidence of native Keychain/Keystore testing.
+
+## Technology stack
+
+Expo SDK 58, React Native 0.88, React 19.3, strict TypeScript, React Navigation 7 native stacks and bottom tabs, Redux Toolkit 2, RTK Query, React Hook Form 7, Zod 4, Expo SecureStore, AsyncStorage and Feather icons through `@expo/vector-icons`. Jest uses `jest-expo` and React Native Testing Library. Exact versions are committed in `package-lock.json`; no Expo Router is used.
+
+## APIs and their limits
+
+TheSportsDB free V1 base URL is `https://www.thesportsdb.com/api/v1/json/123/`.
+
+| Endpoint                              | Usage and verification                                                                               |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `search_all_teams.php?l={leagueName}` | Real discovery data; each verified league returned 10 teams                                          |
+| `searchteams.php?t={teamName}`        | Adapter prepared and tested; Arsenal and Chelsea both returned one team during live verification     |
+| `lookupteam.php?id={teamId}`          | Independent Details; Arsenal and Manchester City verified; unknown numeric ID returned `teams: null` |
+| `all_leagues.php`                     | Typed league adapter; free response contained ten soccer leagues, not a complete catalogue           |
+| `lookupvenue.php?id={venueId}`        | Supplementary free venue lookup; Emirates Stadium returned `intCapacity`                             |
+
+Verified discovery chips: **English Premier League (Soccer), NBA (Basketball), NFL (American Football), NHL (Ice Hockey), Indian Premier League (Cricket)**. The curated configuration contains verified league names, not hardcoded team results.
+
+The provider documents a 10-team free league limit and 30 requests per minute. HTTP 429 was observed during probing; the app normalizes JSON and HTML rate-limit errors and offers manual retry. It does not automatically retry or poll sports endpoints. Provider documentation describes name search as Arsenal-only even though Chelsea worked in our check. **Smart Search therefore filters the loaded league locally and does not rely on unrestricted remote search.** Free access, CORS and data completeness can change. Team facts may be outdated or internally inconsistent; ArenaX displays provider fields without inventing replacements.
+
+Current image properties include `strBadge`, `strBanner` and `strFanart1` through `strFanart4`. Optional fields are hidden when absent. Stadium capacity is obtained from `venues[].intCapacity`, not an invented team property. Valid HTTP(S) team websites are normalized and checked again before opening.
+
+Sources: [TheSportsDB documentation](https://www.thesportsdb.com/documentation), [DummyJSON authentication](https://dummyjson.com/docs/auth), [simulated users](https://dummyjson.com/docs/users).
+
+You can recheck public endpoint contracts with `node scripts/verify-sports-api.mjs`. This makes live requests, stops at a rate limit and is separate from Jest. Wait at least a minute before repeating it. Fixtures exist only under `__tests__/fixtures/`.
+
+## Architecture and navigation
 
 ```text
-App.tsx                        Application entry composition
+App.tsx
 src/
   app/
-    navigation/                Typed root, auth, native stacks and bottom tabs
-    providers/                 Redux, safe area, theme, font and preference bootstrap
-    store/                     Store factory, API middleware, typed hooks
+    navigation/       Typed conditional root, Auth stack, Home/Favourites stacks, tabs
+    providers/        Redux, safe areas, font and preference bootstrap
+    store/            Store factory, typed hooks, API and listener middleware
   features/
-    auth/                      API adapter, schemas, screens, session service and auth state
-    sports/                    API service, Team model, TeamCard, discovery screens
-    favourites/                FavouriteButton, screen and ID-only state
-    search/types/              Future search/filter contract
-    settings/                  Appearance hook, state and Profile screen
+    auth/             API allowlist, forms, session service and non-sensitive auth state
+    sports/           RTK Query, provider normalization, models, images, cards and screens
+    favourites/       Summary model, reducers, per-account storage, async orchestration and UI
+    search/           Local filtering and search normalization
+    settings/         Appearance state/hook and Profile
   shared/
-    components/                Buttons, text, input, containers, states, chips, surfaces
-    constants/                 Assignment metadata and validated public environment
-    storage/                   Preferences and secure session adapters
-    theme/                     Theme provider, palettes and design tokens
-assets/                        Expo launcher assets from the starter template
-__tests__/                     Navigation, validation, storage and session contracts
+    components/       Accessible, theme-aware UI primitives
+    hooks/            Typed useDebounce
+    storage/          Secure session and serialized appearance adapters
+    theme/            Central palettes, typography, spacing and sizing
+__tests__/            API, session, persistence, search, navigation and UI regressions
+scripts/              Optional live API contract probe
+docs/screenshots/     Actual desktop-browser captures
 ```
 
-Only populated directories are created. Add feature API adapters and hooks as their phases need them. UI components do not make direct network requests. Navigation passes serializable IDs; server data belongs in RTK Query, preference/favourite state in Redux, credentials in SecureStore.
+Startup restores appearance and validates the native session before exposing navigation. Signed-out users see Login/Register; authenticated users see Home, Favourites and Profile. Each discovery stack opens Details with **`{ teamId: string }` only**. Login cannot be reached with Back after sign-in, and logout unmounts protected routes. Details has a safe fallback to discovery if no previous route exists.
 
-## Design system
+### Redux Toolkit and RTK Query
 
-Light: background `#F5F7FA`, surface `#FFFFFF`, primary `#0B806C`, text `#101828`, secondary `#667085`, border `#E4E7EC`.  
-Dark: background `#0B1220`, surface `#131E2E`, primary `#2DD4BF`, text `#F8FAFC`, secondary `#94A3B8`, border `#263449`.
+Redux owns non-sensitive user/status, favourites and appearance. `sportsApi.ts` caches normalized team lists by league and independent Details by ID. Lists remain cached for five minutes after their last subscriber, Details/venues for ten minutes, and the league catalogue for one hour. Mount/argument changes may refetch data older than two minutes. Explicit retry and pull-to-refresh bypass freshness; cached content stays visible during background refresh failure. Switching leagues uses `currentData` so old teams cannot appear under the new label.
 
-All colours, typography, spacing, corner radii, shadows and core control sizes live in `src/shared/theme/tokens.ts`. Native system typography scales with user settings. Feather icons are used through the assignment-required `@expo/vector-icons`. The pitch illustration is built with native Views, without a remote image dependency or animation.
+API code and provider schemas are separate from presentation. Authentication uses closure-based async logic rather than caching credentials in query arguments or async-thunk metadata. The full `/auth/me` response contains unnecessary private-looking test fields; an explicit allowlist discards passwords, bank data and other unneeded fields before Redux/UI use.
 
-## Verification
+### SecureStore versus AsyncStorage
+
+| Storage                  | Data                          | Behaviour                                                                        |
+| ------------------------ | ----------------------------- | -------------------------------------------------------------------------------- |
+| Expo SecureStore, native | Access and refresh token pair | One encrypted entry, device-only unlocked accessibility; no unencrypted fallback |
+| Memory, browser          | Access and refresh token pair | Ends on reload/close; no token cookies or persistent browser token storage       |
+| AsyncStorage             | Favourites and appearance     | Non-sensitive summaries and preference only; never credentials                   |
+
+Favourites use `@arenax/favourites/v1/{userId}` and a versioned, schema-validated summary document. The listener restores a new owner's collection on successful authentication. Buttons stay disabled until hydration finishes. Only meaningful add/remove/toggle actions trigger writes, so an initial empty Redux array cannot overwrite storage. Per-account queues serialize writes and reads; request and hydration IDs reject late completions. Corrupt data is retained until an explicit confirmed reset. Failed writes preserve visible changes and offer retry. Logout clears memory and query caches without deleting saved teams.
+
+### Smart Search and persistent dark mode
+
+`useDebounce<T>` replaces its timer on every value change and clears it on unmount. The field updates immediately; `HomeScreen` memoizes `filterTeams` using the **400 ms debounced value** and current league data. Normalization trims, collapses whitespace and lowercases both query and searchable information. Clear also follows the predictable 400 ms delay. League changes preserve the text and apply the same query to the new dataset. No remote request occurs for individual search characters.
+
+Appearance is stored at `@arenax/theme/v1`. `useAppearance` updates Redux immediately and saves through a serialized queue. Profile supports Light, Dark and System; first launch defaults to System. `AppProviders` loads the preference before navigation is displayed. Shared tokens drive screens, inputs, cards, empty states, skeletons, status bar and navigation colours. The selected preference is device-wide; favourites are account-specific.
+
+## Verification and device review
 
 ```powershell
 npm run typecheck
 npm run lint
 npm test
 npm run check
-npm run export:web
-npm run export:android
+npm run format:check
 npm run doctor
+npx expo install --check
+npm run export:web -- --output-dir artifacts/submission-web
+npm run export:android -- --output-dir artifacts/submission-android
 ```
 
-Jest uses `jest-expo`, React Native Testing Library and isolated native storage mocks. Tests cover API response filtering/errors, authentication validation, secure storage, refresh, restart restoration, transient failures, concurrent logout, preference recovery and protected navigation from both discovery stacks. Mocked native tests do not establish real device behaviour. Verification results and outstanding environment limitations are recorded in [VERIFICATION.md](VERIFICATION.md).
+The final code checks passed with **11 suites and 108 tests**. Expo Doctor passed **20/20**, SDK compatibility passed, and web/Android Hermes exports succeeded. Export is a bundle check, not an APK install. Tests mock network/native services and cover failure paths, storage races, account isolation, debounce timing, image fallback and protected navigation.
 
-## Next phases
+See [VERIFICATION.md](VERIFICATION.md) for actual evidence, [ASSIGNMENT_CHECKLIST.md](ASSIGNMENT_CHECKLIST.md) for the supplied marking criteria, and [MANUAL_TEST_GUIDE.md](MANUAL_TEST_GUIDE.md) for precise remaining device tests. No physical phone or emulator was tested in this environment.
 
-Phase 2 is complete; Phase 3 builds discovery and Smart Search; Phase 4 completes favourites and recovery flows; Phase 5 performs device QA, accessibility review and assignment handover. The implementation plan maps the supplied assignment requirements to those phases.
+## Screenshots
+
+These are **actual desktop Chrome captures**, not generated artwork or proof of native testing. Some screens are scrolled to show the relevant content.
+
+| Screen        | Actual capture                                                                                                                                                                             | Native capture still required              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| Login         | [Login](docs/screenshots/login-web.jpg)                                                                                                                                                    | `docs/screenshots/login-native.png`        |
+| Home          | [Discovery cards](docs/screenshots/home-web.jpg)                                                                                                                                           | `docs/screenshots/home-native.png`         |
+| Team Details  | [Team hero](docs/screenshots/team-details-web.jpg), [facts](docs/screenshots/team-facts-web.jpg)                                                                                           | `docs/screenshots/team-details-native.png` |
+| Favourites    | [Saved collection](docs/screenshots/favourites-web.jpg)                                                                                                                                    | `docs/screenshots/favourites-native.png`   |
+| Smart Search  | [Filtered result](docs/screenshots/smart-search-web.jpg), [no matches](docs/screenshots/search-empty-web.jpg)                                                                              | `docs/screenshots/smart-search-native.png` |
+| League filter | [NBA results](docs/screenshots/league-filter-web.jpg)                                                                                                                                      | Optional extra                             |
+| Dark mode     | [Profile](docs/screenshots/profile-dark-web.jpg), [restored Login](docs/screenshots/login-dark-restored-web.jpg), [restored collection](docs/screenshots/favourites-restored-dark-web.jpg) | Native dark-mode capture                   |
+
+Use the matching steps in the manual guide, take a phone screenshot using the device controls, copy it to the expected path above, then record device/OS/date. Those native filenames are instructions, not files claimed to exist.
+
+## Key decisions - drafts for student review
+
+These explanations describe the implementation. **Review them against the code and rewrite them in your own words before submission. They are not a claim that the student independently selected or reviewed every decision.**
+
+1. **Redux Toolkit and RTK Query.** Favourites, account status and appearance need to stay synchronized across screens. Reducers keep those updates predictable; RTK Query separately manages server data, loading/error state and request caching. This avoids copying fetched teams into a second manually maintained store.
+2. **Feature-based architecture.** Authentication, sports, favourites and search keep their logic close to the screens that use it. Shared UI and theme code are reused. A provider field change can be fixed in the sports adapter without rewriting a screen.
+3. **Debounced Smart Search.** The input stays responsive while a 400 ms timer waits for a pause in typing. Only its delayed value reaches the memoized filter. Search stays local to the selected free dataset, avoids rate-limit pressure and tells users what it covers.
+4. **Two storage responsibilities.** SecureStore protects native authentication tokens. AsyncStorage is appropriate for non-sensitive favourite summaries and theme preference, but not passwords or tokens. Separate keys and explicit restoration prevent one user's collection from leaking into another's state.
+
+## Optional Android APK configuration
+
+`eas.json` contains a preview profile with `android.buildType: apk`. No cloud build, upload, release or publication was run. After reviewing the source and approving a cloud source upload, configure your own Expo account/project and Android package identifier, then run:
+
+```powershell
+npx eas-cli@latest build --platform android --profile preview
+```
+
+This is optional and requires Expo account/project setup and signing choices. Do not create or edit generated native directories by hand. [Expo APK guidance](https://docs.expo.dev/build-reference/apk/).
+
+## Known limitations
+
+- DummyJSON registration is simulated and browser authentication is memory-only, as explained above.
+- TheSportsDB's free data is capped, rate-limited and sometimes incomplete; search covers only the selected available dataset.
+- Native device/emulator QA has not been performed. The APK profile is prepared, but no APK was built or uploaded.
+- The final npm audit reports **22 moderate, 0 high and 0 critical** findings in the existing dependency graph. Expo compatibility passes. No forced SDK/toolchain downgrade was applied; review compatible upstream fixes before a release. See the verification report.
+
+## Remaining submission work
+
+Run the native matrix in the manual guide, review the actual official assignment brief, record the maximum three-minute video using [DEMO_GUIDE.md](DEMO_GUIDE.md), and prepare with [VIVA_GUIDE.md](VIVA_GUIDE.md). Complete the genuine human-review/correction entry in [AI_USAGE.md](AI_USAGE.md). No video, official score, native test result or student review has been fabricated.

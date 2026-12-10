@@ -1,77 +1,59 @@
-# ArenaX implementation plan
+# ArenaX implementation plan and delivery record
 
-## Assignment context
+University of Moratuwa - IN3210 Mobile Applications Development - Assignment 2. Student index **234214X**. ArenaX: Discover Your Game. Sports domain, compulsory Smart Search twist and persistent dark mode bonus.
 
-University of Moratuwa · IN3210 — Mobile Applications Development  
-Assignment 2 — Build Your Own Discovery App · Index 234214X  
-ArenaX — Discover Your Game · Sports · Smart Search · Persistent dark mode
+The implementation follows the user's successive phase requests. In the supplied Phase 3/4 requests, discovery and Details belong to Phase 3 and Smart Search belongs to Phase 4; this supersedes the earlier foundation plan's tentative phase split. No separate official marking document was supplied. `ASSIGNMENT_CHECKLIST.md` maps the criteria provided in the final request without assigning grades.
 
-This plan is based on the request supplied for this project. No separate university marking rubric was supplied; check the official rubric before final submission. Phases 1 and 2 are implemented. This delivery completes Phase 2 only; discovery and persistent favourites remain in later phases.
+## Five phases
 
-## Five implementation phases
+| Phase                                  | Actual work                                                                                                                                                                                   | Delivery status                                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 1. Foundation                          | Expo/strict TypeScript, feature architecture, React Navigation native stacks/tabs, Redux/RTK Query setup, theme tokens and shared components, tooling and documentation                       | Implemented; previous history retained                                                          |
+| 2. Authentication                      | Real DummyJSON login/me/refresh, simulated registration with explicit explanation, RHF/Zod validation, secure native sessions, browser memory sessions, root protection, profile and logout   | Implemented; native storage/device restart checks still need device evidence                    |
+| 3. Sports discovery                    | Verified free TheSportsDB endpoints and five leagues, normalized models, RTK Query caching/errors, FlatList Home, independent Details and optional venue lookup                               | Implemented; live API/browser and automated verification recorded                               |
+| 4. Favourites, Smart Search, dark mode | Account-specific saved summaries, hydration/write guards, corruption/save recovery, synchronized screens, 400 ms local search, working league chips, System default and persistent appearance | Implemented; automated tests and browser restoration evidence recorded; native matrix pending   |
+| 5. Quality and submission preparation  | Functional/source review, screen-state regressions, dependency checks, web/Hermes exports, actual browser screenshots, checklist and manual/demo/viva guides, optional APK profile            | Engineering handover implemented; student review, native QA, final video and submission pending |
 
-| Phase                                    | Scope                                                                                                                                                                                                                              | Completion criteria                                                                                                                                                                                                                                                         |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1. Foundation - complete**             | Expo/TypeScript, feature architecture, typed navigation, Redux/RTK Query, reusable design system, account form foundations, persistence adapters, light/dark/system preference, tooling and documentation                          | Installable lockfile; Home/Favourites/Profile guest shell; ID-only details routes from both stacks; theme restores; clearly labelled unfinished services; type checking, lint and initial tests pass; bundling/startup checked where available; separate meaningful commits |
-| **2. Authentication - complete**         | DummyJSON login, simulated registration, schema-validated responses, secure native sessions, refresh, logout and account profile                                                                                                   | Real API login and simulated registration clearly distinguished; secure token storage; no credential logging; validated-session navigation; actionable errors; auth integration tests                                                                                       |
-| **3. Sports discovery and Smart Search** | Choose and document a real sports API, access limits and response schema; RTK Query endpoints; team list/details; league browsing; Smart Search with normalized queries, debouncing, sport/league filters and useful empty results | Real API-backed data; ID-based details fetch; caching, loading/skeleton/error/retry states; documented Smart Search behaviour; response validation; provider attribution and network/recovery tests                                                                         |
-| **4. Favourites and resilience**         | Save/remove team IDs; AsyncStorage persistence and restoration; resolve saved teams via the API; invalid/deleted team handling; finish settings and empty/retry paths                                                              | Favourites survive restarts and navigate to details; deduplication and clear migration policy; expected account/guest ownership; sensible offline behaviour; storage failures recover; final dark-mode audit                                                                |
-| **5. Quality and submission**            | Test Android/iOS where available; accessibility and dynamic text review; keyboard, safe-area and small-screen checks; release configuration; launcher branding; screenshots/demo; final README and AI usage disclosure             | Recorded device matrix, passing checks, working demo, rubric cross-check, no secrets/generated artefacts in Git, reproducible installation and documented limitations                                                                                                       |
+## Architectural decisions retained
 
-## Requirement tracking
+- `src/app/` is infrastructure, not Expo Router file routes. Use native stacks and bottom tabs. Details parameters contain only a string team ID.
+- API schemas/mappers remain in the feature, separate from screens. RTK Query owns sports server data; Redux owns account status, favourite summaries and appearance.
+- Only safe profile fields enter Redux. Native access/refresh tokens use one SecureStore entry; passwords are never persisted. Browser tokens remain in memory with no persistent token fallback.
+- Appearance and favourites use AsyncStorage for non-sensitive data. Theme is device-wide; favourites use the authenticated user ID in their key.
+- Hydrate favourites before enabling changes. Persist only meaningful mutations; serialize per-account operations and ignore stale completions. Logout clears memory, not the saved collection.
+- Search waits for the typed 400 ms debounce hook, then filters the selected league's returned dataset. Do not make a remote request per search character or imply a complete free league roster.
+- Shared tokens, Feather icons, accessible labels, 48 dp controls and safe/keyboard-aware containers are retained. Native folders remain generated and were not edited.
 
-| Supplied requirement                                            | Foundation delivery / follow-up                                                                          |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| React Native + Expo + strict TypeScript                         | Phase 1; SDK-compatible native installation and committed npm lockfile                                   |
-| Native Stack and Bottom Tab React Navigation                    | Phase 1; Auth and application root, Login/Register, Home/Favourites/Profile, both details routes         |
-| Redux Toolkit + typed hooks                                     | Phases 1-2; store factory, typed auth/session state, appearance and favourites contracts                 |
-| RTK Query                                                       | Phase 1 service and middleware; real endpoints and response mapping in Phase 3                           |
-| React Hook Form + Zod                                           | Phases 1-2; username login and full registration validation, public environment schema                   |
-| Expo SecureStore                                                | Phase 2 complete; atomic native token pairs, validation, refresh, logout and failure recovery            |
-| AsyncStorage                                                    | Phase 1 appearance persistence; favourite restoration in Phase 4                                         |
-| Smart Search twist                                              | Phase 1 type contract and disabled labelled UI; implementation and tests in Phase 3                      |
-| Persistent dark mode bonus                                      | Implemented in Phase 1; light/dark/system; restore gate and retry handling; native validation in Phase 5 |
-| Premium visual design                                           | Phase 1 palettes, type/spacing/radius/elevation tokens, Feather icons, hierarchy and reusable components |
-| AppButton, AppTextInput, ScreenContainer, AppHeader, IconButton | Phases 1-2; typed theme-aware controls, password reveal and visible keyboard focus                       |
-| LoadingState, ErrorState + retry, EmptyState, SkeletonCard      | Phase 1 reusable primitives; live data use in Phase 3                                                    |
-| FilterChip, FavouriteButton, TeamCard                           | Phase 1 typed components; real discovery/favourite wiring in Phases 3–4                                  |
-| Accessibility, disabled/loading, safe areas, 48 dp targets      | Phase 1 primitives; full screen reader/device audit in Phase 5                                           |
-| Jest, ESLint, useful scripts, environment, Git ignore           | Phase 1                                                                                                  |
-| README + AI_USAGE + five-phase plan                             | Phase 1 foundations, maintained across subsequent phases                                                 |
-| Feature-based commits without history rewriting                 | Phase 1 and all future changes                                                                           |
+## Phase 2 record
 
-## Architectural boundaries
+All four real DummyJSON endpoints were inspected before defining schemas. Login requires `/auth/me` and successful secure persistence before authenticated navigation. Explicit access rejection attempts refresh and validates again; transient failures retain credentials. Session operations are serialized so a late refresh cannot resurrect logout. Profile handles missing optional fields, appearance and logout confirmation. Public demo credentials are fixtures, not private project secrets.
 
-- Keep API response types/mappers in their feature; do not couple screen components to provider-specific response shapes.
-- Auth credentials use SecureStore on supported native platforms; never fall back to AsyncStorage for tokens. Browser preview uses memory-only credentials, with no cookie opt-in or persistent browser storage. Reloading requires sign-in again.
-- The Phase 1 guest access mode has been removed. Authenticated navigation requires a successful /auth/me check. Only allowlisted profile fields enter Redux; credentials stay in service closures and SecureStore.
-- Details routes accept `{ teamId: string }`. Fetch and cache team data by ID in Phase 3.
-- Appearance is loaded before navigation to avoid rendering the wrong theme after restoration; writes are serialized to preserve the last selection.
-- The favourites reducer is a state contract only in Phase 1. Do not claim persistence or allow unsupported saving until Phase 4.
-- Avoid creating empty directories, speculative API URLs, fabricated team records or unnecessary infrastructure.
+Registration is a simulation: `/users/add` returns a response but does not persist an account. Newly submitted credentials cannot sign in. DummyJSON has no server token-revocation endpoint. Native session behaviour is implemented and mock-tested; browser preview intentionally signs out on reload.
 
-## Decisions still needed in future phases
+## Phase 3 record
 
-1. Confirm the official assignment accepts DummyJSON simulated registration; permanent account creation requires a different backend and is outside Phase 2.
-2. Sports API, required fields, licensing/attribution, rate limits and credential handling.
-3. Final Smart Search acceptance criteria from the official rubric.
-4. Available Android/iOS devices for submission evidence.
+Verified `search_all_teams.php`, `searchteams.php`, `lookupteam.php`, `all_leagues.php` and the supplemental `lookupvenue.php` with free key 123. Premier League, NBA, NFL, NHL and IPL returned real teams. Responses currently use `strBadge`, `strBanner`, fanart fields and `idVenue`; stadium capacity is `venues[].intCapacity`.
 
-## Phase 2 implementation - 10 December 2026
+The API adapter validates envelopes and identity, hides missing optional facts, deduplicates IDs and normalizes errors, including HTML HTTP 429 responses. Home uses FlatList and current-argument results; Details fetches independently by ID. Real cards replace the old navigation previews. Team image failures use themed fallback icons; external websites are validated HTTP(S) only.
 
-- Inspected live login, authenticated user, refresh and simulated user-add responses before defining Zod response schemas. Implemented a dedicated API adapter with 15-second request timeouts and sanitized validation, credential, network and server errors.
-- Added React Hook Form/Zod username login, password reveal, public demo fill, six-field registration, disabled/loading submissions and duplicate guards. Registration returns to Login with an explicit simulation explanation and demo instructions.
-- Verified public demonstration credentials: **emilys / emilyspass**. These are public DummyJSON fixtures, not private project credentials. No real tokens are committed or logged.
-- Native sessions store access/refresh tokens together in an atomic SecureStore entry with device-only unlocked accessibility. Startup validates /auth/me; explicit expiry attempts /auth/refresh and validates again. Invalid refresh sessions are removed. Network/server/response failures preserve credentials and show retry; initial navigation stays gated.
-- Revalidate on foreground and every 60 seconds while active. Previously validated users retain their UI during temporary service failures and receive a retry notice. Serialized session operations and state guards prevent late refreshes from restoring a logged-out account.
-- Logout removes current and legacy credential keys, clears account-specific in-memory favourites and query cache, and unmounts protected navigation. Failed secure deletion blocks navigation until retry succeeds.
-- Profile shows initials, full name, username, email, account source and session protection; handles missing optional fields; preserves functioning light/dark/system preferences and adds logout confirmation.
-- API, validation, encrypted-storage mocks, state/service lifecycle, concurrency and navigation tests are recorded in VERIFICATION.md. No new dependencies or native directories were added.
+The free provider caps lists, rate-limits requests and can contain inconsistent facts. Its documentation restricts team-name search even though Chelsea worked during live checks. The app therefore uses local Smart Search and documents the limits instead of requiring a paid plan or substituting mock production data.
 
-### DummyJSON limitation
+## Phase 4 record
 
-POST /users/add is a simulation: it returns a user-like response but does not persist the account. That username/password cannot subsequently authenticate. Use an existing public DummyJSON user for sign-in. Logout clears the local session; DummyJSON provides no server token-revocation endpoint. Do not use this public mock backend for production accounts or sensitive registration data.
+Favourites now store allowlisted team summaries with a version and per-user key. State supports add/remove/toggle and selectors; duplicates do not create new entries. Listeners restore on owner changes and save meaningful changes. Mutation guards, hydration IDs, revision tracking and per-user queues prevent initial-empty writes and stale account updates. Read failures preserve the stored value; explicit reset requires confirmation. Write failures retain visible changes and offer retry. Saved summary cards render without a sports request.
 
-### Next-phase boundaries
+Smart Search updates its field immediately but derives matches only from the memoized 400 ms delayed query and loaded league data. It supports partial names/country/league, case and whitespace normalization, clear/no-match states, timer cleanup and horizontal functional chips. Query text survives league changes and `currentData` prevents old rows under a new label.
 
-Sports APIs and Smart Search remain Phase 3; favourite persistence/ownership remain Phase 4. Future protected API integrations should extend the session service rather than place credentials in RTK Query arguments or Redux actions. Real Android/iOS SecureStore, restart, back-button, keyboard, small-screen and screen-reader checks remain part of device QA.
+Appearance already persisted through a serialized service; the final implementation sets first-use/default recovery to System and preserves Light/Dark/System selection. Navigation is gated until preference restoration. Browser dark preference and saved collection were observed after reload and sign-in.
+
+## Phase 5 verification and remaining work
+
+- Final code checks: strict TypeScript and ESLint passed; **108 tests in 11 suites** passed; formatting passed.
+- Expo Doctor **20/20** and SDK dependency compatibility passed. Final web and Android Hermes exports succeeded. No APK build or installed-device launch is claimed.
+- Actual desktop captures are under `docs/screenshots/`; no native screenshots were fabricated. Browser review covered real login, discovery, Details, favourite selection/collection, search/no-match/clear, league switch, dark mode and restoration.
+- No Android emulator tools were available and no Android/iOS device test ran. `MANUAL_TEST_GUIDE.md` supplies the remaining native matrix, force-quit, isolation, accessibility and screenshot steps.
+- `DEMO_GUIDE.md` provides a maximum three-minute plan; `VIVA_GUIDE.md` provides 30 implementation-based questions. These are preparation materials, not evidence of a recorded video or student understanding.
+- `AI_USAGE.md` records assistance and leaves genuine student review/correction pending. Student must review the official brief, perform native QA, record the video and submit their work.
+- `eas.json` prepares an optional preview APK profile. No cloud build, source upload, repository publication or release was performed.
+
+See `VERIFICATION.md` for exact commands and environment limitations and `git log --oneline` for the preserved feature-based history.

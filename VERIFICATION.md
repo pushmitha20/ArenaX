@@ -1,140 +1,113 @@
-# Phase 2 verification
+# ArenaX final verification
 
-Verified on **10 December 2026**, Windows. Phase 1 historical results are retained below.
+Date: **10 December 2026** (Asia/Colombo). Environment: Windows, Node.js **24.16.0**, npm **11.13.0**, Expo **58.1.2**, React Native **0.88.2**, React **19.3.0**.
 
-## Phase 2 automated checks
+This report covers the final implementation through Phases 3-5, preserving the completed authentication foundation. Automated, live-API, desktop-browser and native-device evidence are distinguished below. No university marks are claimed.
 
-| Check                                                              | Result                                                                                         |
-| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| `npm run typecheck`                                                | Passed; strict source and test checking                                                        |
-| `npm run lint`                                                     | Passed; zero errors or warnings                                                                |
-| `npm test`                                                         | Passed; 6 suites, 55 tests                                                                     |
-| `npm run format:check`                                             | Passed                                                                                         |
-| `npm run export:web -- --output-dir artifacts/phase2-web-verified` | Passed with subprocess permission; 686 modules, web bundle and assets exported                 |
-| `npm run export:android -- --output-dir artifacts/phase2-android`  | Passed with compiler subprocess permission; 1,028 modules, Hermes bytecode and assets exported |
-| `git diff --check`                                                 | Passed                                                                                         |
+## Final automated results
 
-## Live DummyJSON contract checks
+| Command/check                                                         | Actual result                                                                             |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `npm run typecheck`                                                   | Passed; strict source and tests                                                           |
+| `npm run lint`                                                        | Passed; zero errors/warnings, no disabled rules                                           |
+| `npm test`                                                            | Passed; **11 suites, 108 tests**, zero failures/snapshots                                 |
+| `npm run check`                                                       | Passed; TypeScript, ESLint and Jest in sequence                                           |
+| `npm run format:check`                                                | Passed                                                                                    |
+| `npm run doctor`                                                      | **20/20 checks passed**                                                                   |
+| `npx expo install --check`                                            | Dependencies are up to date for SDK 58                                                    |
+| `npm run export:web -- --output-dir artifacts/submission-web`         | Passed; 703 modules, web bundle and assets exported                                       |
+| `npm run export:android -- --output-dir artifacts/submission-android` | Passed; 1,044 modules, Android Hermes bytecode and assets exported                        |
+| `git diff --check`                                                    | Passed                                                                                    |
+| Local documentation links and screenshot file signatures              | Checked before final documentation commits                                                |
+| `npm audit`                                                           | **22 moderate, 0 high, 0 critical** findings; audit exits nonzero because findings remain |
 
-Actual calls were made before defining response schemas. No live tokens/password responses were saved to disk or logged.
+Type checking, lint and the complete test suite were rerun after the final canonical-summary cleanup. The formatter and link checks also cover the handover documents. Bundle exports were refreshed after the final source change; generated bundles stay under ignored `artifacts/`.
 
-| Endpoint / case                                | Observed result                                                   |
-| ---------------------------------------------- | ----------------------------------------------------------------- |
-| POST /auth/login, emilys / emilyspass          | 200; profile fields plus accessToken and refreshToken             |
-| GET /auth/me with returned access token        | 200; full provider user; minimal safe profile mapped by allowlist |
-| POST /auth/refresh with returned refresh token | 200; accessToken and refreshToken                                 |
-| POST /auth/login with incorrect password       | 400; Invalid credentials                                          |
-| GET /auth/me with invalid token                | 401; Invalid/Expired Token!                                       |
-| POST /users/add with synthetic demo data       | 201; simulated user response with id 209 and echoed fields        |
+The installed SDK compatibility checks pass. The moderate audit findings remain in the existing dependency graph; a forced SDK/toolchain downgrade was not applied. Review compatible upstream updates before a release. This is a disclosed dependency limitation, not a claim of a clean vulnerability audit.
 
-The /auth/me response includes a password, bank and other unnecessary data. The app strips these at the API boundary. Registration is simulated and never persists an account; the UI explains this before submitting and after returning to Login. Public demonstration credentials: **emilys / emilyspass**.
+## What the automated tests exercise
 
-The initial sandboxed Android export could not spawn Hermes (`EPERM`); the permitted retry succeeded. The sandboxed web export generated assets but stayed open after completion; its permitted retry exited successfully. Outputs use separate ignored artifact directories to avoid sharing an export destination.
+- Login/registration validation, public-account compatibility, mismatch placement, API error normalization, 15-second auth timeout and response allowlisting.
+- SecureStore availability, atomic native token pair, device-only accessibility, corrupted entries, sanitized native failures and current/legacy key deletion.
+- Fresh-store session restoration, refresh/revalidation, invalid-session cleanup, temporary-failure preservation, duplicate login and logout/refresh races.
+- Sports provider mapping, optional/null fields, invalid rows/envelopes, deduplication, actual image/venue fields and safe website URLs.
+- Independent Details without a Home cache, query-cache reuse, missing teams, request retry and cached results after background failure.
+- Skeleton/empty/error distinctions, pull-to-refresh, missing optional facts, long overview expansion, broken artwork fallback and separate heart/card actions.
+- Favourite add/remove/toggle, duplicate prevention, canonical persisted summaries, user-specific keys, fresh-store restoration, delayed hydration, late prior-user results, corruption preservation/reset and save retry.
+- Exact 399/400 ms debounce timing, timer cancellation on unmount, normalized partial matching and no-match results.
+- Complete navigation flows through Login, Home, Details, Favourites, Profile and confirmed/cancelled logout, plus local-search request counts and cached league changes.
+- Appearance serialization, default System selection, read/write failure recovery and restoration into a new store.
 
-## Phase 2 tests exercised
+Tests use mocked network and native services and API-shaped fixtures only under `__tests__/fixtures/`. Passing them does not establish actual Keychain/Keystore behaviour, OS process termination or native rendering. A React test timing/animation-frame teardown issue was corrected without disabling assertions or lint rules.
 
-- Login required fields and short public-account credentials; trimming without changing passwords; valid/international names, invalid email/username, short password and confirmation mismatch.
-- Real API adapter request construction, response allowlisting, simulated registration without confirmation, credential vs authorization errors, service failures, malformed responses and 15-second abort timeout. Network requests are mocked in Jest.
-- Native encrypted atomic token pairs, device-only accessibility, unavailable secure storage, corrupt entries, sanitized native errors, current/legacy key deletion and failed-deletion reporting. No AsyncStorage token fallback.
-- Login requires /me and successful secure storage; fresh-store restoration; expired access-token refresh and revalidation; invalid refresh cleanup; temporary network/server/response failures preserve credentials; retry recovery.
-- Duplicate login and registration protection; disabled pending registration; credentials excluded from Redux state; logout clears account state; failed logout gates navigation and retries; in-flight refresh cannot resurrect logout; browser memory-only sessions disappear in a fresh service.
-- Root startup gate, offline restoration retry, empty login, password reveal, incorrect login, registration validation and simulation notice, authenticated Home/Profile identity, logout confirmation/cancellation, removal of protected screens, and ID-only details from both discovery stacks.
-- Phase 1 preference tests retained.
+## Real DummyJSON checks
 
-## Phase 2 browser review and remaining limits
+| Case                                         | Observed response                                |
+| -------------------------------------------- | ------------------------------------------------ |
+| Login emilys / emilyspass                    | 200; accessToken, refreshToken and profile       |
+| Authenticated `/auth/me`                     | 200; provider fields checked before allowlisting |
+| `/auth/refresh` using returned refresh token | 200; new access/refresh token fields             |
+| Incorrect login password                     | 400, Invalid credentials                         |
+| Invalid token to `/auth/me`                  | 401, Invalid/Expired Token                       |
+| Synthetic `/users/add`                       | 201; simulated response, no permanent account    |
+| Login michaelw / michaelwpass                | 200; verified second public test account         |
 
-Started Metro with `npx expo start --localhost --port 8081`. The browser-access host was unavailable, so native Chrome automation was used. The web bundle mounted Login, showed the public demo option, disabled sign-in controls with a loading indicator during submission, then completed real DummyJSON sign-in and displayed **WELCOME, Emily Johnson**. Profile displayed EJ initials, full name, username and email. Light/dark profile themes and the confirmation interaction were inspected visually; confirmed logout returned to Login with no authenticated tabs. Browser autofill can populate existing localhost credentials; use the public-demo fill before testing. No unrelated saved credentials were submitted.
+No raw live tokens, echoed passwords or bank fields were saved to files/logs. Only intentionally public demonstration credentials are documented. Registration simulation is explicit before submission and in the Login return notice. Native credentials have no AsyncStorage fallback; browser tokens stay in memory and end on reload.
 
-Metro emitted a sandbox `spawn EPERM` while attempting to install React Native DevTools, but continued, bundled the web app and supported the complete live sign-in/profile/logout review. This optional tooling warning did not prevent the app from running. The temporary Metro server was stopped after review; run `npm start` to restart it.
+## Real TheSportsDB checks
 
-**No Android/iOS device or emulator testing was performed.** Jest SecureStore mocks establish JavaScript contracts, not actual Keychain/Keystore security or restart behaviour. Native persistence, hardware back, keyboard avoidance, screen readers, dynamic text and narrow phone layouts still need device QA. Browser sessions intentionally do not persist across reloads. DummyJSON is a public mock service with simulated registration and no server token revocation.
+Base: `https://www.thesportsdb.com/api/v1/json/123/`.
 
-## Phase 2 commits
+| Endpoint/case                                   | Observed response                                                   |
+| ----------------------------------------------- | ------------------------------------------------------------------- |
+| `search_all_teams.php?l=English Premier League` | 200; 10 real soccer teams                                           |
+| Same endpoint, NBA                              | 200; 10 basketball teams                                            |
+| Same endpoint, NFL                              | 200; 10 American Football teams                                     |
+| Same endpoint, NHL                              | 200; 10 Ice Hockey teams                                            |
+| Same endpoint, Indian Premier League            | 200; 10 Cricket teams                                               |
+| `searchteams.php?t=Arsenal`                     | 200; one Arsenal record                                             |
+| `searchteams.php?t=Chelsea`                     | 200; one Chelsea record, despite stricter documented search wording |
+| `lookupteam.php?id=133604`                      | 200; Arsenal                                                        |
+| `lookupteam.php?id=133613`                      | 200; Manchester City, independently of a discovery list             |
+| Unknown numeric team ID                         | 200; `teams: null`                                                  |
+| `all_leagues.php`                               | 200; ten soccer league records, not a complete sports catalogue     |
+| `lookupvenue.php?id=15528`                      | 200; Emirates Stadium, `intCapacity: 60338`                         |
+| Repeated probing                                | HTTP 429, including HTML error bodies and absent CORS headers       |
 
-- ff89851 - feat(auth): implement DummyJSON authentication
-- 554e528 - feat(auth): add secure session persistence
-- 192e8c9 - feat(profile): implement user profile and logout
-- The subsequent test(auth): cover authentication validation commit includes tests, fixes and updated documentation. Use `git log --oneline` for its hash.
+Successful responses exposed actual fields including `strBadge`, `strBanner`, fanart, `idVenue` and venue `intCapacity`; the code does not invent values for missing optional fields. Provider data can be outdated or inconsistent, including facts such as founding year. Free league lists are capped and the documented quota is 30 requests/minute. Live access can vary. The UI exposes errors/retry, uses caching and does not issue a sports request for every search character. `scripts/verify-sports-api.mjs` is an optional live probe and stops at 429; Jest never calls the live service.
 
----
+## Desktop-browser review and screenshots
 
-# Phase 1 verification
+Metro served the actual web application. The browser-access host was unavailable, so the computer-use skill's native Chrome controls were used. An isolated Chrome window kept unrelated tabs out of saved captures. Screenshot bytes were preserved as the JPEG format returned by the capture API, with matching `.jpg` filenames.
 
-Verified on **10 December 2026**, Windows, Node.js **24.16.0**, npm **11.13.0**.
+Observed directly:
 
-## Automated results
+- Real public-demo sign-in and personalized Emily header/profile.
+- Premier League cards, badge loading and a heart changing state without opening Details.
+- Independent Arsenal Details, real artwork and the separately loaded stadium capacity.
+- A saved summary/count in Favourites, with the same selected state as Home/Details.
+- Immediate search text followed by delayed reduction from ten teams to one for `ars`, a distinct no-match state, clear/reset and a real NBA dataset replacing the soccer dataset.
+- Light and dark Profile/navigation/shared UI. Dark Login remained after a full browser reload.
+- After reload and sign-in, the saved Arsenal collection was observed again in dark Favourites. Re-sign-in involved a manual interaction during the review; it is not represented as an automated login step.
+- Earlier Phase 2 browser review verified logout confirmation and return to Login; final automated navigation tests cover the preserved flow.
 
-| Check                                                               | Result                                                                        |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Clean `npm ci --offline --no-audit` with the downloaded local cache | Passed; full clean installation succeeded before the final formatter addition |
-| Final `npm ci --dry-run --offline --no-audit`                       | Passed; final package metadata and lockfile agree                             |
-| `npm run typecheck`                                                 | Passed; strict TypeScript, including test files                               |
-| `npm run lint`                                                      | Passed; zero errors or warnings                                               |
-| `npm test`                                                          | Passed; **4 suites, 12 tests**                                                |
-| `npm run check`                                                     | Passed; type checking, ESLint and Jest                                        |
-| `npm run format:check`                                              | Passed                                                                        |
-| `npx expo install --check` with registry access                     | Passed; dependencies are up to date for SDK 58                                |
-| `npm run doctor` with subprocess/network access                     | **20/20 checks passed**                                                       |
-| `npm run export:web`                                                | Passed; browser JavaScript and assets exported                                |
-| `npm run export:android` with subprocess permission                 | Passed; **1,020 modules**, Android Hermes bytecode and assets exported        |
-| `npm ls --depth=0`                                                  | Passed; no invalid or unmet top-level dependencies                            |
-| `git diff --check`                                                  | Passed after normalizing trailing whitespace                                  |
+Twelve actual desktop captures and their descriptions are in `docs/screenshots/README.md`. Required Login/Home/Details/Favourites/Search captures exist. These are desktop-browser screenshots, not native-device screenshots or generated mockups.
 
-The first sandboxed Android export failed to launch Hermes with `spawn EPERM`. The same export passed after allowing execution of the bundled compiler. This was an environment restriction, not a code or dependency conflict.
+## Environment restrictions and native evidence
 
-## Test coverage exercised
+Sandboxed Expo commands initially encountered compiler/DevTools `spawn EPERM` and restricted registry requests. Doctor/compatibility checks and web/Android exports succeeded with approved subprocess/network access. Metro continued to run despite the optional React Native DevTools-install warning and served the complete app.
 
-- Valid and invalid account form inputs, email trimming, short passwords and confirmation mismatch placement.
-- No secure credential writes when native encrypted storage is unavailable; native session read/write/delete contract.
-- Appearance defaults for absent/corrupt storage, last-write ordering after rapid changes, restoration into a fresh Redux store, write failure/retry and read failure/retry.
-- Registration screen navigation and validation without creating an authenticated account.
-- Explicit guest access, team details from both Home and Favourites using ID-only parameters, and returning to the auth stack after leaving preview.
+**No Android emulator, physical Android phone, iOS simulator or iPhone test was run.** Neither `adb` nor emulator tooling was available on PATH. An Android Hermes export is not an APK build or device install. The following remain **Implemented but not device-tested**:
 
-Jest mocks native storage and safe-area APIs. These tests verify JavaScript contracts, not actual Keychain/Keystore, native layout or device behaviour.
+- Real SecureStore/Keychain/Keystore persistence and native force-quit session restoration.
+- Native favourites/theme restoration across OS process termination.
+- Hardware Back protection, native keyboard avoidance, safe areas and narrow/dynamic-text layouts.
+- TalkBack/VoiceOver and native contrast/touch-target review.
 
-## Startup and manual review
+`MANUAL_TEST_GUIDE.md` gives exact expected results and a blank device matrix. Native screenshot paths in README are clearly labelled instructions. An optional preview APK profile exists in `eas.json`, but no cloud build, signing, upload or release was run. No video has been recorded. Official rubric sign-off and genuine student review/correction remain pending.
 
-Expo started with `npx expo start --localhost --port 8081` and served the browser bundle. Chrome opened the local application and its window title reached **Login**, confirming the initial navigation screen mounted. Metro reported a successful web bundle and no application error in the captured startup output.
+## Git delivery
 
-The browser automation host was unavailable. A native Chrome fallback opened the application, but accessibility/screenshot capture timed out twice (`get_window_state`). **A complete visual browser review was not possible.** The temporary development server was stopped after this check; run `npm start` to restart it.
+Existing commits were preserved. Phase 3 added API (`19995eb`), Home (`88f0a43`), independent Details (`99906f0`) and sports tests (`e20046f`). Phase 4 added favourite state (`e1b4804`), account persistence (`346cd18`), debounce (`88b942d`), search/chips (`558c461`), System-aware persistent theme (`951c0d2`) and integration tests (`45d8640`). Final functional fixes (`d016883`), complete screen regressions (`af8f43d`) and canonical-summary cleanup (`d809002`) follow them. Final documentation and demo/viva guide commits complete the handover; use `git log --oneline` for their hashes.
 
-**No Android emulator, physical Android device, iOS simulator or iPhone test was run.** Android bytecode export is not an APK build or device launch. Native persistence, screen-reader behaviour, keyboard interactions and dynamic-text layouts still need device review.
-
-## Installed foundation technologies
-
-The exact complete graph is recorded in `package-lock.json`. Representative installed versions:
-
-| Technology                                           | Installed version         |
-| ---------------------------------------------------- | ------------------------- |
-| Expo / React Native / React                          | 58.1.2 / 0.88.2 / 19.3.0  |
-| TypeScript                                           | 6.0.3                     |
-| React Navigation native / native stack / bottom tabs | 7.5.3 / 7.21.2 / 7.22.1   |
-| Redux Toolkit (including RTK Query) / React Redux    | 2.16.0 / 9.3.1            |
-| React Hook Form / Zod / Zod form resolver            | 7.93.0 / 4.6.7 / 5.9.2    |
-| Expo SecureStore / AsyncStorage                      | 58.0.4 / 2.2.0            |
-| Feather via `@expo/vector-icons`                     | 15.1.1                    |
-| Jest / jest-expo / React Native Testing Library      | 30.5.2 / 58.0.16 / 13.3.3 |
-| ESLint / eslint-config-expo                          | 9.39.5 / 58.0.4           |
-| Prettier / Expo Doctor                               | 3.10.2 / 1.21.9           |
-
-## Dependency audit and follow-up
-
-`npm audit` reports **22 moderate, 0 high, 0 critical** findings in the installed graph, involving transitive `glob`/`minimatch` dependencies through Expo fingerprinting and Jest tooling. A nonbreaking `npm audit fix` updated seven packages; the reported findings remain. npm's forced suggestions would downgrade Expo to SDK 52 or alter the SDK-selected Jest toolchain. No forced downgrade or unverified dependency override was applied. Review compatible upstream updates before a release.
-
-The install also emits upstream deprecation notices, including the SDK-selected ESLint 9 line. Expo's compatibility check and Doctor both pass with the installed versions.
-
-## Review before later phases
-
-1. Run the application on an SDK 58 compatible Expo Go installation or development build, then validate theme restoration after a full restart.
-2. Review the light/dark layouts, keyboard, dynamic type, safe areas and touch targets on a phone.
-3. Select the real authentication and sports services during Phases 2–3; Phase 1 requires no API configuration or credentials.
-4. Finish the student review log in `AI_USAGE.md` and check the official university marking rubric.
-
-## Git history
-
-The generated template commit (`154cd3a`) was retained. Foundation work was split into:
-
-- `a9aa969` — `chore: initialize ArenaX Expo application`
-- `15f1688` — `feat: establish application design system`
-- `56fc12b` — `feat: configure typed navigation and Redux store`
-- A subsequent `test: verify Phase 1 foundation and document results` commit contains the tests and this report. Use `git log --oneline` for its hash.
+No squash, backdating, repository publication or release upload was performed. Earlier foundation test counts were 12 (Phase 1) and 55 (Phase 2); the current result is 108 tests.
