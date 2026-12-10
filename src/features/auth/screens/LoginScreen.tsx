@@ -21,7 +21,7 @@ export function LoginScreen({ navigation }: NativeStackScreenProps<AuthStackPara
   const [checked, setChecked] = useState(false);
   const { control, handleSubmit, resetField } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: '', password: '' },
+    defaultValues: { username: '', password: '' },
   });
   return (
     <ScreenContainer>
@@ -46,16 +46,15 @@ export function LoginScreen({ navigation }: NativeStackScreenProps<AuthStackPara
         </View>
         <Controller
           control={control}
-          name="email"
+          name="username"
           render={({ field: { onChange, onBlur, value, ref }, fieldState }) => (
             <AppTextInput
-              label="Email address"
-              icon="mail"
-              placeholder="you@example.com"
-              keyboardType="email-address"
+              label="Username"
+              icon="user"
+              placeholder="Your DummyJSON username"
               autoCapitalize="none"
               autoCorrect={false}
-              autoComplete="email"
+              autoComplete="username"
               value={value}
               onChangeText={onChange}
               onBlur={onBlur}

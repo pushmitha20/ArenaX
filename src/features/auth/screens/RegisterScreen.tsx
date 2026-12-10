@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -10,9 +10,12 @@ import { AppButton } from '../../../shared/components/AppButton';
 import { AppTextInput } from '../../../shared/components/AppTextInput';
 import { ScreenContainer } from '../../../shared/components/ScreenContainer';
 import { Surface } from '../../../shared/components/Surface';
+import { authApi, authErrorMessage } from '../api/authApi';
 
 const fields = [
-  { name: 'name', label: 'Your name', placeholder: 'Alex Morgan', icon: 'user' },
+  { name: 'firstName', label: 'First name', placeholder: 'Alex', icon: 'user' },
+  { name: 'lastName', label: 'Last name', placeholder: 'Morgan', icon: 'user' },
+  { name: 'username', label: 'Username', placeholder: 'alex.morgan', icon: 'at-sign' },
   { name: 'email', label: 'Email address', placeholder: 'you@example.com', icon: 'mail' },
   { name: 'password', label: 'Password', placeholder: 'At least 8 characters', icon: 'lock' },
   {
@@ -26,10 +29,26 @@ const fields = [
 export function RegisterScreen({
   navigation,
 }: NativeStackScreenProps<AuthStackParamList, 'Register'>) {
-  const [checked, setChecked] = useState(false);
-  const { control, handleSubmit, resetField } = useForm<RegisterValues>({
+  const [error, setError] = useState<string | null>(null);
+  const submitting = useRef(false);
+  const { control, handleSubmit, resetField, formState: { isSubmitting } } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { name: '', email: '', password: '', confirmPassword: '' },
+    defaultValues: { firstName: '', lastName: '', username: '', email: '', password: '', confirmPassword: '' },
+  });
+  const submit = handleSubmit(async (values) => {
+    if (submitting.current) return;
+    submitting.current = true;
+    setError(null);
+    try {
+      await authApi.register(values);
+      resetField('password');
+      resetField('confirmPassword');
+      navigation.popTo('Login', { registrationSimulated: true });
+    } catch (cause) {
+      setError(authErrorMessage(cause));
+    } finally {
+      submitting.current = false;
+    }
   });
   return (
     <ScreenContainer>
@@ -42,7 +61,8 @@ export function RegisterScreen({
       <Surface>
         <AppText variant="heading">Create your account</AppText>
         <AppText variant="caption" tone="secondary">
-          Form preview. Account creation will be available in Phase 2.
+          DummyJSON demo: registration is simulated. It does not save an account, and these
+          credentials will not work for sign-in. Use a public demo account to explore ArenaX.
         </AppText>
         {fields.map((item) => (
           <Controller
@@ -55,11 +75,12 @@ export function RegisterScreen({
                 placeholder={item.placeholder}
                 icon={item.icon}
                 secureTextEntry={item.name === 'password' || item.name === 'confirmPassword'}
-                autoCapitalize={item.name === 'name' ? 'words' : 'none'}
+                editable={!isSubmitting}
+                autoCapitalize={item.name === 'firstName' || item.name === 'lastName' ? 'words' : 'none'}
                 autoCorrect={false}
                 keyboardType={item.name === 'email' ? 'email-address' : 'default'}
                 autoComplete={
-                  item.name === 'name' ? 'name' : item.name === 'email' ? 'email' : 'new-password'
+                  item.name === 'firstName' ? 'given-name' : item.name === 'lastName' ? 'family-name' : item.name === 'username' ? 'username' : item.name === 'email' ? 'email' : 'new-password'
                 }
                 value={value}
                 onChangeText={onChange}
@@ -71,24 +92,18 @@ export function RegisterScreen({
           />
         ))}
         <AppButton
-          title="Check registration form"
+          title="Register"
           icon="arrow-right"
-          onPress={() => {
-            void handleSubmit(() => {
-              setChecked(true);
-              resetField('password');
-              resetField('confirmPassword');
-            })();
-          }}
+          loading={isSubmitting}
+          onPress={() => { void submit(); }}
         />
-        {checked && (
-          <AppText variant="caption" tone="primary" accessibilityLiveRegion="polite">
-            Form validated. No account was created or credentials stored. Authentication arrives in
-            Phase 2.
+        {error && (
+          <AppText variant="caption" tone="danger" accessibilityLiveRegion="polite">
+            {error}
           </AppText>
         )}
       </Surface>
-      <AppButton title="Back to sign in" variant="ghost" onPress={() => navigation.goBack()} />
+      <AppButton title="Back to sign in" variant="ghost" disabled={isSubmitting} onPress={() => navigation.goBack()} />
     </ScreenContainer>
   );
 }
