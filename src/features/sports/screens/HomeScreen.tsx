@@ -23,6 +23,7 @@ import { useGetTeamsByLeagueQuery } from '../api/sportsApi';
 import { sportsErrorMessage } from '../api/sportsErrors';
 import { DEFAULT_LEAGUE, DISCOVERY_LEAGUES } from '../constants/leagues';
 import { toggleFavourite } from '../../favourites/store/favouritesSlice';
+import { favouriteSummary } from '../../favourites/types/favourite';
 import type { Team } from '../types/team';
 
 const teamKey = (team: Team) => team.id;
@@ -31,7 +32,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
   const dispatch = useAppDispatch();
   const { selectTheme } = useAppearance();
   const user = useAppSelector((state) => state.auth.user);
-  const favourites = useAppSelector((state) => state.favourites.teamIds);
+  const favourites = useAppSelector((state) => state.favourites.teams);
   const [league, setLeague] = useState(DEFAULT_LEAGUE);
   const {
     currentData: teams,
@@ -47,9 +48,10 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
   );
   const toggleTeam = useCallback(
     (teamId: string) => {
-      dispatch(toggleFavourite(teamId));
+      const team = teams?.find((item) => item.id === teamId);
+      if (team) dispatch(toggleFavourite(favouriteSummary(team)));
     },
-    [dispatch],
+    [dispatch, teams],
   );
   const waiting = isFetching || isLoading || isUninitialized;
   const sport = DISCOVERY_LEAGUES.find((item) => item.name === league)?.sport;
@@ -70,7 +72,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
         renderItem={({ item }) => (
           <TeamCard
             team={item}
-            favourite={favourites.includes(item.id)}
+            favourite={favourites.some((team) => team.id === item.id)}
             onOpen={openTeam}
             onToggleFavourite={toggleTeam}
           />

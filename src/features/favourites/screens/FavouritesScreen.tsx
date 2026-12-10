@@ -13,7 +13,7 @@ export function FavouritesScreen({
   navigation,
 }: NativeStackScreenProps<FavouritesStackParamList, 'Favourites'>) {
   const t = useAppTheme();
-  const ids = useAppSelector((state) => state.favourites.teamIds);
+  const ids = useAppSelector((state) => state.favourites.teams.map((team) => team.id));
   return (
     <ScreenContainer scroll={false} style={{ flex: 1, padding: 0, gap: 0 }}>
       <FlatList

@@ -28,6 +28,7 @@ import { isTeamId } from '../api/sportsTransforms';
 import { sportsErrorMessage } from '../api/sportsErrors';
 import { SportsImage } from '../components/SportsImage';
 import type { Team } from '../types/team';
+import { favouriteSummary } from '../../favourites/types/favourite';
 import { toggleFavourite } from '../../favourites/store/favouritesSlice';
 import { openWebLink } from '../utils/openWebLink';
 
@@ -155,7 +156,9 @@ function InfoRow({
 function TeamProfile({ team }: { team: Team }) {
   const t = useAppTheme();
   const dispatch = useAppDispatch();
-  const selected = useAppSelector((state) => state.favourites.teamIds.includes(team.id));
+  const selected = useAppSelector((state) =>
+    state.favourites.teams.some((item) => item.id === team.id),
+  );
   const {
     currentData: venue,
     error: venueError,
@@ -205,7 +208,7 @@ function TeamProfile({ team }: { team: Team }) {
             icon="heart"
             accessibilityLabel={`${selected ? 'Remove' : 'Save'} ${team.name} ${selected ? 'from' : 'to'} session favourites`}
             variant={selected ? 'secondary' : 'primary'}
-            onPress={() => dispatch(toggleFavourite(team.id))}
+            onPress={() => dispatch(toggleFavourite(favouriteSummary(team)))}
           />
           <AppText variant="caption" tone="secondary">
             Selections clear after restart or logout. Persistent favourites arrive in Phase 4.

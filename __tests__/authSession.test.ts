@@ -165,14 +165,14 @@ it('clears account state and credentials on logout', async () => {
   const { store, storage } = setup();
   await store.dispatch(restoreSession());
   await store.dispatch(signIn(credentials));
-  store.dispatch(toggleFavourite('team-1'));
+  store.dispatch(toggleFavourite({ id: '133604', name: 'Arsenal' }));
   await store.dispatch(logout());
   expect(store.getState().auth).toMatchObject({
     status: 'signedOut',
     user: null,
     initialization: 'ready',
   });
-  expect(store.getState().favourites.teamIds).toEqual([]);
+  expect(store.getState().favourites.teams).toEqual([]);
   expect(await storage.read()).toBeNull();
 });
 it('blocks navigation after a failed logout and supports retry', async () => {
