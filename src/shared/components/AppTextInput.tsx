@@ -64,6 +64,7 @@ export function AppTextInput({
           style={[
             {
               flex: 1,
+              minWidth: 0,
               minHeight: t.size.input,
               paddingVertical: t.spacing.md,
               color: t.colors.text,

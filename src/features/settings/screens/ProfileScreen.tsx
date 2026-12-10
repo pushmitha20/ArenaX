@@ -1,7 +1,9 @@
-import { View } from 'react-native';
-import Feather from '@expo/vector-icons/Feather';
-import { useAppDispatch } from '../../../app/store/hooks';
+import { useState } from 'react';
+import { Platform, View } from 'react-native';
+import { useAppDispatch, useAppSelector } from '../../../app/store/hooks';
 import { logout } from '../../auth/store/authThunks';
+import { SessionNotice } from '../../auth/components/SessionNotice';
+import { userDisplayName, userInitials } from '../../auth/userDisplay';
 import { useAppearance } from '../hooks/useAppearance';
 import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 import { ScreenContainer } from '../../../shared/components/ScreenContainer';
@@ -15,18 +17,47 @@ import { APP } from '../../../shared/constants/app';
 export function ProfileScreen() {
   const t = useAppTheme();
   const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.auth.user);
+  const [confirmingLogout, setConfirmingLogout] = useState(false);
   const { themeMode, saveError, selectTheme } = useAppearance();
   return (
     <ScreenContainer>
       <AppHeader eyebrow="MAKE YOURSELF AT HOME" title="Your corner." />
+      <SessionNotice />
       <Surface>
-        <Feather name="user" size={32} color={t.colors.primary} />
-        <View>
-          <AppText variant="heading">Guest explorer</AppText>
-          <AppText tone="secondary">You’re previewing the ArenaX foundation.</AppText>
+        <View
+          accessibilityLabel={`Profile initials: ${userInitials(user)}`}
+          style={{
+            width: 80,
+            minHeight: 80,
+            borderRadius: t.radius.pill,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: t.colors.primarySoft,
+          }}
+        >
+          <AppText variant="title" tone="primary">
+            {userInitials(user)}
+          </AppText>
         </View>
+        <View>
+          <AppText variant="heading">{userDisplayName(user)}</AppText>
+          <AppText tone="secondary">@{user?.username || 'Unavailable'}</AppText>
+        </View>
+        <AppText variant="label">Email address</AppText>
+        <AppText tone="secondary">{user?.email?.trim() || 'Email not provided'}</AppText>
+      </Surface>
+      <Surface>
+        <AppText variant="heading">Account information</AppText>
+        <AppText tone="secondary">Account ID: {user?.id ?? 'Unavailable'}</AppText>
+        <AppText tone="secondary">Provider: DummyJSON public demo</AppText>
         <AppText variant="caption" tone="secondary">
-          Account details and session management arrive in Phase 2.
+          {Platform.OS === 'web'
+            ? 'Session protection: memory only. Reloading this page ends your session.'
+            : 'Session protection: encrypted on this device with Expo SecureStore.'}
+        </AppText>
+        <AppText variant="caption" tone="secondary">
+          Public test account. Registration is simulated and does not create a permanent account.
         </AppText>
       </Surface>
       <Surface>
@@ -75,15 +106,38 @@ export function ProfileScreen() {
           {'\n'}Student index: {APP.studentIndex}
         </AppText>
         <AppText variant="caption" tone="secondary">
-          Sports · Smart Search · Phase 1
+          Sports · Smart Search · Phase 2
         </AppText>
       </Surface>
-      <AppButton
-        title="Log out"
-        icon="log-out"
-        variant="secondary"
-        onPress={() => { void dispatch(logout()); }}
-      />
+      {confirmingLogout ? (
+        <Surface>
+          <AppText variant="heading" accessibilityRole="header">
+            Log out of ArenaX?
+          </AppText>
+          <AppText tone="secondary">
+            This clears your saved session on this device. You will need to sign in again.
+          </AppText>
+          <AppButton
+            title="Confirm logout"
+            icon="log-out"
+            onPress={() => {
+              void dispatch(logout());
+            }}
+          />
+          <AppButton
+            title="Stay signed in"
+            variant="ghost"
+            onPress={() => setConfirmingLogout(false)}
+          />
+        </Surface>
+      ) : (
+        <AppButton
+          title="Log out"
+          icon="log-out"
+          variant="secondary"
+          onPress={() => setConfirmingLogout(true)}
+        />
+      )}
     </ScreenContainer>
   );
 }

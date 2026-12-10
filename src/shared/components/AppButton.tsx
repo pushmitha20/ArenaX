@@ -1,4 +1,5 @@
 import Feather from '@expo/vector-icons/Feather';
+import { useState } from 'react';
 import { ActivityIndicator, Pressable, type PressableProps, View } from 'react-native';
 import { useAppTheme } from '../theme/ThemeProvider';
 import { AppText } from './AppText';
@@ -16,9 +17,12 @@ export function AppButton({
   disabled,
   variant = 'primary',
   icon,
+  onFocus,
+  onBlur,
   ...props
 }: Props) {
   const t = useAppTheme();
+  const [focused, setFocused] = useState(false);
   const inactive = disabled || loading;
   const color = variant === 'primary' ? t.colors.onPrimary : t.colors.primary;
   return (
@@ -28,8 +32,18 @@ export function AppButton({
       accessibilityLabel={props.accessibilityLabel ?? title}
       accessibilityState={{ disabled: !!inactive, busy: loading }}
       disabled={inactive}
+      onFocus={(event) => {
+        setFocused(true);
+        onFocus?.(event);
+      }}
+      onBlur={(event) => {
+        setFocused(false);
+        onBlur?.(event);
+      }}
       style={({ pressed }) => ({
         minHeight: t.size.button,
+        borderWidth: 2,
+        borderColor: focused ? t.colors.text : 'transparent',
         borderRadius: t.radius.md,
         paddingHorizontal: t.spacing.lg,
         justifyContent: 'center',
@@ -49,6 +63,7 @@ export function AppButton({
           gap: t.spacing.sm,
           alignItems: 'center',
           paddingVertical: t.spacing.md,
+          maxWidth: '100%',
         }}
       >
         {loading ? (
@@ -56,7 +71,7 @@ export function AppButton({
         ) : icon ? (
           <Feather name={icon} size={20} color={color} />
         ) : null}
-        <AppText variant="label" style={{ color }}>
+        <AppText variant="label" style={{ color, flexShrink: 1, textAlign: 'center' }}>
           {loading ? 'Please wait…' : title}
         </AppText>
       </View>

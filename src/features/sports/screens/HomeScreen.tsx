@@ -13,14 +13,18 @@ import { IconButton } from '../../../shared/components/IconButton';
 import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 import { useAppearance } from '../../settings/hooks/useAppearance';
 import { DiscoveryHero } from '../components/DiscoveryHero';
+import { useAppSelector } from '../../../app/store/hooks';
+import { userDisplayName } from '../../auth/userDisplay';
+import { SessionNotice } from '../../auth/components/SessionNotice';
 
 export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParamList, 'Home'>) {
   const t = useAppTheme();
   const { selectTheme } = useAppearance();
+  const user = useAppSelector((state) => state.auth.user);
   return (
     <ScreenContainer>
       <AppHeader
-        eyebrow="ARENAX / DISCOVERY"
+        eyebrow={`WELCOME, ${userDisplayName(user)}`}
         title="Find your next favourite."
         right={
           <IconButton
@@ -30,6 +34,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
           />
         }
       />
+      <SessionNotice />
       <DiscoveryHero />
       <AppTextInput
         label="Smart Search"
@@ -54,8 +59,8 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
           <AppText variant="heading">Built for what’s next</AppText>
         </View>
         <AppText tone="secondary">
-          You’re exploring the Phase 1 foundation: navigation, reusable design and your saved
-          appearance preference.
+          You're signed in to ArenaX. Live teams and Smart Search arrive in Phase 3; your appearance
+          preference is already saved on this device.
         </AppText>
         <AppButton
           title="Preview team details screen"
