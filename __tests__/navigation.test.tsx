@@ -144,7 +144,9 @@ it('toggles password visibility and shows incorrect-credential errors', async ()
   fireEvent.press(screen.getByRole('button', { name: 'Use public demo credentials' }));
   fetchMock.mockResolvedValueOnce(response({ message: 'Invalid credentials' }, 400));
   fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
-  await screen.findByText('Incorrect username or password. Please try again.');
+  await screen.findByText(
+    'Incorrect username or password. DummyJSON registration is simulated, so newly registered credentials cannot sign in. Select "Use public demo credentials", then tap "Sign In".',
+  );
   expect(store.getState().auth.status).toBe('signedOut');
 });
 it('validates registration and explains the successful simulated response on Login', async () => {
