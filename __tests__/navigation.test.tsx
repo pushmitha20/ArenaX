@@ -79,6 +79,25 @@ async function login() {
   fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
   await screen.findByText('Find your next favourite.');
 }
+async function registerSuccessfully() {
+  await screen.findByText('Welcome to ArenaX');
+  fireEvent.press(screen.getByRole('button', { name: 'Create an account' }));
+  await screen.findByText('Create your account');
+  for (const [label, value] of [
+    ['First name', 'Alex'],
+    ['Last name', 'Morgan'],
+    ['Username', 'alex.morgan'],
+    ['Email address', 'alex@example.com'],
+    ['Password', 'password123'],
+    ['Confirm password', 'password123'],
+  ])
+    fireEvent.changeText(screen.getByLabelText(label!), value!);
+  fetchMock.mockResolvedValueOnce(
+    response({ id: 209, username: 'alex.morgan', firstName: 'Alex', lastName: 'Morgan' }, 201),
+  );
+  fireEvent.press(screen.getByRole('button', { name: 'Register' }));
+  await screen.findByText('Registration successful!');
+}
 it('gates all navigation until saved-session validation completes', async () => {
   let resolve!: (value: typeof tokens | null) => void;
   jest.mocked(secureSession.read).mockReturnValueOnce(
@@ -149,11 +168,58 @@ it('validates registration and explains the successful simulated response on Log
     response({ id: 209, username: 'alex.morgan', firstName: 'Alex', lastName: 'Morgan' }, 201),
   );
   fireEvent.press(screen.getByRole('button', { name: 'Register' }));
-  await screen.findByText('Demo registration complete');
-  expect(screen.getByText(/No permanent account was created/)).toBeTruthy();
+  await screen.findByText('Registration successful!');
+  expect(
+    screen.getByText(
+      'This is a demo registration. Sign in with our public test account to start exploring ArenaX.',
+    ),
+  ).toBeTruthy();
   expect(store.getState().auth.status).toBe('signedOut');
   expect(secureSession.write).not.toHaveBeenCalled();
   expect(fetchMock).toHaveBeenCalledTimes(1);
+});
+it('dismisses the registration success banner without showing it again on return', async () => {
+  renderApplication();
+  await registerSuccessfully();
+  fireEvent.press(screen.getByRole('button', { name: 'Dismiss success notification' }));
+  expect(screen.queryByText('Registration successful!')).toBeNull();
+  fireEvent.press(screen.getByRole('button', { name: 'Create an account' }));
+  await screen.findByText('Create your account');
+  fireEvent.press(screen.getByRole('button', { name: 'Back to sign in' }));
+  await screen.findByText('Welcome to ArenaX');
+  expect(screen.queryByText('Registration successful!')).toBeNull();
+});
+it('fills the public demo from the success banner while keeping its password masked', async () => {
+  renderApplication();
+  await screen.findByText('Welcome to ArenaX');
+  fireEvent.press(screen.getByRole('button', { name: 'Show password' }));
+  expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(false);
+  await registerSuccessfully();
+  fireEvent.press(screen.getByRole('button', { name: 'Use demo credentials' }));
+  expect(screen.getByLabelText('Username').props.value).toBe('emilys');
+  expect(screen.getByLabelText('Password').props.value).toBe('emilyspass');
+  expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(true);
+  expect(screen.queryByText('Registration successful!')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Use public demo credentials' })).toBeTruthy();
+});
+it('starts both registration passwords hidden and toggles them independently', async () => {
+  renderApplication();
+  await screen.findByText('Welcome to ArenaX');
+  fireEvent.press(screen.getByRole('button', { name: 'Create an account' }));
+  await screen.findByText('Create your account');
+  expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(true);
+  expect(screen.getByLabelText('Confirm password').props.secureTextEntry).toBe(true);
+  fireEvent.press(screen.getByRole('button', { name: 'Show password' }));
+  expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(false);
+  expect(screen.getByLabelText('Confirm password').props.secureTextEntry).toBe(true);
+  fireEvent.press(screen.getByRole('button', { name: 'Show confirm password' }));
+  expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(false);
+  expect(screen.getByLabelText('Confirm password').props.secureTextEntry).toBe(false);
+  fireEvent.press(screen.getByRole('button', { name: 'Hide password' }));
+  expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(true);
+  expect(screen.getByLabelText('Confirm password').props.secureTextEntry).toBe(false);
+  fireEvent.press(screen.getByRole('button', { name: 'Hide confirm password' }));
+  expect(screen.getByLabelText('Confirm password').props.secureTextEntry).toBe(true);
 });
 it('synchronizes saved teams across Home, Details and Favourites, then logs out safely', async () => {
   const store = renderApplication();
@@ -280,5 +346,5 @@ it('keeps registration disabled during a pending request and prevents duplicate 
   await act(async () => {
     resolve(response({ id: 209, username: 'alex.morgan' }, 201));
   });
-  await screen.findByText('Demo registration complete');
+  await screen.findByText('Registration successful!');
 });
