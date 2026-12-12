@@ -9,7 +9,7 @@ A sports discovery app for **University of Moratuwa, IN3210 - Mobile Application
 | Compulsory twist | **Smart Search**         |
 | Selected bonus   | **Persistent dark mode** |
 
-ArenaX connects to real public APIs, lets you browse teams from five sports, opens independent team profiles and saves a separate collection for each signed-in account. The implementation is ready for student review; native device QA and the final video remain student submission tasks.
+ArenaX connects to real public APIs, lets you browse teams from five sports, opens independent team profiles and saves a separate collection for each signed-in account. The student reports Android Expo Go testing on a Samsung Galaxy A12 on 12 December 2026; Android/Expo Go versions, force-stop method, native screenshots, student review and the final video remain submission tasks. See [FINAL_SUBMISSION_AUDIT.md](FINAL_SUBMISSION_AUDIT.md) for the 12 December 2026 readiness audit.
 
 ## Features
 
@@ -146,13 +146,13 @@ npm run export:web -- --output-dir artifacts/submission-web
 npm run export:android -- --output-dir artifacts/submission-android
 ```
 
-The final code checks passed with **11 suites and 108 tests**. Expo Doctor passed **20/20**, SDK compatibility passed, and web/Android Hermes exports succeeded. Export is a bundle check, not an APK install. Tests mock network/native services and cover failure paths, storage races, account isolation, debounce timing, image fallback and protected navigation.
+The 12 December 2026 audit independently passed `npm run check`: **13 suites and 138 tests**, TypeScript and ESLint. Formatting and current web/Android Hermes exports also passed. The audit found Expo `58.1.2` installed where SDK 58 expects `~58.1.3`; it was updated with `npx expo install --fix`, after which Expo Doctor passes **20/20** and `npx expo install --check` is clean. Export is a bundle check, not an APK install. Tests mock network/native services and cover failure paths, storage races, account isolation, debounce timing, image fallback and protected navigation.
 
-See [VERIFICATION.md](VERIFICATION.md) for actual evidence, [ASSIGNMENT_CHECKLIST.md](ASSIGNMENT_CHECKLIST.md) for the supplied marking criteria, and [MANUAL_TEST_GUIDE.md](MANUAL_TEST_GUIDE.md) for precise remaining device tests. No physical phone or emulator was tested in this environment.
+See [VERIFICATION.md](VERIFICATION.md) for evidence, [ASSIGNMENT_CHECKLIST.md](ASSIGNMENT_CHECKLIST.md) for the supplied marking criteria, and [MANUAL_TEST_GUIDE.md](MANUAL_TEST_GUIDE.md) for the device record. The student reports Android Expo Go passes for login/registration, Smart Search, league filters, Details refresh/back, session/favourites/dark-mode persistence and Emily/Michael account isolation. These were not independently repeated by the auditor. The device (Samsung Galaxy A12) and test date (12 December 2026) were supplied by the student; the Android version, Expo Go version and force-stop method are awaiting student confirmation. iOS, keyboard/accessibility checks and native screenshots remain unverified.
 
 ## Screenshots
 
-These are **actual desktop Chrome captures**, not generated artwork or proof of native testing. Some screens are scrolled to show the relevant content.
+These are **desktop Chrome captures recorded on 10 December 2026**, not proof of native testing. They predate the current Login, Home, search and favourite-control changes. Retain them as historical evidence or replace them with genuine captures of the final version. Some screens are scrolled to show the relevant content.
 
 | Screen        | Actual capture                                                                                                                                                                             | Native capture still required              |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
@@ -162,7 +162,7 @@ These are **actual desktop Chrome captures**, not generated artwork or proof of 
 | Favourites    | [Saved collection](docs/screenshots/favourites-web.jpg)                                                                                                                                    | `docs/screenshots/favourites-native.png`   |
 | Smart Search  | [Filtered result](docs/screenshots/smart-search-web.jpg), [no matches](docs/screenshots/search-empty-web.jpg)                                                                              | `docs/screenshots/smart-search-native.png` |
 | League filter | [NBA results](docs/screenshots/league-filter-web.jpg)                                                                                                                                      | Optional extra                             |
-| Dark mode     | [Profile](docs/screenshots/profile-dark-web.jpg), [restored Login](docs/screenshots/login-dark-restored-web.jpg), [restored collection](docs/screenshots/favourites-restored-dark-web.jpg) | Native dark-mode capture                   |
+| Dark mode     | [Profile](docs/screenshots/profile-dark-web.jpg), [restored Login](docs/screenshots/login-dark-restored-web.jpg), [restored collection](docs/screenshots/favourites-restored-dark-web.jpg) | `docs/screenshots/dark-mode-native.png`    |
 
 Use the matching steps in the manual guide, take a phone screenshot using the device controls, copy it to the expected path above, then record device/OS/date. Those native filenames are instructions, not files claimed to exist.
 
@@ -189,9 +189,9 @@ This is optional and requires Expo account/project setup and signing choices. Do
 
 - DummyJSON registration is simulated and browser authentication is memory-only, as explained above.
 - TheSportsDB's free data is capped, rate-limited and sometimes incomplete; search covers only the selected available dataset.
-- Native device/emulator QA has not been performed. The APK profile is prepared, but no APK was built or uploaded.
-- The final npm audit reports **22 moderate, 0 high and 0 critical** findings in the existing dependency graph. Expo compatibility passes. No forced SDK/toolchain downgrade was applied; review compatible upstream fixes before a release. See the verification report.
+- Android Expo Go QA (Samsung Galaxy A12, 12 December 2026) is student-reported; Android/Expo Go versions, force-stop details and native captures are absent. iOS and full accessibility/device-layout coverage are unverified. The APK profile is prepared, but no APK was built or uploaded.
+- The registry-backed audit on 12 December 2026 reports **22 moderate, 0 high and 0 critical** findings. Expo compatibility passes after the patch update. No forced SDK/toolchain downgrade was applied; review compatible upstream fixes before a release. See the verification report.
 
 ## Remaining submission work
 
-Run the native matrix in the manual guide, review the actual official assignment brief, record the maximum three-minute video using [DEMO_GUIDE.md](DEMO_GUIDE.md), and prepare with [VIVA_GUIDE.md](VIVA_GUIDE.md). Complete the genuine human-review/correction entry in [AI_USAGE.md](AI_USAGE.md). No video, official score, native test result or student review has been fabricated.
+Complete the native evidence record (Android/Expo Go versions, force-stop method) and missing checks in the manual guide, capture the native screenshots, review the official assignment brief, record the video using [DEMO_GUIDE.md](DEMO_GUIDE.md), and prepare with [VIVA_GUIDE.md](VIVA_GUIDE.md). The guide targets at most three minutes; confirm the official duration, filename and submission format. Review the Key decisions drafts and complete the truthful human-review entry in [AI_USAGE.md](AI_USAGE.md), including a genuine correction only if one actually occurred. No video, official score, native evidence or student explanation has been fabricated.
