@@ -12,6 +12,7 @@ import { IconButton } from '../../../shared/components/IconButton';
 import { ScreenContainer } from '../../../shared/components/ScreenContainer';
 import { Surface } from '../../../shared/components/Surface';
 import { authApi, authErrorMessage } from '../api/authApi';
+import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 
 const fields = [
   { name: 'firstName', label: 'First name', placeholder: 'Alex', icon: 'user' },
@@ -30,6 +31,7 @@ const fields = [
 export function RegisterScreen({
   navigation,
 }: NativeStackScreenProps<AuthStackParamList, 'Register'>) {
+  const t = useAppTheme();
   const [error, setError] = useState<string | null>(null);
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
@@ -72,14 +74,14 @@ export function RegisterScreen({
     }
   };
   return (
-    <ScreenContainer>
+    <ScreenContainer style={{ padding: t.spacing.lg, gap: t.spacing.lg }}>
       <AppHeader
         eyebrow="JOIN THE DISCOVERY"
         title="Make it your game."
         onBack={isSubmitting ? undefined : () => navigation.goBack()}
       />
       <AppText tone="secondary">Your teams. Your leagues. One place to discover them all.</AppText>
-      <Surface>
+      <Surface style={{ gap: t.spacing.md, padding: t.spacing.lg }}>
         <AppText variant="heading">Create your account</AppText>
         <AppText variant="caption" tone="secondary">
           DummyJSON demo: registration is simulated. It does not save an account, and these
