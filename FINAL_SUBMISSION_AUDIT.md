@@ -14,7 +14,7 @@ Screenshot follow-up: began at 62 local commits; supplied native evidence is now
 | Mocked API                    | All Jest tests (mocked network, SecureStore, AsyncStorage)                                                                                                            |
 | Live API                      | Not repeated today. Earlier live results (10 December) are in `VERIFICATION.md`                                                                                       |
 | Student-reported native       | Samsung Galaxy A12, Expo Go, 12 December 2026, the flows listed in the brief                                                                                          |
-| Awaiting student confirmation | Android version, Expo Go version, force-stop method                                                                                                                   |
+| Awaiting student confirmation | Android 12, Expo Go 58.0.5 confirmed; force-stop record below                                                                                                         |
 
 ## Verification results (actual)
 
@@ -54,7 +54,7 @@ Handling of missing API fields (optional facts hidden, no fabricated data), HTTP
 ## Corrections made in this audit
 
 1. `expo` patch update 58.1.2 to 58.1.3 (`package.json`, `package-lock.json`): fixes the Expo Doctor failure that otherwise appears at submission. The lock diff also contains transitive updates pulled by Expo 58.1.3 (for example Babel 7.29.19 and a new `@expo/dom-webview`); Jest, TypeScript, ESLint, Doctor and both exports pass afterwards. **Not exercised on a device.** Re-test one login and one favourite on the phone with `npm ci` before submitting.
-2. Documentation reconciled to current facts: README, `ASSIGNMENT_CHECKLIST.md` (108/11 to 138/13, Doctor 20/20), `VERIFICATION.md` (new dated section), `MANUAL_TEST_GUIDE.md`, `DEMO_GUIDE.md`, `DEVELOPMENT_PLAN.md`, `VIVA_GUIDE.md`, `AI_USAGE.md`. Student-supplied device (Samsung Galaxy A12) and date (12 December 2026) recorded as student-reported; Android version, Expo Go version and force-stop method remain "awaiting student confirmation".
+2. Documentation reconciled to current facts: README, `ASSIGNMENT_CHECKLIST.md` (108/11 to 138/13, Doctor 20/20), `VERIFICATION.md` (new dated section), `MANUAL_TEST_GUIDE.md`, `DEMO_GUIDE.md`, `DEVELOPMENT_PLAN.md`, `VIVA_GUIDE.md`, `AI_USAGE.md`. Student-supplied device (Samsung Galaxy A12) and date (12 December 2026) recorded as student-reported; Android 12 and Expo Go 58.0.5 are now student-confirmed; force-stop results are documented separately.
 3. Created this report; README linked to it before it existed.
 4. Prettier formatting applied to documentation files that previously failed `format:check` (README, MANUAL_TEST_GUIDE, DEVELOPMENT_PLAN, and later ASSIGNMENT_CHECKLIST and VERIFICATION).
 
@@ -68,7 +68,7 @@ README contains: overview, assignment table, stack, install and exact commands (
 
 **Screenshots (updated 12 December 2026).** All 14 actual native PNGs are supplied from Samsung Galaxy A12, Android, Expo Go, captured 12 December 2026. They decode at 720 x 1600 and have been visually reviewed. The [screenshot index](docs/screenshots/README.md) records every filename; the README gallery covers Login, Registration, Home, team listing, Details/facts, Favourites/empty state, Smart Search/no results, and Light/Dark appearance. All image paths are relative. The 12 obsolete browser JPEGs were removed after native replacement validation.
 
-Native screenshot delivery is complete. Still images alone do not verify restart persistence or secure storage. Android/Expo Go versions and the force-stop method still await confirmation; other runtime results remain student-reported.
+Native screenshot delivery is complete. Still images alone do not verify restart persistence or secure storage. Android 12 and Expo Go 58.0.5 are student-confirmed; force-stop results are recorded separately; other runtime results remain student-reported.
 
 ## Remaining issues
 
@@ -77,7 +77,7 @@ Native screenshot delivery is complete. Still images alone do not verify restart
 | Historical audit: `main` was 14 commits ahead of `origin/main` (then `bb578e1`); final local commits require explicit push approval | REQUIRES STUDENT ACTION |
 | Final screenshot/documentation commits are prepared locally; pushing awaits explicit approval                                       | REQUIRES STUDENT ACTION |
 | Confirm GitHub repository `pushmitha20/ArenaX` is public                                                                            | NOT VERIFIED            |
-| Android version, Expo Go version, force-stop method                                                                                 | REQUIRES STUDENT ACTION |
+| Android 12, Expo Go 58.0.5 confirmed; force-stop record below                                                                       | REQUIRES STUDENT ACTION |
 | Native screenshots (14 PNGs; see screenshot index)                                                                                  | READY                   |
 | Rewrite Key decisions and demo narration in own words                                                                               | REQUIRES STUDENT ACTION |
 | AI_USAGE: confirm ChatGPT/Copilot use and write a genuine human-correction entry                                                    | REQUIRES STUDENT ACTION |
@@ -109,7 +109,7 @@ After the student is satisfied with the Key decisions and AI entries, those edit
 ## Submission checklist
 
 1. `npm ci`, then `npm run check` and `npm run doctor` on your machine; start `npm start` and do one login, favourite and search on the Galaxy A12.
-2. Fill in Android version, Expo Go version and force-stop method in `MANUAL_TEST_GUIDE.md`.
+2. Review the confirmed Android 12 / Expo Go 58.0.5 physical-device record in `MANUAL_TEST_GUIDE.md`.
 3. Review the supplied 14 native screenshots and completed README gallery; retain the separate persistence testing record.
 4. Rewrite the Key decisions; complete the AI_USAGE entries truthfully.
 5. Review the separate local screenshot/documentation commits; push only after explicit approval and confirm the repository is public.

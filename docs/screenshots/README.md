@@ -1,12 +1,14 @@
 # ArenaX native screenshot evidence
 
 - Device: **Samsung Galaxy A12**
-- Platform: **Android**
-- Runtime: **Expo Go**
+- Platform: **Android 12**
+- Runtime: **Expo Go 58.0.5**
+- Project Expo SDK: **58**
+- Testing environment: **Physical Android device**
 - Capture date: **12 December 2026**
 - Screenshot type: **Actual native application captures**
 
-Device/runtime/date information was supplied by the student. Android and Expo Go version numbers were not supplied. All 14 files decode as PNG images at 720 x 1600 pixels and were visually reviewed. Captures include scrolled views where appropriate; original image bytes are preserved.
+Device/runtime/date information was supplied by the student. The student confirmed Android 12, Expo Go 58.0.5 and project Expo SDK 58 on a physical Android device. All 14 files decode as PNG images at 720 x 1600 pixels and were visually reviewed. Captures include scrolled views where appropriate; original image bytes are preserved.
 
 | Filename                                                   | Screen             | Feature demonstrated                                            |
 | ---------------------------------------------------------- | ------------------ | --------------------------------------------------------------- |

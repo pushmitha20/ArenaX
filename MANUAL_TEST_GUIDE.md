@@ -2,6 +2,10 @@
 
 Use this guide to complete the device evidence record and remaining checks before submission. **Android Expo Go results below are student-reported and were not independently repeated by the auditor.** Historical desktop-browser captures and independent automated evidence are in `VERIFICATION.md`.
 
+## Confirmed device configuration
+
+Student-performed native testing on 12 December 2026 used a physical Samsung Galaxy A12, Android 12, Expo Go 58.0.5 and project Expo SDK 58. The student supplied 14 actual native application captures. AI verification covers repository inspection and automated checks; it did not independently repeat these phone tests.
+
 ## Preparation
 
 1. Install with `npm ci`; start Metro with `npm start` and open the SDK 58 compatible Expo Go project. Keep phone and computer on a reachable network. A preview APK can be built later from `eas.json` after approving the cloud upload and configuring the student's Expo project.
@@ -51,7 +55,7 @@ With TalkBack/VoiceOver, verify input labels, password reveal, selected league, 
 
 ## Supplied phone screenshots
 
-All 14 actual native PNGs from Samsung Galaxy A12 / Android / Expo Go, captured 12 December 2026, are supplied. See the [complete inventory](docs/screenshots/README.md) for filenames and features. Android and Expo Go version numbers still await confirmation.
+All 14 actual native PNGs from Samsung Galaxy A12 / Android / Expo Go, captured 12 December 2026, are supplied. See the [complete inventory](docs/screenshots/README.md) for filenames and features. Confirmed configuration: Android 12, Expo Go 58.0.5, project Expo SDK 58; physical Android device.
 
 | Required evidence | Supplied file                                                                          | Visible state                        |
 | ----------------- | -------------------------------------------------------------------------------------- | ------------------------------------ |
@@ -66,9 +70,9 @@ Registration, empty favourites and light appearance captures are also in the ind
 
 ## Test record - fill with actual results
 
-| Date                                | Device/OS/runtime                                                                        | Flows exercised                                                                                                          | Result and defect/reference                                                                                                                                                              |
-| ----------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 12 December 2026 (student-reported) | Samsung Galaxy A12 / Expo Go; Android and Expo Go versions awaiting student confirmation | Login/registration, search, filters, Details refresh/back, session/favourites/theme persistence, Emily/Michael isolation | Student reports pass, including native back navigation and refresh; force-stop method awaiting student confirmation; 14 native captures supplied; accessibility checks still outstanding |
-| Pending                             | iPhone/iOS simulator                                                                     | A-H, safe areas, VoiceOver                                                                                               | Not run in the development environment                                                                                                                                                   |
+| Date                                | Device/OS/runtime                                                                          | Flows exercised                                                                                                          | Result and defect/reference                                                                                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 12 December 2026 (student-reported) | Samsung Galaxy A12 / Android 12 / Expo Go 58.0.5 / project SDK 58; physical Android device | Login/registration, search, filters, Details refresh/back, session/favourites/theme persistence, Emily/Michael isolation | Student reports pass, including native back navigation and refresh; force-stop method awaiting student confirmation; 14 native captures supplied; accessibility checks still outstanding |
+| Pending                             | iPhone/iOS simulator                                                                       | A-H, safe areas, VoiceOver                                                                                               | Not run in the development environment                                                                                                                                                   |
 
 After testing, add exact results to `VERIFICATION.md` and update `ASSIGNMENT_CHECKLIST.md`. Do not convert a status to Verified just because a guide exists.

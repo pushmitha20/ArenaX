@@ -2,7 +2,7 @@
 
 This is a preparation plan and draft narration, not a recorded video. Student: **234214X**. Review the code, practise the actions and rewrite the narration naturally in your own words. Keep the final recording **at or below 3:00**.
 
-The three-minute budget is the repository's preparation target; the official brief has not been supplied to this audit. Confirm its duration, filename, format and upload rules. As of 12 December 2026, 138 tests in 13 suites pass and Expo Doctor passes 20/20. Android QA (Samsung Galaxy A12) is student-reported; complete the Android/Expo Go version record and capture the final UI.
+The three-minute budget is the repository's preparation target; the official brief has not been supplied to this audit. Confirm its duration, filename, format and upload rules. As of 12 December 2026, 138 tests in 13 suites pass and Expo Doctor passes 20/20. Android QA (Samsung Galaxy A12) is student-reported; Android 12 and Expo Go 58.0.5 are confirmed; 14 native UI captures are supplied.
 
 ## Before recording
 

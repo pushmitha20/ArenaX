@@ -66,6 +66,8 @@ Student index: **234214X**. See FINAL_SUBMISSION_AUDIT.md for the 12 December 20
 
 Native screenshots establish visible UI states only; restart persistence remains student-reported and needs the documented method.
 
+Confirmed student test configuration: physical Samsung Galaxy A12 / Android 12 / Expo Go 58.0.5 / project Expo SDK 58, tested 12 December 2026; 14 native captures supplied.
+
 ## Completion boundary
 
-The application code, automated verification, desktop-browser review and handover documents are complete. All 14 native screenshots are supplied and reviewed. The complete native test log (including versions and force-stop method), remaining accessibility/iOS checks, genuine student review, the recorded video and submission remain separate tasks. Follow `MANUAL_TEST_GUIDE.md`, record actual results and update this checklist only after those actions occur.
+The application code, automated verification, desktop-browser review and handover documents are complete. All 14 native screenshots are supplied and reviewed. The complete native test log (including the force-stop method), remaining accessibility/iOS checks, genuine student review, the recorded video and submission remain separate tasks. Follow `MANUAL_TEST_GUIDE.md`, record actual results and update this checklist only after those actions occur.
