@@ -1,5 +1,4 @@
 import { View } from 'react-native';
-import Feather from '@expo/vector-icons/Feather';
 import { AppText } from '../../../shared/components/AppText';
 import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 
@@ -10,19 +9,16 @@ export function DiscoveryHero({ compact = false }: { compact?: boolean }) {
       style={{
         backgroundColor: t.colors.hero,
         borderRadius: t.radius.lg,
-        padding: t.spacing.xl,
-        gap: compact ? t.spacing.md : t.spacing.xl,
+        padding: compact ? t.spacing.lg : t.spacing.xl,
+        gap: compact ? t.spacing.sm : t.spacing.xl,
         overflow: 'hidden',
       }}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <AppText variant="eyebrow" style={{ color: t.colors.heroMuted }}>
-          DISCOVER YOUR GAME
-        </AppText>
-        <Feather name="arrow-up-right" size={24} color={t.colors.heroMuted} />
-      </View>
-      <AppText variant="title" style={{ color: t.colors.onHero }}>
-        Big passion.{'\n'}New discoveries.
+      <AppText variant="eyebrow" style={{ color: t.colors.heroMuted }}>
+        DISCOVER YOUR GAME
+      </AppText>
+      <AppText variant={compact ? 'heading' : 'title'} style={{ color: t.colors.onHero }}>
+        Big passion.{compact ? ' ' : '\n'}New discoveries.
       </AppText>
       {!compact && (
         <View
