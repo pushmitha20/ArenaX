@@ -1,5 +1,17 @@
 # ArenaX final verification
 
+## Student-performed force-stop persistence test - 12 December 2026
+
+The student signed into ArenaX on the physical Samsung Galaxy A12 (Android 12, Expo Go 58.0.5, project SDK 58), saved favourite teams and enabled dark mode. They opened **Android Settings > Apps > Expo Go > Force stop**, confirmed, reopened Expo Go and launched ArenaX again.
+
+| Test                                    | Result | Attribution                   |
+| --------------------------------------- | ------ | ----------------------------- |
+| Authentication session after force stop | Passed | Student-performed native test |
+| Favourite teams after force stop        | Passed | Student-performed native test |
+| Dark mode after force stop              | Passed | Student-performed native test |
+
+These results were supplied by the student and were not independently repeated by an AI agent. They demonstrate the observed restoration on this configuration, not every SecureStore security property, iOS behaviour, screen-reader/accessibility support or all device configurations. Still screenshots alone do not prove persistence or security.
+
 ## Native screenshot documentation update - 12 December 2026
 
 Fourteen actual native Android captures supplied by the student are now in `docs/screenshots/`; see the [complete screenshot index](docs/screenshots/README.md). Capture information: Samsung Galaxy A12, Android, Expo Go, 12 December 2026. All files decode as 720 x 1600 PNGs and were visually reviewed. No personal passwords, private credentials or tokens were visible; only public DummyJSON fixture credentials appear. The main README uses relative image paths and 240-pixel previews. The 12 obsolete browser JPEGs were removed after the native replacements were validated.
@@ -126,7 +138,7 @@ Historical record: twelve desktop captures were saved during that review. They h
 
 Sandboxed Expo commands initially encountered compiler/DevTools `spawn EPERM` and restricted registry requests. Doctor/compatibility checks and web/Android exports succeeded with approved subprocess/network access. Metro continued to run despite the optional React Native DevTools-install warning and served the complete app.
 
-**Historical auditor limitation (10 December): no Android emulator, physical Android phone, iOS simulator or iPhone test was run by the auditor.** The later student-reported Galaxy A12 checks and supplied native screenshots are recorded above. Neither `adb` nor emulator tooling was available on PATH. An Android Hermes export is not an APK build or device install. The following remain **Implemented but not device-tested**:
+**Historical auditor limitation (10 December): no Android emulator, physical Android phone, iOS simulator or iPhone test was run by the auditor.** The later student-reported Galaxy A12 checks and supplied native screenshots are recorded above. Neither `adb` nor emulator tooling was available on PATH. An Android Hermes export is not an APK build or device install. Historical gaps at that time (the three restoration checks now have the student-performed results above; other checks remain unverified unless separately reported):
 
 - Real SecureStore/Keychain/Keystore persistence and native force-quit session restoration.
 - Native favourites/theme restoration across OS process termination.

@@ -9,7 +9,7 @@ A sports discovery app for **University of Moratuwa, IN3210 - Mobile Application
 | Compulsory twist | **Smart Search**         |
 | Selected bonus   | **Persistent dark mode** |
 
-ArenaX connects to real public APIs, lets you browse teams from five sports, opens independent team profiles and saves a separate collection for each signed-in account. The student reports Android Expo Go testing on a Samsung Galaxy A12 on 12 December 2026; force-stop method, student review and the final video remain submission tasks. See [FINAL_SUBMISSION_AUDIT.md](FINAL_SUBMISSION_AUDIT.md) for the 12 December 2026 readiness audit.
+ArenaX connects to real public APIs, lets you browse teams from five sports, opens independent team profiles and saves a separate collection for each signed-in account. The student reports Android Expo Go testing on a Samsung Galaxy A12 on 12 December 2026; the student confirms session, favourite-team and dark-mode restoration after Android Settings > Apps > Expo Go > Force stop. Student review and the final video remain submission tasks. See [FINAL_SUBMISSION_AUDIT.md](FINAL_SUBMISSION_AUDIT.md) for the 12 December 2026 readiness audit.
 
 ## Features
 
@@ -148,7 +148,7 @@ npm run export:android -- --output-dir artifacts/submission-android
 
 The 12 December 2026 audit independently passed `npm run check`: **13 suites and 138 tests**, TypeScript and ESLint. Formatting and current web/Android Hermes exports also passed. The audit found Expo `58.1.2` installed where SDK 58 expects `~58.1.3`; it was updated with `npx expo install --fix`, after which Expo Doctor passes **20/20** and `npx expo install --check` is clean. Export is a bundle check, not an APK install. Tests mock network/native services and cover failure paths, storage races, account isolation, debounce timing, image fallback and protected navigation.
 
-See [VERIFICATION.md](VERIFICATION.md) for evidence, [ASSIGNMENT_CHECKLIST.md](ASSIGNMENT_CHECKLIST.md) for the supplied marking criteria, and [MANUAL_TEST_GUIDE.md](MANUAL_TEST_GUIDE.md) for the device record. The student reports Android Expo Go passes for login/registration, Smart Search, league filters, Details refresh/back, session/favourites/dark-mode persistence and Emily/Michael account isolation. These were not independently repeated by the auditor. The device (Samsung Galaxy A12) and test date (12 December 2026) were supplied by the student; Android 12 and Expo Go 58.0.5 are student-confirmed; the force-stop method is recorded separately. The 14 native Android screenshots are supplied and reviewed; iOS and keyboard/accessibility checks remain unverified.
+See [VERIFICATION.md](VERIFICATION.md) for evidence, [ASSIGNMENT_CHECKLIST.md](ASSIGNMENT_CHECKLIST.md) for the supplied marking criteria, and [MANUAL_TEST_GUIDE.md](MANUAL_TEST_GUIDE.md) for the device record. The student reports Android Expo Go passes for login/registration, Smart Search, league filters, Details refresh/back, session/favourites/dark-mode persistence and Emily/Michael account isolation. These were not independently repeated by the auditor. The device (Samsung Galaxy A12) and test date (12 December 2026) were supplied by the student; Android 12 and Expo Go 58.0.5 are student-confirmed; the Settings force-stop/reopen procedure and three passing restoration checks are recorded in the manual guide. The 14 native Android screenshots are supplied and reviewed; iOS and keyboard/accessibility checks remain unverified.
 
 ## Screenshots
 
@@ -211,7 +211,7 @@ This is optional and requires Expo account/project setup and signing choices. Do
 
 - DummyJSON registration is simulated and browser authentication is memory-only, as explained above.
 - TheSportsDB's free data is capped, rate-limited and sometimes incomplete; search covers only the selected available dataset.
-- Android Expo Go QA (Samsung Galaxy A12, 12 December 2026) is student-reported; Android 12 and Expo Go 58.0.5 are confirmed; force-stop details are recorded separately; 14 native captures are supplied. iOS and full accessibility/device-layout coverage are unverified. The APK profile is prepared, but no APK was built or uploaded.
+- Android Expo Go QA (Samsung Galaxy A12, 12 December 2026) is student-reported; Android 12 and Expo Go 58.0.5 are confirmed; Settings force-stop restoration of session, favourites and dark mode passed in student-performed testing; 14 native captures are supplied. iOS and full accessibility/device-layout coverage are unverified. The APK profile is prepared, but no APK was built or uploaded.
 - The registry-backed audit on 12 December 2026 reports **22 moderate, 0 high and 0 critical** findings. Expo compatibility passes after the patch update. No forced SDK/toolchain downgrade was applied; review compatible upstream fixes before a release. See the verification report.
 
 ## Remaining submission work

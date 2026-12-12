@@ -56,7 +56,7 @@ Draft technical narration, approximately two minutes with code highlights:
 >
 > Appearance uses shared tokens and a saved AsyncStorage preference, with the device theme as the default. Bootstrap restores the preference before navigation.
 >
-> Jest covers authentication, API errors, persistence races, isolation and search timing. The audit run passed 138 tests across 13 suites. Android testing is student-reported; its device record and student review still need completion.
+> Jest covers authentication, API errors, persistence races, isolation and search timing. The audit run passed 138 tests across 13 suites. Android testing is student-reported; the student has confirmed Settings force-stop restoration of session, favourites and dark mode on Galaxy A12 / Android 12 / Expo Go 58.0.5; student review still needs completion.
 
 ## Recording check
 

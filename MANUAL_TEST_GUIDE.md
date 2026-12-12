@@ -2,6 +2,18 @@
 
 Use this guide to complete the device evidence record and remaining checks before submission. **Android Expo Go results below are student-reported and were not independently repeated by the auditor.** Historical desktop-browser captures and independent automated evidence are in `VERIFICATION.md`.
 
+## Student-performed force-stop persistence test - 12 December 2026
+
+The student signed into ArenaX on the physical Samsung Galaxy A12 (Android 12, Expo Go 58.0.5, project SDK 58), saved favourite teams and enabled dark mode. They opened **Android Settings > Apps > Expo Go > Force stop**, confirmed, reopened Expo Go and launched ArenaX again.
+
+| Test                                    | Result | Attribution                   |
+| --------------------------------------- | ------ | ----------------------------- |
+| Authentication session after force stop | Passed | Student-performed native test |
+| Favourite teams after force stop        | Passed | Student-performed native test |
+| Dark mode after force stop              | Passed | Student-performed native test |
+
+These results were supplied by the student and were not independently repeated by an AI agent. They demonstrate the observed restoration on this configuration, not every SecureStore security property, iOS behaviour, screen-reader/accessibility support or all device configurations. Still screenshots alone do not prove persistence or security.
+
 ## Confirmed device configuration
 
 Student-performed native testing on 12 December 2026 used a physical Samsung Galaxy A12, Android 12, Expo Go 58.0.5 and project Expo SDK 58. The student supplied 14 actual native application captures. AI verification covers repository inspection and automated checks; it did not independently repeat these phone tests.
@@ -66,13 +78,13 @@ All 14 actual native PNGs from Samsung Galaxy A12 / Android / Expo Go, captured 
 | Smart Search      | `docs/screenshots/smart-search-native.png`, `docs/screenshots/search-empty-native.png` | Filtered result and no-match state   |
 | Dark-mode bonus   | `docs/screenshots/dark-mode-native.png`                                                | Dark selected in Profile             |
 
-Registration, empty favourites and light appearance captures are also in the index. Screenshots do not alone demonstrate restart persistence; record the actual force-stop/reopen method and outcomes separately using flows C and G. Keep any future screenshot passwords masked and use only public demo data.
+Registration, empty favourites and light appearance captures are also in the index. Screenshots do not alone demonstrate restart persistence; the actual Settings force-stop/reopen method and passing results are recorded above; flows C and G remain reusable test instructions. Keep any future screenshot passwords masked and use only public demo data.
 
 ## Test record - fill with actual results
 
-| Date                                | Device/OS/runtime                                                                          | Flows exercised                                                                                                          | Result and defect/reference                                                                                                                                                              |
-| ----------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 12 December 2026 (student-reported) | Samsung Galaxy A12 / Android 12 / Expo Go 58.0.5 / project SDK 58; physical Android device | Login/registration, search, filters, Details refresh/back, session/favourites/theme persistence, Emily/Michael isolation | Student reports pass, including native back navigation and refresh; force-stop method awaiting student confirmation; 14 native captures supplied; accessibility checks still outstanding |
-| Pending                             | iPhone/iOS simulator                                                                       | A-H, safe areas, VoiceOver                                                                                               | Not run in the development environment                                                                                                                                                   |
+| Date                                | Device/OS/runtime                                                                          | Flows exercised                                                                                                          | Result and defect/reference                                                                                                                                                                                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 12 December 2026 (student-reported) | Samsung Galaxy A12 / Android 12 / Expo Go 58.0.5 / project SDK 58; physical Android device | Login/registration, search, filters, Details refresh/back, session/favourites/theme persistence, Emily/Michael isolation | Student reports pass, including native back navigation and refresh; Settings > Apps > Expo Go > Force stop confirmed; session, favourites and dark mode restoration passed; 14 native captures supplied; accessibility checks still outstanding |
+| Pending                             | iPhone/iOS simulator                                                                       | A-H, safe areas, VoiceOver                                                                                               | Not run in the development environment                                                                                                                                                                                                          |
 
 After testing, add exact results to `VERIFICATION.md` and update `ASSIGNMENT_CHECKLIST.md`. Do not convert a status to Verified just because a guide exists.
