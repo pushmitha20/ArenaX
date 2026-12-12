@@ -71,7 +71,7 @@ export function LoginScreen({
         <View>
           <AppText variant="heading">Welcome to ArenaX</AppText>
           <AppText variant="caption" tone="secondary">
-            Sign in with your DummyJSON username.
+            Sign in with an existing DummyJSON account.
           </AppText>
         </View>
         <Controller
@@ -141,7 +141,7 @@ export function LoginScreen({
           }}
         />
         <AppButton
-          title="Create an account"
+          title="Try demo registration"
           variant="ghost"
           disabled={busy}
           onPress={() => {

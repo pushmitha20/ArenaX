@@ -26,11 +26,10 @@ export function RegistrationSuccessBanner({ onDismiss, onUseDemo }: Props) {
       <Feather name="check-circle" size={20} color={t.colors.success} />
       <View style={{ flex: 1, minWidth: 0, gap: t.spacing.xs }}>
         <AppText variant="label" style={{ color: t.colors.success }} accessibilityRole="header">
-          Registration successful!
+          Demo registration complete
         </AppText>
         <AppText variant="body" accessibilityLiveRegion="polite">
-          This is a demo registration. Sign in with our public test account to start exploring
-          ArenaX.
+          No permanent account was created. Sign in with the public demo account.
         </AppText>
         <AppButton
           title="Use demo credentials"
@@ -39,11 +38,7 @@ export function RegistrationSuccessBanner({ onDismiss, onUseDemo }: Props) {
           onPress={onUseDemo}
         />
       </View>
-      <IconButton
-        icon="x"
-        accessibilityLabel="Dismiss success notification"
-        onPress={onDismiss}
-      />
+      <IconButton icon="x" accessibilityLabel="Dismiss success notification" onPress={onDismiss} />
     </View>
   );
 }

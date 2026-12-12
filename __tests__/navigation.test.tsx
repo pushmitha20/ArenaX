@@ -97,8 +97,8 @@ async function login() {
 }
 async function registerSuccessfully(registrationResponse: unknown = simulatedUser) {
   await screen.findByText('Welcome to ArenaX');
-  fireEvent.press(screen.getByRole('button', { name: 'Create an account' }));
-  await screen.findByText('Create your account');
+  fireEvent.press(screen.getByRole('button', { name: 'Try demo registration' }));
+  await screen.findByText('Demo registration');
   for (const [label, value] of [
     ['First name', simulatedUser.firstName],
     ['Last name', simulatedUser.lastName],
@@ -109,8 +109,8 @@ async function registerSuccessfully(registrationResponse: unknown = simulatedUse
   ])
     fireEvent.changeText(screen.getByLabelText(label!), value!);
   fetchMock.mockResolvedValueOnce(response(registrationResponse, 201));
-  fireEvent.press(screen.getByRole('button', { name: 'Register' }));
-  await screen.findByText('Registration successful!');
+  fireEvent.press(screen.getByRole('button', { name: 'Submit demo registration' }));
+  await screen.findByText('Demo registration complete');
 }
 async function logOutFromProfile() {
   fireEvent.press(screen.getByLabelText('Profile and appearance'));
@@ -339,15 +339,15 @@ it('toggles password visibility and shows incorrect-credential errors', async ()
 it('validates registration and explains the successful simulated response on Login', async () => {
   const store = renderApplication();
   await screen.findByText('Welcome to ArenaX');
-  fireEvent.press(screen.getByRole('button', { name: 'Create an account' }));
-  await screen.findByText('Create your account');
+  fireEvent.press(screen.getByRole('button', { name: 'Try demo registration' }));
+  await screen.findByText('Demo registration');
   fireEvent.changeText(screen.getByLabelText('First name'), 'Alex');
   fireEvent.changeText(screen.getByLabelText('Last name'), 'Morgan');
   fireEvent.changeText(screen.getByLabelText('Username'), 'alex.morgan');
   fireEvent.changeText(screen.getByLabelText('Email address'), 'bad-email');
   fireEvent.changeText(screen.getByLabelText('Password'), 'password123');
   fireEvent.changeText(screen.getByLabelText('Confirm password'), 'different');
-  fireEvent.press(screen.getByRole('button', { name: 'Register' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Submit demo registration' }));
   await screen.findByText('Enter a valid email address.');
   await screen.findByText('Passwords must match.');
   expect(fetchMock).not.toHaveBeenCalled();
@@ -356,12 +356,10 @@ it('validates registration and explains the successful simulated response on Log
   fetchMock.mockResolvedValueOnce(
     response({ id: 209, username: 'alex.morgan', firstName: 'Alex', lastName: 'Morgan' }, 201),
   );
-  fireEvent.press(screen.getByRole('button', { name: 'Register' }));
-  await screen.findByText('Registration successful!');
+  fireEvent.press(screen.getByRole('button', { name: 'Submit demo registration' }));
+  await screen.findByText('Demo registration complete');
   expect(
-    screen.getByText(
-      'This is a demo registration. Sign in with our public test account to start exploring ArenaX.',
-    ),
+    screen.getByText('No permanent account was created. Sign in with the public demo account.'),
   ).toBeTruthy();
   expect(store.getState().auth.status).toBe('signedOut');
   expect(secureSession.write).not.toHaveBeenCalled();
@@ -371,12 +369,12 @@ it('dismisses the registration success banner without showing it again on return
   renderApplication();
   await registerSuccessfully();
   fireEvent.press(screen.getByRole('button', { name: 'Dismiss success notification' }));
-  expect(screen.queryByText('Registration successful!')).toBeNull();
-  fireEvent.press(screen.getByRole('button', { name: 'Create an account' }));
-  await screen.findByText('Create your account');
+  expect(screen.queryByText('Demo registration complete')).toBeNull();
+  fireEvent.press(screen.getByRole('button', { name: 'Try demo registration' }));
+  await screen.findByText('Demo registration');
   fireEvent.press(screen.getByRole('button', { name: 'Back to sign in' }));
   await screen.findByText('Welcome to ArenaX');
-  expect(screen.queryByText('Registration successful!')).toBeNull();
+  expect(screen.queryByText('Demo registration complete')).toBeNull();
 });
 it('fills the public demo from the success banner while keeping its password masked', async () => {
   renderApplication();
@@ -388,14 +386,14 @@ it('fills the public demo from the success banner while keeping its password mas
   expect(screen.getByLabelText('Username').props.value).toBe('emilys');
   expect(screen.getByLabelText('Password').props.value).toBe('emilyspass');
   expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(true);
-  expect(screen.queryByText('Registration successful!')).toBeNull();
+  expect(screen.queryByText('Demo registration complete')).toBeNull();
   expect(screen.getByRole('button', { name: 'Use public demo credentials' })).toBeTruthy();
 });
 it('starts both registration passwords hidden and toggles them independently', async () => {
   renderApplication();
   await screen.findByText('Welcome to ArenaX');
-  fireEvent.press(screen.getByRole('button', { name: 'Create an account' }));
-  await screen.findByText('Create your account');
+  fireEvent.press(screen.getByRole('button', { name: 'Try demo registration' }));
+  await screen.findByText('Demo registration');
   expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(true);
   expect(screen.getByLabelText('Confirm password').props.secureTextEntry).toBe(true);
   fireEvent.press(screen.getByRole('button', { name: 'Show password' }));
@@ -605,8 +603,8 @@ it('recovers the selected league through explicit retry after a network failure'
 it('keeps registration disabled during a pending request and prevents duplicate submissions', async () => {
   renderApplication();
   await screen.findByText('Welcome to ArenaX');
-  fireEvent.press(screen.getByRole('button', { name: 'Create an account' }));
-  await screen.findByText('Create your account');
+  fireEvent.press(screen.getByRole('button', { name: 'Try demo registration' }));
+  await screen.findByText('Demo registration');
   for (const [label, value] of [
     ['First name', 'Alex'],
     ['Last name', 'Morgan'],
@@ -622,14 +620,14 @@ it('keeps registration disabled during a pending request and prevents duplicate 
       resolve = done;
     }),
   );
-  const register = screen.getByRole('button', { name: 'Register' });
+  const register = screen.getByRole('button', { name: 'Submit demo registration' });
   fireEvent.press(register);
   fireEvent.press(register);
   await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-  expect(screen.getByRole('button', { name: 'Register' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Submit demo registration' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Back to sign in' })).toBeDisabled();
   await act(async () => {
     resolve(response({ id: 209, username: 'alex.morgan' }, 201));
   });
-  await screen.findByText('Registration successful!');
+  await screen.findByText('Demo registration complete');
 });

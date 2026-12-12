@@ -78,13 +78,13 @@ export function RegisterScreen({
   return (
     <ScreenContainer style={{ padding: t.spacing.lg, gap: t.spacing.lg }}>
       <AppHeader
-        eyebrow="JOIN THE DISCOVERY"
-        title="Make it your game."
+        eyebrow="DEMO REGISTRATION"
+        title="Try registration."
         onBack={isSubmitting ? undefined : () => navigation.goBack()}
       />
-      <AppText tone="secondary">Your teams. Your leagues. One place to discover them all.</AppText>
+      <AppText tone="secondary">Try the registration form with demo details.</AppText>
       <Surface style={{ gap: t.spacing.md, padding: t.spacing.lg }}>
-        <AppText variant="heading">Create your account</AppText>
+        <AppText variant="heading">Demo registration</AppText>
         <View
           style={{
             flexDirection: 'row',
@@ -97,7 +97,8 @@ export function RegisterScreen({
         >
           <Feather name="info" size={t.spacing.lg} color={t.colors.secondary} />
           <AppText variant="caption" tone="secondary" style={{ flex: 1 }}>
-            Demo registration only. Your details will not create a permanent account.
+            Registration is simulated. No permanent account is created, so these credentials cannot
+            sign in.
           </AppText>
         </View>
         {fields.map((item) => (
@@ -163,7 +164,7 @@ export function RegisterScreen({
           />
         ))}
         <AppButton
-          title="Register"
+          title="Submit demo registration"
           icon="arrow-right"
           loading={isSubmitting}
           onPress={() => {
