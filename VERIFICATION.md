@@ -1,5 +1,13 @@
 # ArenaX final verification
 
+## Native screenshot documentation update - 12 December 2026
+
+Fourteen actual native Android captures supplied by the student are now in `docs/screenshots/`; see the [complete screenshot index](docs/screenshots/README.md). Capture information: Samsung Galaxy A12, Android, Expo Go, 12 December 2026. All files decode as 720 x 1600 PNGs and were visually reviewed. No personal passwords, private credentials or tokens were visible; only public DummyJSON fixture credentials appear. The main README uses relative image paths and 240-pixel previews. The 12 obsolete browser JPEGs were removed after the native replacements were validated.
+
+Screenshots establish visible UI states, not persistence across restarts. Android/Expo Go versions and the force-stop method still await student confirmation. Native test results remain student-reported; iOS, accessibility and the other limitations below are unchanged. Historical browser observations below describe the earlier review, not the current screenshot inventory.
+
+Screenshot follow-up checks: `npm run typecheck` and `npm run lint` passed (zero warnings). The first Jest run, concurrent with those checks, passed 137 tests and timed out in one navigation test at its default 5-second limit. A standalone `npm test` rerun passed **all 138 tests across 13 suites** in 39.805 seconds, without source or test changes. Relative links in both READMEs resolve, including all 12 gallery images and all 14 inventory links; no obsolete browser screenshot filenames remain in root Markdown. Changed documentation passes Prettier and `git diff --check`.
+
 ## Final audit update - 12 December 2026
 
 Environment: Windows, Node.js 24.16.0, npm 11.13.0. Results below were obtained by Claude Code on this date and supersede the 10 December counts that follow where they differ.
@@ -112,20 +120,20 @@ Observed directly:
 - After reload and sign-in, the saved Arsenal collection was observed again in dark Favourites. Re-sign-in involved a manual interaction during the review; it is not represented as an automated login step.
 - Earlier Phase 2 browser review verified logout confirmation and return to Login; final automated navigation tests cover the preserved flow.
 
-Twelve actual desktop captures and their descriptions are in `docs/screenshots/README.md`. Required Login/Home/Details/Favourites/Search captures exist. These are desktop-browser screenshots, not native-device screenshots or generated mockups.
+Historical record: twelve desktop captures were saved during that review. They have since been replaced by the 14 native PNGs in `docs/screenshots/README.md`; the browser observations above remain historical evidence.
 
 ## Environment restrictions and native evidence
 
 Sandboxed Expo commands initially encountered compiler/DevTools `spawn EPERM` and restricted registry requests. Doctor/compatibility checks and web/Android exports succeeded with approved subprocess/network access. Metro continued to run despite the optional React Native DevTools-install warning and served the complete app.
 
-**No Android emulator, physical Android phone, iOS simulator or iPhone test was run.** Neither `adb` nor emulator tooling was available on PATH. An Android Hermes export is not an APK build or device install. The following remain **Implemented but not device-tested**:
+**Historical auditor limitation (10 December): no Android emulator, physical Android phone, iOS simulator or iPhone test was run by the auditor.** The later student-reported Galaxy A12 checks and supplied native screenshots are recorded above. Neither `adb` nor emulator tooling was available on PATH. An Android Hermes export is not an APK build or device install. The following remain **Implemented but not device-tested**:
 
 - Real SecureStore/Keychain/Keystore persistence and native force-quit session restoration.
 - Native favourites/theme restoration across OS process termination.
 - Hardware Back protection, native keyboard avoidance, safe areas and narrow/dynamic-text layouts.
 - TalkBack/VoiceOver and native contrast/touch-target review.
 
-`MANUAL_TEST_GUIDE.md` gives exact expected results and a blank device matrix. Native screenshot paths in README are clearly labelled instructions. An optional preview APK profile exists in `eas.json`, but no cloud build, signing, upload or release was run. No video has been recorded. Official rubric sign-off and genuine student review/correction remain pending.
+`MANUAL_TEST_GUIDE.md` gives exact expected results and the student-reported device record. The current README links the supplied native PNGs. An optional preview APK profile exists in `eas.json`, but no cloud build, signing, upload or release was run. No video has been recorded. Official rubric sign-off and genuine student review/correction remain pending.
 
 ## Git delivery
 

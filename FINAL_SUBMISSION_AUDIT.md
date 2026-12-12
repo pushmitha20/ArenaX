@@ -4,6 +4,8 @@ Audit date: **12 December 2026**. Auditor: Claude Code (read-only on Git). Stude
 
 Statuses: **READY**, **NEEDS CORRECTION**, **REQUIRES STUDENT ACTION**, **NOT VERIFIED**. No marks are awarded or guaranteed. The official assignment PDF was not in the repository or supplied; requirements were taken from the audit brief and the student must cross-check the official document.
 
+Screenshot follow-up: began at 62 local commits; supplied native evidence is now documented below. No application source was changed and no push was performed. Earlier audit results and plans are historical where labelled.
+
 ## Evidence categories
 
 | Category                      | What it covers                                                                                                                                                        |
@@ -35,7 +37,7 @@ Statuses: **READY**, **NEEDS CORRECTION**, **REQUIRES STUDENT ACTION**, **NOT VE
 | Smart Search (10)            | `shared/hooks/useDebounce.ts` (400 ms, `clearTimeout` cleanup), `search/utils/filterTeams.ts` (trim, lowercase, partial; name+country+league), `HomeScreen.tsx` (debounced value, league `FilterChip`s, clear, no-match state)         | `search.test.tsx` (399/400 ms, unmount cleanup)                                                                | READY                                                    |
 | UI/UX (10)                   | `shared/theme/tokens.ts` central tokens, Feather icons, `ScreenContainer` (SafeArea + KeyboardAvoidingView), `t.size.touch` min targets on chips/icon buttons/tabs                                                                     | Source review; student-reported native use                                                                     | READY; screen-reader/landscape/large-text NOT VERIFIED   |
 | Code quality (15)            | Strict TS, feature folders, no `any`/`console`/TODO in `src` (grep), ESLint zero warnings, 138 tests (assignment minimum is 3)                                                                                                         | check run                                                                                                      | READY                                                    |
-| Git/README/decisions (5)     | 51 commits, feature-prefixed; README sections all present; Key decisions (4); AI_USAGE.md; remote is `github.com/pushmitha20/ArenaX`                                                                                                   | `git log`; see unpushed note                                                                                   | REQUIRES STUDENT ACTION (push, confirm public)           |
+| Git/README/decisions (5)     | 62 commits before the screenshot follow-up; separate local screenshot commits; README sections all present; Key decisions (4); AI_USAGE.md; remote is `github.com/pushmitha20/ArenaX`                                                  | `git log`; see unpushed note                                                                                   | REQUIRES STUDENT ACTION (push, confirm public)           |
 | Demo video (5)               | `DEMO_GUIDE.md` covers Part 1 (login, browse, Details, favourite, restart, persistence, search) and Part 2 (navigation, auth, SecureStore, Redux/RTK Query, AsyncStorage, debounce, testing), at most 3 min                            | Guide reviewed. No video exists                                                                                | REQUIRES STUDENT ACTION                                  |
 | Bonus dark mode              | `settings/hooks/useAppearance.ts`, `shared/storage/preferences.ts` (`@arenax/theme/v1`), `ThemeProvider.tsx`, Profile toggle (Light/Dark/System)                                                                                       | `preferences.test.ts`; student-reported restart persistence                                                    | READY                                                    |
 
@@ -64,42 +66,33 @@ README contains: overview, assignment table, stack, install and exact commands (
 
 **Key decisions** (Redux Toolkit + RTK Query, feature architecture, debounced local search, SecureStore vs AsyncStorage) are technically accurate but are AI-drafted. The student must rewrite them in their own words. Also review `DEMO_GUIDE.md` narration and `VIVA_GUIDE.md`.
 
-**Screenshots.** Files that exist (desktop Chrome, 10 December 2026, predating some UI changes): `docs/screenshots/login-web.jpg`, `home-web.jpg`, `team-details-web.jpg`, `team-facts-web.jpg`, `favourites-web.jpg`, `smart-search-web.jpg`, `search-empty-web.jpg`, `league-filter-web.jpg`, `profile-dark-web.jpg`, `login-dark-restored-web.jpg`, `favourites-restored-dark-web.jpg`, `home-dark-web.jpg`. README expects native captures at the paths below, **none of which exist yet**:
+**Screenshots (updated 12 December 2026).** All 14 actual native PNGs are supplied from Samsung Galaxy A12, Android, Expo Go, captured 12 December 2026. They decode at 720 x 1600 and have been visually reviewed. The [screenshot index](docs/screenshots/README.md) records every filename; the README gallery covers Login, Registration, Home, team listing, Details/facts, Favourites/empty state, Smart Search/no results, and Light/Dark appearance. All image paths are relative. The 12 obsolete browser JPEGs were removed after native replacement validation.
 
-| Compulsory | Path                                       |
-| ---------- | ------------------------------------------ |
-| Login      | `docs/screenshots/login-native.png`        |
-| Home       | `docs/screenshots/home-native.png`         |
-| Details    | `docs/screenshots/team-details-native.png` |
-| Favourites | `docs/screenshots/favourites-native.png`   |
-| Search     | `docs/screenshots/smart-search-native.png` |
-| Bonus      | `docs/screenshots/dark-mode-native.png`    |
-
-Until they exist, README links the `-web.jpg` captures only. If the native PNGs are added, the README's "Native capture still required" column should be updated to link them.
+Native screenshot delivery is complete. Still images alone do not verify restart persistence or secure storage. Android/Expo Go versions and the force-stop method still await confirmation; other runtime results remain student-reported.
 
 ## Remaining issues
 
-| Item                                                                                                            | Status                  |
-| --------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| **Local `main` is 14 commits ahead of `origin/main`** (remote head `bb578e1`). Nothing was pushed by this audit | REQUIRES STUDENT ACTION |
-| Uncommitted changes (this audit plus earlier documentation edits) must be committed and pushed                  | REQUIRES STUDENT ACTION |
-| Confirm GitHub repository `pushmitha20/ArenaX` is public                                                        | NOT VERIFIED            |
-| Android version, Expo Go version, force-stop method                                                             | REQUIRES STUDENT ACTION |
-| Native screenshots (six paths above)                                                                            | REQUIRES STUDENT ACTION |
-| Rewrite Key decisions and demo narration in own words                                                           | REQUIRES STUDENT ACTION |
-| AI_USAGE: confirm ChatGPT/Copilot use and write a genuine human-correction entry                                | REQUIRES STUDENT ACTION |
-| Record and submit video (at most 3 minutes) and confirm the official format                                     | REQUIRES STUDENT ACTION |
-| iOS, TalkBack/VoiceOver, landscape, large text, keyboard avoidance details                                      | NOT VERIFIED            |
-| Live API re-check on submission day (`node scripts/verify-sports-api.mjs`; may hit 429)                         | Optional                |
-| 22 moderate npm audit findings                                                                                  | Disclosed, optional     |
+| Item                                                                                                                                | Status                  |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Historical audit: `main` was 14 commits ahead of `origin/main` (then `bb578e1`); final local commits require explicit push approval | REQUIRES STUDENT ACTION |
+| Final screenshot/documentation commits are prepared locally; pushing awaits explicit approval                                       | REQUIRES STUDENT ACTION |
+| Confirm GitHub repository `pushmitha20/ArenaX` is public                                                                            | NOT VERIFIED            |
+| Android version, Expo Go version, force-stop method                                                                                 | REQUIRES STUDENT ACTION |
+| Native screenshots (14 PNGs; see screenshot index)                                                                                  | READY                   |
+| Rewrite Key decisions and demo narration in own words                                                                               | REQUIRES STUDENT ACTION |
+| AI_USAGE: confirm ChatGPT/Copilot use and write a genuine human-correction entry                                                    | REQUIRES STUDENT ACTION |
+| Record and submit video (at most 3 minutes) and confirm the official format                                                         | REQUIRES STUDENT ACTION |
+| iOS, TalkBack/VoiceOver, landscape, large text, keyboard avoidance details                                                          | NOT VERIFIED            |
+| Live API re-check on submission day (`node scripts/verify-sports-api.mjs`; may hit 429)                                             | Optional                |
+| 22 moderate npm audit findings                                                                                                      | Disclosed, optional     |
 
 ## Mandatory missing deliverables
 
-Video, native screenshots, pushed and public repository, student-authored Key decisions and AI usage entries.
+Video, confirmed public repository and approved push of final commits, student-authored Key decisions and AI usage entries. Native screenshots are complete.
 
-## GitHub Copilot commit handover
+## Historical GitHub Copilot commit handover
 
-Order matters because the lockfile change should pass checks before docs cite it. Documentation files already had uncommitted edits from an earlier audit; those edits are correct and belong with the matching change below. Use `git add -p` where a file is shared.
+Historical audit plan, retained for traceability; those changes precede this screenshot documentation task. Order mattered because the lockfile change should pass checks before docs cite it. Documentation files already had uncommitted edits from an earlier audit; those edits are correct and belong with the matching change below. Use `git add -p` where a file is shared.
 
 | ID  | Files                                                                                                                      | Purpose and reason                                                                                                                                 | Depends on | Verified                                         | Commit message                                              |
 | --- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------ | ----------------------------------------------------------- |
@@ -117,8 +110,8 @@ After the student is satisfied with the Key decisions and AI entries, those edit
 
 1. `npm ci`, then `npm run check` and `npm run doctor` on your machine; start `npm start` and do one login, favourite and search on the Galaxy A12.
 2. Fill in Android version, Expo Go version and force-stop method in `MANUAL_TEST_GUIDE.md`.
-3. Capture the six native screenshots at the exact paths and update the README table.
+3. Review the supplied 14 native screenshots and completed README gallery; retain the separate persistence testing record.
 4. Rewrite the Key decisions; complete the AI_USAGE entries truthfully.
-5. Commit via Copilot using the plan above, then push `main` and confirm the repository is public.
+5. Review the separate local screenshot/documentation commits; push only after explicit approval and confirm the repository is public.
 6. Record the video (Part 1 about 1 minute, Part 2 about 2 minutes, total at most 3) and confirm the official format.
 7. Cross-check the official brief and submit before 13 December 2026, 11:59 PM.

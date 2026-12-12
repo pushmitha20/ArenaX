@@ -49,26 +49,26 @@ Test a narrow phone in portrait, then landscape and larger text settings. Scroll
 
 With TalkBack/VoiceOver, verify input labels, password reveal, selected league, favourite save/remove labels, retry and Back. Every action must have at least a 48 dp target. Check visible focus/pressed states with a keyboard where available. Review both themes on real displays; desktop captures alone cannot validate native contrast, keyboard or screen-reader behaviour.
 
-## Required phone screenshots
+## Supplied phone screenshots
 
-Use the device's screenshot controls. Capture actual UI, not a mockup. Use public demo credentials and keep passwords masked. Copy the PNG files into these paths:
+All 14 actual native PNGs from Samsung Galaxy A12 / Android / Expo Go, captured 12 December 2026, are supplied. See the [complete inventory](docs/screenshots/README.md) for filenames and features. Android and Expo Go version numbers still await confirmation.
 
-| File to create                             | What to show                                      |
-| ------------------------------------------ | ------------------------------------------------- |
-| `docs/screenshots/login-native.png`        | ArenaX Login with labels and public demo option   |
-| `docs/screenshots/home-native.png`         | Real league selection and at least two team cards |
-| `docs/screenshots/team-details-native.png` | Real team hero/name and available facts           |
-| `docs/screenshots/favourites-native.png`   | A saved summary and count after restart           |
-| `docs/screenshots/smart-search-native.png` | Typed query and filtered/no-match result          |
-| `docs/screenshots/dark-mode-native.png`    | A dark screen after a full restart                |
+| Required evidence | Supplied file                                                                          | Visible state                        |
+| ----------------- | -------------------------------------------------------------------------------------- | ------------------------------------ |
+| Login             | `docs/screenshots/login-native.png`                                                    | Sign-in controls and masked password |
+| Home              | `docs/screenshots/home-native.png`, `docs/screenshots/home-teams-native.png`           | League selection and team cards      |
+| Team Details      | `docs/screenshots/team-details-native.png`, `docs/screenshots/team-facts-native.png`   | Arsenal identity, artwork and facts  |
+| Favourites        | `docs/screenshots/favourites-native.png`                                               | Saved summary and count              |
+| Smart Search      | `docs/screenshots/smart-search-native.png`, `docs/screenshots/search-empty-native.png` | Filtered result and no-match state   |
+| Dark-mode bonus   | `docs/screenshots/dark-mode-native.png`                                                | Dark selected in Profile             |
 
-These native files are **pending**. Existing `*-web.jpg` images are genuine desktop-browser captures, not native evidence.
+Registration, empty favourites and light appearance captures are also in the index. Screenshots do not alone demonstrate restart persistence; record the actual force-stop/reopen method and outcomes separately using flows C and G. Keep any future screenshot passwords masked and use only public demo data.
 
 ## Test record - fill with actual results
 
-| Date                                | Device/OS/runtime                                                                        | Flows exercised                                                                                                          | Result and defect/reference                                                                                                                                                |
-| ----------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 12 December 2026 (student-reported) | Samsung Galaxy A12 / Expo Go; Android and Expo Go versions awaiting student confirmation | Login/registration, search, filters, Details refresh/back, session/favourites/theme persistence, Emily/Michael isolation | Student reports pass, including native back navigation and refresh; force-stop method awaiting student confirmation; accessibility checks and device captures not supplied |
-| Pending                             | iPhone/iOS simulator                                                                     | A-H, safe areas, VoiceOver                                                                                               | Not run in the development environment                                                                                                                                     |
+| Date                                | Device/OS/runtime                                                                        | Flows exercised                                                                                                          | Result and defect/reference                                                                                                                                                              |
+| ----------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 12 December 2026 (student-reported) | Samsung Galaxy A12 / Expo Go; Android and Expo Go versions awaiting student confirmation | Login/registration, search, filters, Details refresh/back, session/favourites/theme persistence, Emily/Michael isolation | Student reports pass, including native back navigation and refresh; force-stop method awaiting student confirmation; 14 native captures supplied; accessibility checks still outstanding |
+| Pending                             | iPhone/iOS simulator                                                                     | A-H, safe areas, VoiceOver                                                                                               | Not run in the development environment                                                                                                                                                   |
 
 After testing, add exact results to `VERIFICATION.md` and update `ASSIGNMENT_CHECKLIST.md`. Do not convert a status to Verified just because a guide exists.
