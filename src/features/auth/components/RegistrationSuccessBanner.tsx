@@ -15,30 +15,31 @@ export function RegistrationSuccessBanner({ onDismiss, onUseDemo }: Props) {
   return (
     <View
       style={{
-        flexDirection: 'row',
-        alignItems: 'flex-start',
-        gap: t.spacing.sm,
+        gap: t.spacing.xs,
         padding: t.spacing.md,
         backgroundColor: t.colors.successSoft,
         borderRadius: t.radius.md,
       }}
     >
-      <Feather name="check-circle" size={20} color={t.colors.success} />
-      <View style={{ flex: 1, minWidth: 0, gap: t.spacing.xs }}>
-        <AppText variant="label" style={{ color: t.colors.success }} accessibilityRole="header">
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm }}>
+        <Feather name="check-circle" size={20} color={t.colors.success} accessible={false} />
+        <AppText
+          variant="label"
+          style={{ flex: 1, minWidth: 0, color: t.colors.success }}
+          accessibilityRole="header"
+        >
           Demo registration complete
         </AppText>
-        <AppText variant="body" accessibilityLiveRegion="polite">
-          No permanent account was created. Sign in with the public demo account.
-        </AppText>
-        <AppButton
-          title="Use demo credentials"
-          variant="secondary"
-          icon="play"
-          onPress={onUseDemo}
+        <IconButton
+          icon="x"
+          accessibilityLabel="Dismiss success notification"
+          onPress={onDismiss}
         />
       </View>
-      <IconButton icon="x" accessibilityLabel="Dismiss success notification" onPress={onDismiss} />
+      <AppText variant="caption" accessibilityLiveRegion="polite">
+        No permanent account was created. Sign in with the public demo account.
+      </AppText>
+      <AppButton title="Use demo credentials" variant="secondary" icon="play" onPress={onUseDemo} />
     </View>
   );
 }
