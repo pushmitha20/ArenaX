@@ -162,15 +162,19 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
                 {league}
                 {sport ? ` / ${sport}` : ''}
               </AppText>
-              <AppText variant="caption" tone="secondary">
-                Free API preview: up to 10 teams per league. Search covers the returned teams, not
-                the full league roster.
-              </AppText>
+              <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: t.spacing.sm }}>
+                <Feather name="info" size={16} color={t.colors.secondary} accessible={false} />
+                <AppText variant="caption" tone="secondary" style={{ flex: 1, minWidth: 0 }}>
+                  Free API preview. Some teams may not be available.
+                </AppText>
+              </View>
               <AppText variant="caption" tone="primary" accessibilityLiveRegion="polite">
                 {query !== debouncedQuery
                   ? 'Updating search...'
                   : teams
-                    ? `${matches.length} of ${teams.length} available teams`
+                    ? debouncedQuery.trim()
+                      ? `${matches.length} of ${teams.length} teams match your search`
+                      : `${teams.length} available ${teams.length === 1 ? 'team' : 'teams'}`
                     : 'Discover your next team.'}
               </AppText>
             </View>
