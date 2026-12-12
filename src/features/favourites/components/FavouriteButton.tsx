@@ -13,12 +13,16 @@ export function FavouriteButton({
 }) {
   return (
     <IconButton
-      icon="heart"
+      icon={selected ? 'check' : 'heart'}
       selected={selected}
       onPress={onPress}
       disabled={disabled}
-      accessibilityLabel={`${selected ? 'Remove' : 'Save'} ${teamName} ${selected ? 'from' : 'to'} favourites`}
-      accessibilityHint="Saved for this account on this device."
+      accessibilityLabel={`${selected ? 'Remove' : 'Add'} ${teamName} ${selected ? 'from' : 'to'} favourites`}
+      accessibilityHint={
+        selected
+          ? 'Saved for this account on this device.'
+          : 'Save this team for this account on this device.'
+      }
     />
   );
 }

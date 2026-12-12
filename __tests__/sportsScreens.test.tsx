@@ -190,7 +190,7 @@ it('falls back after broken images and keeps the favourite action separate from 
   wrap(<TeamCard team={teams[0]!} favourite={false} onOpen={open} onToggleFavourite={toggle} />);
   fireEvent(screen.getByTestId('team-badge'), 'error');
   expect(screen.getByLabelText('Arsenal badge unavailable')).toBeTruthy();
-  fireEvent.press(screen.getByRole('button', { name: 'Save Arsenal to favourites' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Add Arsenal to favourites' }));
   expect(toggle).toHaveBeenCalledWith('133604');
   expect(open).not.toHaveBeenCalled();
 });

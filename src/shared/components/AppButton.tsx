@@ -30,7 +30,7 @@ export function AppButton({
       {...props}
       accessibilityRole="button"
       accessibilityLabel={props.accessibilityLabel ?? title}
-      accessibilityState={{ disabled: !!inactive, busy: loading }}
+      accessibilityState={{ ...props.accessibilityState, disabled: !!inactive, busy: loading }}
       disabled={inactive}
       onFocus={(event) => {
         setFocused(true);

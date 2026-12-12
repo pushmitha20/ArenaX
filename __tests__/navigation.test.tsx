@@ -210,9 +210,9 @@ it("switches authenticated identities and keeps each account's favourites isolat
   const store = renderApplication();
   await login();
   await waitFor(() =>
-    expect(screen.getByRole('button', { name: 'Save Arsenal to favourites' })).toBeEnabled(),
+    expect(screen.getByRole('button', { name: 'Add Arsenal to favourites' })).toBeEnabled(),
   );
-  fireEvent.press(screen.getByRole('button', { name: 'Save Arsenal to favourites' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Add Arsenal to favourites' }));
   await waitFor(() => expect(store.getState().favourites.savedRevision).toBe(1));
   await logOutFromProfile();
   expect(store.getState().auth.user).toBeNull();
@@ -230,7 +230,7 @@ it("switches authenticated identities and keeps each account's favourites isolat
   expect(store.getState().auth.user).toEqual(otherUser);
   await waitFor(() => expect(store.getState().favourites.status).toBe('ready'));
   expect(store.getState().favourites).toMatchObject({ ownerId: '2', teams: [] });
-  fireEvent.press(screen.getByRole('button', { name: 'Save Chelsea to favourites' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Add Chelsea to favourites' }));
   await waitFor(() => expect(store.getState().favourites.savedRevision).toBe(1));
   fireEvent.press(screen.getByLabelText('Profile and appearance'));
   await screen.findByText('Michael Williams');
@@ -417,16 +417,16 @@ it('synchronizes saved teams across Home, Details and Favourites, then logs out 
   expect(screen.getByText('WELCOME, Emily')).toBeTruthy();
   await screen.findByRole('button', { name: 'View Arsenal, English Premier League' });
   await waitFor(() =>
-    expect(screen.getByRole('button', { name: 'Save Arsenal to favourites' })).toBeEnabled(),
+    expect(screen.getByRole('button', { name: 'Add Arsenal to favourites' })).toBeEnabled(),
   );
-  fireEvent.press(screen.getByRole('button', { name: 'Save Arsenal to favourites' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Add Arsenal to favourites' }));
   expect(screen.queryByText('Behind the badge.')).toBeNull();
   expect(store.getState().favourites.teams).toHaveLength(1);
   fireEvent.press(screen.getByRole('button', { name: 'View Arsenal, English Premier League' }));
   await screen.findByText('At a glance');
   fireEvent.press(screen.getByRole('button', { name: 'Remove Arsenal from favourites' }));
   expect(store.getState().favourites.teams).toHaveLength(0);
-  fireEvent.press(screen.getByRole('button', { name: 'Save Arsenal to favourites' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Add Arsenal to favourites' }));
   fireEvent.press(screen.getByRole('button', { name: 'Go back' }));
   await screen.findByText('Find your next favourite.');
   expect(screen.getByRole('button', { name: 'Remove Arsenal from favourites' })).toBeTruthy();

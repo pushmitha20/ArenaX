@@ -35,10 +35,10 @@ export function IconButton({ icon, selected = false, disabled, onFocus, onBlur, 
         alignItems: 'center',
         justifyContent: 'center',
         opacity: disabled ? 0.4 : pressed ? 0.6 : 1,
-        backgroundColor: selected ? t.colors.primarySoft : t.colors.surface,
+        backgroundColor: selected ? t.colors.primary : t.colors.surface,
       })}
     >
-      <Feather name={icon} size={t.size.icon} color={selected ? t.colors.primary : t.colors.text} />
+      <Feather name={icon} size={t.size.icon} color={selected ? t.colors.onPrimary : t.colors.text} />
     </Pressable>
   );
 }

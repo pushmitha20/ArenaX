@@ -209,8 +209,9 @@ function TeamProfile({ team }: { team: Team }) {
           <AppButton
             title={selected ? 'Remove from favourites' : 'Add to favourites'}
             disabled={favouriteStatus !== 'ready'}
-            icon="heart"
-            accessibilityLabel={`${selected ? 'Remove' : 'Save'} ${team.name} ${selected ? 'from' : 'to'} favourites`}
+            icon={selected ? 'check' : 'heart'}
+            accessibilityLabel={`${selected ? 'Remove' : 'Add'} ${team.name} ${selected ? 'from' : 'to'} favourites`}
+            accessibilityState={{ selected }}
             variant={selected ? 'secondary' : 'primary'}
             onPress={() => dispatch(toggleFavourite(favouriteSummary(team)))}
           />
