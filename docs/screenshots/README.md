@@ -1,24 +1,32 @@
-# Actual ArenaX browser captures
+# ArenaX native screenshot evidence
 
-Captured from the running application in desktop Chrome on 10 December 2026. These JPEGs contain actual rendered UI and real API data; none was generated as a mockup. They are not native-device evidence. A few frames are scrolled to show a particular section.
+- Device: **Samsung Galaxy A12**
+- Platform: **Android**
+- Runtime: **Expo Go**
+- Capture date: **12 December 2026**
+- Screenshot type: **Actual native application captures**
 
-Audit note, 12 December 2026: all twelve JPEG files exist and have JPEG signatures. The saved Login, Home and Smart Search images visibly predate current labels/layout and favourite feedback. They are historical captures, not evidence of the final UI. No images were created or altered during this audit.
+Device/runtime/date information was supplied by the student. Android and Expo Go version numbers were not supplied. All 14 files decode as PNG images at 720 x 1600 pixels and were visually reviewed. Captures include scrolled views where appropriate; original image bytes are preserved.
 
-| File                               | Observed content                                  |
-| ---------------------------------- | ------------------------------------------------- |
-| `login-web.jpg`                    | Public demo Login controls                        |
-| `home-web.jpg`                     | Premier League cards and working league selection |
-| `team-details-web.jpg`             | Independently loaded Arsenal hero/badge           |
-| `team-facts-web.jpg`               | Structured API facts including venue capacity     |
-| `favourites-web.jpg`               | Saved Arsenal summary and count                   |
-| `smart-search-web.jpg`             | Typed ars query and one-of-ten result             |
-| `search-empty-web.jpg`             | No matching team and helpful clear/reset state    |
-| `league-filter-web.jpg`            | NBA selected with real basketball teams           |
-| `profile-dark-web.jpg`             | Dark appearance selected in Profile               |
-| `login-dark-restored-web.jpg`      | Dark Login after browser reload                   |
-| `home-dark-web.jpg`                | Authenticated Home in restored dark appearance    |
-| `favourites-restored-dark-web.jpg` | Restored Arsenal collection after reload/sign-in  |
+| Filename                                                   | Screen             | Feature demonstrated                                            |
+| ---------------------------------------------------------- | ------------------ | --------------------------------------------------------------- |
+| [login-native.png](login-native.png)                       | Login              | Sign-in controls, masked password and public demo option        |
+| [register-native.png](register-native.png)                 | Registration       | Simulated registration notice and upper form                    |
+| [register-form-native.png](register-form-native.png)       | Registration form  | Password confirmation, submit and return-to-login controls      |
+| [home-native.png](home-native.png)                         | Home               | Welcome, Smart Search and selected league                       |
+| [home-light-native.png](home-light-native.png)             | Home in light mode | Light discovery UI and selected Arsenal favourite               |
+| [home-teams-native.png](home-teams-native.png)             | Team listing       | Premier League cards and selected/unselected favourite controls |
+| [team-details-native.png](team-details-native.png)         | Team Details       | Arsenal artwork, identity and remove-favourite action           |
+| [team-facts-native.png](team-facts-native.png)             | Team facts         | League, sport, country, stadium capacity and overview           |
+| [favourites-native.png](favourites-native.png)             | Saved favourites   | One saved Arsenal summary and count                             |
+| [favourites-empty-native.png](favourites-empty-native.png) | Empty favourites   | Zero saved teams and discovery action                           |
+| [smart-search-native.png](smart-search-native.png)         | Filtered search    | IPL selected; guja returns Gujarat Titans, one of ten teams     |
+| [search-empty-native.png](search-empty-native.png)         | No search results  | push query, zero matches, guidance and Clear Search             |
+| [light-mode-native.png](light-mode-native.png)             | Light appearance   | Profile with Light selected                                     |
+| [dark-mode-native.png](dark-mode-native.png)               | Dark appearance    | Profile with Dark selected                                      |
 
-The native filenames described in README and MANUAL_TEST_GUIDE are future capture instructions. They do not exist yet. Replace or supplement browser evidence with honest device captures before submission. Attribution for team data/artwork is TheSportsDB, as displayed in the app.
+The five required screenshot categories (Login, Home, Team Details, Favourites and Smart Search), registration, empty states and both appearance choices are present. The 12 obsolete desktop-browser JPEGs were removed after confirming native replacements; historical browser testing remains recorded in VERIFICATION.md.
 
-Create the project-planned phone captures at these exact paths: `docs/screenshots/login-native.png`, `docs/screenshots/home-native.png`, `docs/screenshots/team-details-native.png`, `docs/screenshots/favourites-native.png`, `docs/screenshots/smart-search-native.png` and `docs/screenshots/dark-mode-native.png`. Capture the final submitted version and record the device/OS/runtime/date. Whether all six are specifically mandated by the university must be checked against the official brief.
+These still images do not prove secure storage, restart persistence, debounce timing, account isolation or accessibility behaviour. Student-reported runtime checks and outstanding verification are recorded separately in MANUAL_TEST_GUIDE.md and FINAL_SUBMISSION_AUDIT.md.
+
+Visual review found no personal passwords, private credentials or authentication tokens. Login displays intentionally public DummyJSON fixture credentials; the password input is masked. Registration shows demo placeholders and Profile shows the public provider identity. Team data and artwork are attributed to TheSportsDB in the app.
