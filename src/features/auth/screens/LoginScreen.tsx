@@ -41,6 +41,11 @@ export function LoginScreen({
   const submit = handleSubmit(async (values) => {
     await dispatch(signIn(values));
   });
+  const fillDemoCredentials = () => {
+    reset({ ...DEMO_ACCOUNT });
+    setVisible(false);
+    dispatch(authActions.clearAuthError());
+  };
   return (
     <ScreenContainer style={{ padding: t.spacing.lg, gap: t.spacing.lg }}>
       <AuthBrand />
@@ -56,6 +61,10 @@ export function LoginScreen({
       {route.params?.registrationSimulated && (
         <RegistrationSuccessBanner
           onDismiss={() => navigation.setParams({ registrationSimulated: undefined })}
+          onUseDemo={() => {
+            fillDemoCredentials();
+            navigation.setParams({ registrationSimulated: undefined });
+          }}
         />
       )}
       <Surface style={{ gap: t.spacing.md, padding: t.spacing.lg }}>
@@ -151,10 +160,7 @@ export function LoginScreen({
           variant="secondary"
           icon="play"
           disabled={busy}
-          onPress={() => {
-            reset({ ...DEMO_ACCOUNT });
-            dispatch(authActions.clearAuthError());
-          }}
+          onPress={fillDemoCredentials}
         />
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: t.spacing.sm }}>
           <Feather name="info" size={t.spacing.lg} color={t.colors.secondary} />

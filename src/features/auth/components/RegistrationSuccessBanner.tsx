@@ -1,14 +1,16 @@
 import { View } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
+import { AppButton } from '../../../shared/components/AppButton';
 import { AppText } from '../../../shared/components/AppText';
 import { IconButton } from '../../../shared/components/IconButton';
 import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 
 type Props = {
   onDismiss: () => void;
+  onUseDemo: () => void;
 };
 
-export function RegistrationSuccessBanner({ onDismiss }: Props) {
+export function RegistrationSuccessBanner({ onDismiss, onUseDemo }: Props) {
   const t = useAppTheme();
   return (
     <View
@@ -30,6 +32,12 @@ export function RegistrationSuccessBanner({ onDismiss }: Props) {
           This is a demo registration. Sign in with our public test account to start exploring
           ArenaX.
         </AppText>
+        <AppButton
+          title="Use demo credentials"
+          variant="secondary"
+          icon="play"
+          onPress={onUseDemo}
+        />
       </View>
       <IconButton
         icon="x"
