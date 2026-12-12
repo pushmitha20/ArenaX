@@ -27,6 +27,22 @@ const user = {
   password: 'provider-secret',
 };
 const tokens = { accessToken: 'test-access', refreshToken: 'test-refresh' };
+const otherUser = {
+  id: 2,
+  username: 'michaelw',
+  firstName: 'Michael',
+  lastName: 'Williams',
+  email: 'michael@example.com',
+};
+const otherTokens = { accessToken: 'other-access', refreshToken: 'other-refresh' };
+const simulatedUser = {
+  id: 209,
+  username: 'pushmitha.simulated',
+  firstName: 'Pushmitha',
+  lastName: 'Test',
+  email: 'pushmitha@example.test',
+};
+const simulatedPassword = 'registration-only-password';
 function response(body: unknown, status = 200) {
   return { ok: status >= 200 && status < 300, status, json: async () => body };
 }
@@ -79,25 +95,196 @@ async function login() {
   fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
   await screen.findByText('Find your next favourite.');
 }
-async function registerSuccessfully() {
+async function registerSuccessfully(registrationResponse: unknown = simulatedUser) {
   await screen.findByText('Welcome to ArenaX');
   fireEvent.press(screen.getByRole('button', { name: 'Create an account' }));
   await screen.findByText('Create your account');
   for (const [label, value] of [
-    ['First name', 'Alex'],
-    ['Last name', 'Morgan'],
-    ['Username', 'alex.morgan'],
-    ['Email address', 'alex@example.com'],
-    ['Password', 'password123'],
-    ['Confirm password', 'password123'],
+    ['First name', simulatedUser.firstName],
+    ['Last name', simulatedUser.lastName],
+    ['Username', simulatedUser.username],
+    ['Email address', simulatedUser.email],
+    ['Password', simulatedPassword],
+    ['Confirm password', simulatedPassword],
   ])
     fireEvent.changeText(screen.getByLabelText(label!), value!);
-  fetchMock.mockResolvedValueOnce(
-    response({ id: 209, username: 'alex.morgan', firstName: 'Alex', lastName: 'Morgan' }, 201),
-  );
+  fetchMock.mockResolvedValueOnce(response(registrationResponse, 201));
   fireEvent.press(screen.getByRole('button', { name: 'Register' }));
   await screen.findByText('Registration successful!');
 }
+async function logOutFromProfile() {
+  fireEvent.press(screen.getByLabelText('Profile and appearance'));
+  await screen.findByText('Your corner.');
+  fireEvent.press(screen.getByRole('button', { name: 'Log out' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Confirm logout' }));
+  await screen.findByText('Welcome to ArenaX');
+}
+it('keeps simulated registration and rejected login signed out until explicit demo sign-in', async () => {
+  const store = renderApplication();
+  await registerSuccessfully();
+  expect(store.getState().auth).toMatchObject({ status: 'signedOut', user: null });
+  expect(secureSession.write).not.toHaveBeenCalled();
+
+  fireEvent.changeText(screen.getByLabelText('Username'), simulatedUser.username);
+  fireEvent.changeText(screen.getByLabelText('Password'), simulatedPassword);
+  fetchMock.mockResolvedValueOnce(response({ message: 'Invalid credentials' }, 400));
+  fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
+  await screen.findByText(
+    /DummyJSON registration is simulated, so newly registered credentials cannot sign in/,
+  );
+  expect(store.getState().auth).toMatchObject({ status: 'signedOut', user: null });
+  expect(secureSession.write).not.toHaveBeenCalled();
+  expect(screen.queryByText('Find your next favourite.')).toBeNull();
+  expect(screen.getByLabelText('Username').props.value).toBe(simulatedUser.username);
+  expect(screen.getByLabelText('Password').props.value).toBe(simulatedPassword);
+  expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+    'https://dummyjson.com/users/add',
+    'https://dummyjson.com/auth/login',
+  ]);
+  expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toMatchObject({
+    username: simulatedUser.username,
+    password: simulatedPassword,
+  });
+
+  fireEvent.press(screen.getByRole('button', { name: 'Use demo credentials' }));
+  expect(store.getState().auth).toMatchObject({ status: 'signedOut', user: null });
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+  expect(secureSession.write).not.toHaveBeenCalled();
+  expect(screen.getByLabelText('Username').props.value).toBe(user.username);
+  expect(screen.queryByText(/Incorrect username or password/)).toBeNull();
+  fetchMock
+    .mockResolvedValueOnce(response({ ...user, ...tokens }))
+    .mockResolvedValueOnce(response(user));
+  fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
+  await screen.findByText('WELCOME, Emily');
+  expect(store.getState().auth).toMatchObject({
+    status: 'authenticated',
+    user: {
+      id: user.id,
+      username: user.username,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      email: user.email,
+    },
+  });
+  // Provider secrets are stripped even when /me echoes them.
+  expect(store.getState().auth.user).not.toHaveProperty('password');
+  expect(secureSession.write).toHaveBeenCalledTimes(1);
+  expect(secureSession.write).toHaveBeenCalledWith(tokens);
+  await waitFor(() => expect(store.getState().favourites.status).toBe('ready'));
+  expect(store.getState().favourites.ownerId).toBe(String(user.id));
+  expect(await AsyncStorage.getItem(`@arenax/favourites/v1/${simulatedUser.id}`)).toBeNull();
+
+  fireEvent.press(screen.getByLabelText('Profile and appearance'));
+  await screen.findByText('Emily Johnson');
+  expect(screen.getByText('@emilys')).toBeTruthy();
+  expect(screen.getByText('Account ID: 1')).toBeTruthy();
+  expect(screen.getByText(user.email)).toBeTruthy();
+  expect(screen.getByLabelText('Profile initials: EJ')).toBeTruthy();
+  expect(screen.queryByText(/Pushmitha/)).toBeNull();
+});
+it('ignores session-like registration fields even when its ID and username match the demo account', async () => {
+  const store = renderApplication();
+  await registerSuccessfully({
+    ...simulatedUser,
+    id: user.id,
+    username: user.username,
+    accessToken: 'simulated-access',
+    refreshToken: 'simulated-refresh',
+  });
+  expect(store.getState().auth).toMatchObject({ status: 'signedOut', user: null });
+  expect(secureSession.write).not.toHaveBeenCalled();
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  await login();
+  expect(screen.getByText('WELCOME, Emily')).toBeTruthy();
+  expect(store.getState().auth.user).toMatchObject({
+    id: user.id,
+    username: user.username,
+    firstName: user.firstName,
+    lastName: user.lastName,
+  });
+  expect(secureSession.write).toHaveBeenCalledWith(tokens);
+  expect(JSON.stringify(store.getState().auth)).not.toContain('simulated-');
+});
+it("switches authenticated identities and keeps each account's favourites isolated", async () => {
+  const store = renderApplication();
+  await login();
+  await waitFor(() =>
+    expect(screen.getByRole('button', { name: 'Save Arsenal to favourites' })).toBeEnabled(),
+  );
+  fireEvent.press(screen.getByRole('button', { name: 'Save Arsenal to favourites' }));
+  await waitFor(() => expect(store.getState().favourites.savedRevision).toBe(1));
+  await logOutFromProfile();
+  expect(store.getState().auth.user).toBeNull();
+  expect(store.getState().favourites).toMatchObject({ ownerId: null, teams: [] });
+  expect(secureSession.clear).toHaveBeenCalled();
+
+  fireEvent.changeText(screen.getByLabelText('Username'), otherUser.username);
+  fireEvent.changeText(screen.getByLabelText('Password'), 'michaelwpass');
+  fetchMock
+    .mockResolvedValueOnce(response({ ...otherUser, ...otherTokens }))
+    .mockResolvedValueOnce(response(otherUser));
+  fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
+  await screen.findByText('WELCOME, Michael');
+  expect(screen.queryByText('WELCOME, Emily')).toBeNull();
+  expect(store.getState().auth.user).toEqual(otherUser);
+  await waitFor(() => expect(store.getState().favourites.status).toBe('ready'));
+  expect(store.getState().favourites).toMatchObject({ ownerId: '2', teams: [] });
+  fireEvent.press(screen.getByRole('button', { name: 'Save Chelsea to favourites' }));
+  await waitFor(() => expect(store.getState().favourites.savedRevision).toBe(1));
+  fireEvent.press(screen.getByLabelText('Profile and appearance'));
+  await screen.findByText('Michael Williams');
+  expect(screen.getByText('@michaelw')).toBeTruthy();
+  expect(screen.getByText('Account ID: 2')).toBeTruthy();
+  expect(screen.getByText(otherUser.email)).toBeTruthy();
+  expect(screen.queryByText('Emily Johnson')).toBeNull();
+  await logOutFromProfile();
+
+  await login();
+  expect(screen.getByText('WELCOME, Emily')).toBeTruthy();
+  await waitFor(() => expect(store.getState().favourites.status).toBe('ready'));
+  expect(store.getState().favourites.ownerId).toBe('1');
+  expect(store.getState().favourites.teams.map((team) => team.name)).toEqual(['Arsenal']);
+  const firstSaved = JSON.parse((await AsyncStorage.getItem('@arenax/favourites/v1/1'))!);
+  const secondSaved = JSON.parse((await AsyncStorage.getItem('@arenax/favourites/v1/2'))!);
+  expect(firstSaved.teams.map((team: { name: string }) => team.name)).toEqual(['Arsenal']);
+  expect(secondSaved.teams.map((team: { name: string }) => team.name)).toEqual(['Chelsea']);
+});
+it('restores the token owner through /me consistently in Home, Profile and favourites', async () => {
+  jest.mocked(secureSession.read).mockResolvedValue(otherTokens);
+  fetchMock.mockResolvedValueOnce(response(otherUser));
+  await AsyncStorage.setItem(
+    '@arenax/favourites/v1/1',
+    JSON.stringify({ version: 1, teams: [{ id: '133604', name: 'Arsenal' }] }),
+  );
+  await AsyncStorage.setItem(
+    '@arenax/favourites/v1/2',
+    JSON.stringify({ version: 1, teams: [{ id: '133610', name: 'Chelsea' }] }),
+  );
+  const store = renderApplication();
+  await screen.findByText('WELCOME, Michael');
+  expect(store.getState().auth.user).toEqual(otherUser);
+  expect(fetchMock).toHaveBeenCalledWith(
+    'https://dummyjson.com/auth/me',
+    expect.objectContaining({
+      headers: expect.objectContaining({ Authorization: `Bearer ${otherTokens.accessToken}` }),
+    }),
+  );
+  expect(fetchMock.mock.calls.some(([url]) => url === 'https://dummyjson.com/auth/login')).toBe(
+    false,
+  );
+  expect(secureSession.write).not.toHaveBeenCalled();
+  await waitFor(() => expect(store.getState().favourites.status).toBe('ready'));
+  expect(store.getState().favourites).toMatchObject({
+    ownerId: '2',
+    teams: [{ name: 'Chelsea' }],
+  });
+  fireEvent.press(screen.getByLabelText('Profile and appearance'));
+  await screen.findByText('Michael Williams');
+  expect(screen.getByText('@michaelw')).toBeTruthy();
+  expect(screen.getByText('Account ID: 2')).toBeTruthy();
+  expect(screen.queryByText('Emily Johnson')).toBeNull();
+});
 it('gates all navigation until saved-session validation completes', async () => {
   let resolve!: (value: typeof tokens | null) => void;
   jest.mocked(secureSession.read).mockReturnValueOnce(

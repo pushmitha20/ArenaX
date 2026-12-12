@@ -79,6 +79,29 @@ it('blocks duplicate login requests', async () => {
   resolve({ user, tokens });
   await first;
 });
+it('uses validated /me identity even when the login response contains a different display name', async () => {
+  const { api, store } = setup();
+  await store.dispatch(restoreSession());
+  api.login.mockResolvedValueOnce({
+    user: { ...user, firstName: 'Pushmitha', lastName: 'Test' },
+    tokens,
+  });
+  await store.dispatch(signIn(credentials));
+  expect(store.getState().auth.user).toEqual(user);
+  expect(userDisplayName(store.getState().auth.user)).toBe('Emily Johnson');
+  expect(userInitials(store.getState().auth.user)).toBe('EJ');
+});
+it('does not save tokens or establish a session when /me rejects a successful login response', async () => {
+  const { api, store, storage } = setup();
+  await store.dispatch(restoreSession());
+  api.me.mockRejectedValueOnce(unauthorized());
+  await store.dispatch(signIn(credentials));
+  expect(store.getState().auth).toMatchObject({ status: 'signedOut', user: null });
+  expect(storage.write).not.toHaveBeenCalled();
+  expect(await storage.read()).toBeNull();
+  expect(api.login).toHaveBeenCalledTimes(1);
+  expect(api.refresh).not.toHaveBeenCalled();
+});
 it('keeps invalid login signed out with an actionable error', async () => {
   const { api, store } = setup();
   await store.dispatch(restoreSession());
