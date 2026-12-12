@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
+import { View } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import Feather from '@expo/vector-icons/Feather';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AuthStackParamList } from '../../../app/navigation/types';
 import { registerSchema, type RegisterValues } from '../validation/authSchemas';
@@ -83,10 +85,21 @@ export function RegisterScreen({
       <AppText tone="secondary">Your teams. Your leagues. One place to discover them all.</AppText>
       <Surface style={{ gap: t.spacing.md, padding: t.spacing.lg }}>
         <AppText variant="heading">Create your account</AppText>
-        <AppText variant="caption" tone="secondary">
-          DummyJSON demo: registration is simulated. It does not save an account, and these
-          credentials will not work for sign-in. Use a public demo account to explore ArenaX.
-        </AppText>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'flex-start',
+            gap: t.spacing.sm,
+            padding: t.spacing.md,
+            backgroundColor: t.colors.background,
+            borderRadius: t.radius.sm,
+          }}
+        >
+          <Feather name="info" size={t.spacing.lg} color={t.colors.secondary} />
+          <AppText variant="caption" tone="secondary" style={{ flex: 1 }}>
+            Demo registration only. Your details will not create a permanent account.
+          </AppText>
+        </View>
         {fields.map((item) => (
           <Controller
             key={item.name}
