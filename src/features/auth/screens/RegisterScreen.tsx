@@ -8,6 +8,7 @@ import { AppHeader } from '../../../shared/components/AppHeader';
 import { AppText } from '../../../shared/components/AppText';
 import { AppButton } from '../../../shared/components/AppButton';
 import { AppTextInput } from '../../../shared/components/AppTextInput';
+import { IconButton } from '../../../shared/components/IconButton';
 import { ScreenContainer } from '../../../shared/components/ScreenContainer';
 import { Surface } from '../../../shared/components/Surface';
 import { authApi, authErrorMessage } from '../api/authApi';
@@ -30,6 +31,8 @@ export function RegisterScreen({
   navigation,
 }: NativeStackScreenProps<AuthStackParamList, 'Register'>) {
   const [error, setError] = useState<string | null>(null);
+  const [passwordVisible, setPasswordVisible] = useState(false);
+  const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
   const submitting = useRef(false);
   const {
     control,
@@ -92,7 +95,13 @@ export function RegisterScreen({
                 label={item.label}
                 placeholder={item.placeholder}
                 icon={item.icon}
-                secureTextEntry={item.name === 'password' || item.name === 'confirmPassword'}
+                secureTextEntry={
+                  item.name === 'password'
+                    ? !passwordVisible
+                    : item.name === 'confirmPassword'
+                      ? !confirmPasswordVisible
+                      : false
+                }
                 editable={!isSubmitting}
                 autoCapitalize={
                   item.name === 'firstName' || item.name === 'lastName' ? 'words' : 'none'
@@ -115,6 +124,25 @@ export function RegisterScreen({
                 onBlur={onBlur}
                 inputRef={ref}
                 error={fieldState.error?.message}
+                trailing={
+                  item.name === 'password' ? (
+                    <IconButton
+                      icon={passwordVisible ? 'eye-off' : 'eye'}
+                      accessibilityLabel={passwordVisible ? 'Hide password' : 'Show password'}
+                      disabled={isSubmitting}
+                      onPress={() => setPasswordVisible((visible) => !visible)}
+                    />
+                  ) : item.name === 'confirmPassword' ? (
+                    <IconButton
+                      icon={confirmPasswordVisible ? 'eye-off' : 'eye'}
+                      accessibilityLabel={
+                        confirmPasswordVisible ? 'Hide confirm password' : 'Show confirm password'
+                      }
+                      disabled={isSubmitting}
+                      onPress={() => setConfirmPasswordVisible((visible) => !visible)}
+                    />
+                  ) : undefined
+                }
               />
             )}
           />
