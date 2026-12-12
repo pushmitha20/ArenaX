@@ -1,8 +1,12 @@
 # ArenaX final verification
 
-## Student-written decisions follow-up
+## Final student documentation follow-up
 
-The student supplied decisions 1-3, covering Redux Toolkit/RTK Query, feature architecture and 400 ms local Smart Search with league chips. README incorporates that wording with paragraph formatting. Decision 4 (SecureStore and AsyncStorage) retains the draft warning. The personal correction explanation remains pending. The earlier four-draft preservation check below describes the state before this student-supplied update.
+README now contains exactly three student-reviewed Key decisions, satisfying the supplied at-least-three requirement. The technical SecureStore/AsyncStorage explanation remains in ARCHITECTURE_REFERENCE.md. The student explicitly confirmed the first-person correction account before insertion into AI_USAGE.md; ChatGPT's language polishing and the coding agent's implementation are disclosed. These documentation items are complete. The supplied official requirements do not explicitly require a manually typed correction or a separate viva; an APK is optional. The video (maximum three minutes) and final submission remain pending.
+
+The student supplied the official PDF requirement summary, but the PDF file itself is not in the workspace; no independent PDF inspection is claimed. Earlier audit checks below are historical where their counts or draft statuses differ.
+
+Final documentation-only checks passed: TypeScript (`npm run typecheck`), ESLint (`npm run lint`), repository formatting (`npm run format:check`) and Git whitespace checks. All 80 relative documentation/image references resolve across 12 tracked Markdown documents. README's three decisions and AI_USAGE's confirmed correction account match the supplied text after whitespace normalization; the storage architecture reference is retained and all 14 PNG paths remain present. No application source, dependencies, tests or screenshots changed. Earlier Jest/Doctor results below were not rerun for this text-only update.
 
 ## Final documentation preparation checks - 12 December 2026
 
@@ -17,7 +21,7 @@ Codex performed this repository/automated verification; it did not repeat the st
 | Documentation links            | All 79 relative links/images across 12 Markdown documents resolve                                                                                                                                              |
 | README gallery                 | Twelve 240-pixel images with alt text and relative paths; mandatory screen categories and Light/Dark appearance present; new docs not yet pushed for remote render inspection                                  |
 | Obsolete screenshot references | No browser JPEGs or obsolete browser filenames remain; historical browser testing is explicitly labelled                                                                                                       |
-| Key decisions                  | All four original README drafts preserved; source-based ARCHITECTURE_REFERENCE.md added; own-words requirement still pending                                                                                   |
+| Key decisions                  | Historical check before student wording was supplied: four drafts were preserved; the current three student-reviewed decisions are complete                                                                    |
 | Git review                     | Documentation-only changes; no source, dependency, screenshot or test modifications; staged whitespace checks passed                                                                                           |
 | Repository publication         | GitHub metadata confirms public; student publication credited. Remote main matched starting local commit `905a4e9` (74 commits); final local documentation commits await approved push and remote verification |
 | Official brief                 | Not found in workspace; full rubric compliance cannot be certified                                                                                                                                             |
@@ -36,7 +40,7 @@ These results were supplied by the student and were not independently repeated b
 
 ## Identity correction evidence
 
-The student discovered Home showing Pushmitha while authenticated as the DummyJSON Emily account and reports verifying the corrected identity and Emily/Michael isolation afterward. Source history confirms `2f19728` introduced a presentation override and `b3e2924` removed it from `userDisplay.ts`, Home and Profile, updating auth/navigation regressions. The coding agent edited the implementation. See [AI_USAGE.md](AI_USAGE.md) for the attributed account and pending personal explanation; this is not evidence of a direct human code edit.
+The student discovered Home showing Pushmitha while authenticated as the DummyJSON Emily account and reports verifying the corrected identity and Emily/Michael isolation afterward. Source history confirms `2f19728` introduced a presentation override and `b3e2924` removed it from `userDisplay.ts`, Home and Profile, updating auth/navigation regressions. The coding agent edited the implementation. See [AI_USAGE.md](AI_USAGE.md) for the attributed, student-confirmed correction account; this is not evidence of a direct human code edit.
 
 ## Native screenshot documentation update - 12 December 2026
 
@@ -171,7 +175,7 @@ Sandboxed Expo commands initially encountered compiler/DevTools `spawn EPERM` an
 - Hardware Back protection, native keyboard avoidance, safe areas and narrow/dynamic-text layouts.
 - TalkBack/VoiceOver and native contrast/touch-target review.
 
-`MANUAL_TEST_GUIDE.md` gives exact expected results and the student-reported device record. The current README links the supplied native PNGs. An optional preview APK profile exists in `eas.json`, but no cloud build, signing, upload or release was run. No video has been recorded. Official rubric sign-off, student review and personally written correction explanation remain pending.
+`MANUAL_TEST_GUIDE.md` gives exact expected results and the student-reported device record. The current README links the supplied native PNGs. An optional preview APK profile exists in `eas.json`, but no cloud build, signing, upload or release was run. No video has been recorded. The current student-reviewed decisions and confirmed correction account are complete. Video and final assignment submission remain pending; the supplied requirements are mapped in FINAL_SUBMISSION_AUDIT.md.
 
 ## Git delivery
 

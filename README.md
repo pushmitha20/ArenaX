@@ -9,7 +9,7 @@ A sports discovery app for **University of Moratuwa, IN3210 - Mobile Application
 | Compulsory twist | **Smart Search**         |
 | Selected bonus   | **Persistent dark mode** |
 
-ArenaX connects to real public APIs, lets you browse teams from five sports, opens independent team profiles and saves a separate collection for each signed-in account. The student reports Android Expo Go testing on a Samsung Galaxy A12 on 12 December 2026; the student confirms session, favourite-team and dark-mode restoration after Android Settings > Apps > Expo Go > Force stop. Student review and the final video remain submission tasks. See [FINAL_SUBMISSION_AUDIT.md](FINAL_SUBMISSION_AUDIT.md) for the 12 December 2026 readiness audit.
+ArenaX connects to real public APIs, lets you browse teams from five sports, opens independent team profiles and saves a separate collection for each signed-in account. The student reports Android Expo Go testing on a Samsung Galaxy A12 on 12 December 2026; the student confirms session, favourite-team and dark-mode restoration after Android Settings > Apps > Expo Go > Force stop. The final video and assignment submission remain pending. See [FINAL_SUBMISSION_AUDIT.md](FINAL_SUBMISSION_AUDIT.md) for the 12 December 2026 readiness audit.
 
 ## Features
 
@@ -235,4 +235,6 @@ This is optional and requires Expo account/project setup and signing choices. Do
 
 ## Remaining submission work
 
-Complete the remaining checks in the manual guide, review the official assignment brief, record the video using [DEMO_GUIDE.md](DEMO_GUIDE.md), and prepare with [VIVA_GUIDE.md](VIVA_GUIDE.md). The guide targets at most three minutes; confirm the official duration, filename and submission format. Complete the truthful human-review entry in [AI_USAGE.md](AI_USAGE.md), including your own account of the student-discovered identity issue documented there; the coding agent performed that edit. No video, official score or student explanation has been fabricated.
+Record and review the narrated demonstration video, keeping it at or below three minutes, using [DEMO_GUIDE.md](DEMO_GUIDE.md). Follow the assignment's filename, format and upload instructions, approve publication of the final local documentation commits, verify the final GitHub state and submit the assignment. The three student-reviewed Key decisions and confirmed correction explanation in [AI_USAGE.md](AI_USAGE.md) are complete.
+
+The supplied official requirements do not specify a separate viva or require the student to manually type the correction. [VIVA_GUIDE.md](VIVA_GUIDE.md) is optional study material, and a release APK is optional. The testing limitations above remain; no video, final submission or unperformed device checks are claimed complete.

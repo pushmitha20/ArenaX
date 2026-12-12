@@ -2,7 +2,7 @@
 
 This is a preparation plan and draft narration, not a recorded video. Student: **234214X**. Review the code, practise the actions and rewrite the narration naturally in your own words. Keep the final recording **at or below 3:00**.
 
-The three-minute budget is the repository's preparation target; the official brief has not been supplied to this audit. Confirm its duration, filename, format and upload rules. As of 12 December 2026, 138 tests in 13 suites pass and Expo Doctor passes 20/20. Android QA (Samsung Galaxy A12) is student-reported; Android 12 and Expo Go 58.0.5 are confirmed; 14 native UI captures are supplied.
+The student-supplied official requirements limit the narrated video to no more than three minutes. Follow the assignment's filename, format and upload rules; the PDF file itself was not independently inspected here. As of 12 December 2026, 138 tests in 13 suites pass and Expo Doctor passes 20/20. Android QA (Samsung Galaxy A12) is student-reported; Android 12 and Expo Go 58.0.5 are confirmed; 14 native UI captures are supplied.
 
 ## Before recording
 
@@ -56,7 +56,7 @@ Draft technical narration, approximately two minutes with code highlights:
 >
 > Appearance uses shared tokens and a saved AsyncStorage preference, with the device theme as the default. Bootstrap restores the preference before navigation.
 >
-> Jest covers authentication, API errors, persistence races, isolation and search timing. The audit run passed 138 tests across 13 suites. Android testing is student-reported; the student has confirmed Settings force-stop restoration of session, favourites and dark mode on Galaxy A12 / Android 12 / Expo Go 58.0.5; student review still needs completion.
+> Jest covers authentication, API errors, persistence races, isolation and search timing. The audit run passed 138 tests across 13 suites. Android testing is student-reported; the student has confirmed Settings force-stop restoration of session, favourites and dark mode on Galaxy A12 / Android 12 / Expo Go 58.0.5; the three student-reviewed decisions and confirmed correction account are documented; the video remains pending.
 
 ## Recording check
 

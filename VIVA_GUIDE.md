@@ -1,4 +1,6 @@
-# ArenaX viva preparation
+# ArenaX optional viva and implementation study notes
+
+The student-supplied official requirements do not specify a separate viva. This guide is optional study material, not an additional compulsory deliverable.
 
 These are implementation-based study notes, not a claim of student review. Open the referenced files, run the app and explain each answer in your own words. Use `DEMO_GUIDE.md` for the short walkthrough.
 

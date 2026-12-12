@@ -2,17 +2,23 @@
 
 Audit date: **12 December 2026**. Auditor: Claude Code (read-only on Git). Student index **234214X**, IN3210 Assignment 2, deadline 13 December 2026 11:59 PM.
 
-Statuses: **READY**, **NEEDS CORRECTION**, **REQUIRES STUDENT ACTION**, **NOT VERIFIED**. No marks are awarded or guaranteed. The official assignment PDF was not in the repository or supplied; requirements were taken from the audit brief and the student must cross-check the official document.
+Statuses: **READY**, **NEEDS CORRECTION**, **REQUIRES STUDENT ACTION**, **NOT VERIFIED**. No marks are awarded or guaranteed. The student has supplied the official PDF requirements summarized below. The PDF file itself is not present in the workspace, so no independent PDF inspection is claimed.
 
 Historical screenshot follow-up: began at 62 local commits; supplied native evidence is now documented below. No application source was changed and no push was performed. Earlier audit results and plans are historical where labelled.
 
-## Current readiness follow-up - 12 December 2026
+## Final student documentation status
+
+This task started on clean `main` with 81 local commits. A live remote read found `origin/main` at `acc9a40` (80 commits); the earlier student-decisions commit `4fb1c29` was still local. No push was performed in this task. All final local commits require explicit approval before pushing.
+
+The student supplied the official requirements and confirmed the correction account accurately reflects their testing experience. The three own-words decisions and correction disclosure are complete. The compulsory narrated video (maximum three minutes) and final submission are pending. Publication of final local documentation also awaits approved push and verification.
+
+## Earlier readiness follow-up - 12 December 2026
 
 This documentation follow-up began on clean `main` at 74 commits (`905a4e9`), with zero unpushed commits. A live `git ls-remote` check matched that remote main SHA. GitHub repository metadata reports `private: false` and `visibility: public` for [ArenaX](https://github.com/pushmitha20/ArenaX). The student published the repository; these checks do not identify an AI publisher. New local documentation commits require explicit push approval, and final remote synchronization must be checked after an approved push. Earlier audit counts/plans below are historical.
 
-No official assignment PDF or other official brief was found in the workspace. The checklist maps the supplied requirements and cannot certify full rubric compliance. Implementation and tests support the authentication, validation, native token-storage adapter, protected native-stack/tab navigation, real sports API, ID-only independent Details, request/empty states, Redux state, favourites, 400 ms Smart Search, league chips, shared UI/theme, TypeScript and regression-test requirements. Native restoration evidence is student-performed on the documented Android device. iOS, screen readers, landscape, dynamic text and exhaustive keyboard/layout/contrast review remain unverified.
+The student supplied the official assignment requirements; the PDF file is not in the workspace, so this review maps those supplied requirements without claiming independent PDF inspection or guaranteed marks. Implementation and tests support the authentication, validation, native token-storage adapter, protected native-stack/tab navigation, real sports API, ID-only independent Details, request/empty states, Redux state, favourites, 400 ms Smart Search, league chips, shared UI/theme, TypeScript and regression-test requirements. Native restoration evidence is student-performed on the documented Android device. iOS, screen readers, landscape, dynamic text and exhaustive keyboard/layout/contrast review remain unverified.
 
-The student supplied decisions 1-3, now incorporated in README; decision 4 (SecureStore/AsyncStorage) still awaits student wording; [ARCHITECTURE_REFERENCE.md](ARCHITECTURE_REFERENCE.md) verifies their implementation details and examples. Tool use is declared in AI_USAGE.md. The real identity issue is recorded with student discovery and coding-agent edit attribution. A personally written correction explanation, and direct human modification if the official brief requires it, remain pending. The final video, decision 4 and personal correction explanation are not claimed complete.
+The three student-reviewed Key decisions and the confirmed student-identified correction account are complete. [ARCHITECTURE_REFERENCE.md](ARCHITECTURE_REFERENCE.md) retains the technical storage explanation separately. ChatGPT's language polishing of the correction account is disclosed; the student discovered/requested/verified the correction and the coding agent edited the implementation. Neither a fourth own-words decision nor a separate direct human code edit is required by the supplied requirements. The video and final assignment submission remain pending.
 
 Current follow-up checks: `npm run check` passed (TypeScript, ESLint, 138 Jest tests / 13 suites); formatting passed. Expo Doctor initially hit sandbox `spawn EPERM`, then passed 20/20 with approved access. All 14 PNGs and 79 relative documentation/image references validated. See VERIFICATION.md for exact scope. Application source, dependencies and images are unchanged.
 
@@ -59,7 +65,7 @@ These results were supplied by the student and were not independently repeated b
 | Smart Search (10)            | `shared/hooks/useDebounce.ts` (400 ms, `clearTimeout` cleanup), `search/utils/filterTeams.ts` (trim, lowercase, partial; name+country+league), `HomeScreen.tsx` (debounced value, league `FilterChip`s, clear, no-match state)         | `search.test.tsx` (399/400 ms, unmount cleanup)                                                                | READY                                                           |
 | UI/UX (10)                   | `shared/theme/tokens.ts` central tokens, Feather icons, `ScreenContainer` (SafeArea + KeyboardAvoidingView), `t.size.touch` min targets on chips/icon buttons/tabs                                                                     | Source review; student-reported native use                                                                     | READY; screen-reader/landscape/large-text NOT VERIFIED          |
 | Code quality (15)            | Strict TS, feature folders, no `any`/`console`/TODO in `src` (grep), ESLint zero warnings, 138 tests (assignment minimum is 3)                                                                                                         | check run                                                                                                      | READY                                                           |
-| Git/README/decisions (5)     | 74 commits at the start of this final documentation follow-up; README sections all present; Key decisions (4); AI_USAGE.md; remote is `github.com/pushmitha20/ArenaX`                                                                  | `git log`; see unpushed note                                                                                   | REQUIRES STUDENT ACTION (approved final push; own wording)      |
+| Git/README/decisions (5)     | 74 commits at the start of this final documentation follow-up; README sections all present; three student-reviewed Key decisions; AI_USAGE.md; remote is `github.com/pushmitha20/ArenaX`                                               | `git log`; see unpushed note                                                                                   | Documentation complete; approved final push pending             |
 | Demo video (5)               | `DEMO_GUIDE.md` covers Part 1 (login, browse, Details, favourite, restart, persistence, search) and Part 2 (navigation, auth, SecureStore, Redux/RTK Query, AsyncStorage, debounce, testing), at most 3 min                            | Guide reviewed. No video exists                                                                                | REQUIRES STUDENT ACTION                                         |
 | Bonus dark mode              | `settings/hooks/useAppearance.ts`, `shared/storage/preferences.ts` (`@arenax/theme/v1`), `ThemeProvider.tsx`, Profile toggle (Light/Dark/System)                                                                                       | `preferences.test.ts`; student-reported restart persistence                                                    | READY                                                           |
 
@@ -86,7 +92,7 @@ No application source under `src/` or `__tests__/` was changed. Working function
 
 README contains: overview, assignment table, stack, install and exact commands (`npm ci`, `npm start`, `npm run android|ios|web`), demo credentials, simulated registration, native secure persistence, browser memory-only limitation, TheSportsDB limits, architecture and folder tree, Redux/RTK Query, Smart Search, favourites persistence, dark mode, test commands, Key decisions, screenshots.
 
-**Key decisions:** student wording is supplied for Redux Toolkit + RTK Query, feature architecture, and debounced Smart Search/filter chips. SecureStore vs AsyncStorage remains an AI-drafted reference awaiting student wording. The own-words requirement remains partially complete. Also review `DEMO_GUIDE.md` narration and `VIVA_GUIDE.md`.
+**Key decisions:** the required three student-reviewed explanations cover Redux Toolkit + RTK Query, feature architecture, and debounced Smart Search/filter chips. This item is complete. SecureStore/AsyncStorage remains technical architecture material rather than an extra pending personal explanation. The correction account in AI_USAGE.md is student-confirmed with language assistance disclosed. Demo narration is preparation material until the actual recording is supplied.
 
 **Screenshots (updated 12 December 2026).** All 14 actual native PNGs are supplied from Samsung Galaxy A12, Android, Expo Go, captured 12 December 2026. They decode at 720 x 1600 and have been visually reviewed. The [screenshot index](docs/screenshots/README.md) records every filename; the README gallery covers Login, Registration, Home, team listing, Details/facts, Favourites/empty state, Smart Search/no results, and Light/Dark appearance. All image paths are relative. The 12 obsolete browser JPEGs were removed after native replacement validation.
 
@@ -101,16 +107,26 @@ Native screenshot delivery is complete. Still images alone do not verify restart
 | Public repository confirmed; review and approved publication of final local commits                                                 | Public verified; final synchronization pending |
 | Android 12 / Expo Go 58.0.5 and Settings force-stop restoration                                                                     | PASSED (student-performed)                     |
 | Native screenshots (14 PNGs; see screenshot index)                                                                                  | READY                                          |
-| Supply decision 4 in own words and review/rewrite demo narration                                                                    | REQUIRES STUDENT ACTION                        |
-| AI_USAGE: student tool roles and identity issue recorded; personally written correction explanation/direct edit evidence pending    | REQUIRES STUDENT ACTION                        |
+| Three student-reviewed Key decisions                                                                                                | COMPLETE                                       |
+| AI_USAGE: confirmed correction account and factual tool roles, including language assistance                                        | COMPLETE                                       |
 | Record and submit video (at most 3 minutes) and confirm the official format                                                         | REQUIRES STUDENT ACTION                        |
 | iOS, TalkBack/VoiceOver, landscape, large text, keyboard avoidance details                                                          | NOT VERIFIED                                   |
 | Live API re-check on submission day (`node scripts/verify-sports-api.mjs`; may hit 429)                                             | Optional                                       |
 | 22 moderate npm audit findings                                                                                                      | Disclosed, optional                            |
 
-## Mandatory missing deliverables
+## Required submission deliverables
 
-Video, approved push/final remote verification, student-written decision 4 and personal correction explanation; direct human edit evidence if required by the official brief. Native screenshots, confirmed device configuration, student-performed force-stop results and factual tool declaration are complete.
+| Requirement supplied from the official PDF                                  | Status/evidence                                                                                                           |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Public GitHub repository containing all source                              | Public repository previously verified; final local documentation commits need approved push and final remote verification |
+| README setup, required screenshots, architecture and state management       | Complete; relative links and screenshot paths checked                                                                     |
+| At least three Key decisions in the student's own words                     | Complete; three student-reviewed explanations in README                                                                   |
+| AI_USAGE with assistance and at least one correction/change example and why | Complete; student-confirmed identity issue, AI code edit and student retest; ChatGPT language polishing disclosed         |
+| Narrated demonstration no more than three minutes                           | Pending                                                                                                                   |
+| Final assignment submission                                                 | Pending                                                                                                                   |
+| Release APK                                                                 | Optional; not built                                                                                                       |
+
+Student index 234214X assigns Sports as the domain and Smart Search as the twist. The supplied requirements do not specify a separate viva or explicitly require the student to manually type the code correction. VIVA_GUIDE.md is optional study material. Genuine iOS/accessibility/layout testing limitations remain unchanged.
 
 ## Historical GitHub Copilot commit handover
 
@@ -133,7 +149,7 @@ After the student is satisfied with the Key decisions and AI entries, those edit
 1. `npm ci`, then `npm run check` and `npm run doctor` on your machine; start `npm start` and do one login, favourite and search on the Galaxy A12.
 2. Review the confirmed Android 12 / Expo Go 58.0.5 physical-device record in `MANUAL_TEST_GUIDE.md`.
 3. Review the supplied 14 native screenshots and completed README gallery; retain the separate persistence testing record.
-4. Supply your own decision 4 explanation; complete the personal correction explanation in AI_USAGE truthfully.
+4. Review the completed three Key decisions and confirmed AI_USAGE correction account; no fourth personal decision or separate direct code edit is required by the supplied requirements.
 5. Review the final local documentation commits; push only after explicit approval and verify final remote synchronization. Repository visibility is already confirmed public.
 6. Record the video (Part 1 about 1 minute, Part 2 about 2 minutes, total at most 3) and confirm the official format.
-7. Cross-check the official brief and submit before 13 December 2026, 11:59 PM.
+7. Follow the assignment's final upload instructions and submit before 13 December 2026, 11:59 PM.
