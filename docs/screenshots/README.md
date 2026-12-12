@@ -8,7 +8,7 @@
 - Capture date: **12 December 2026**
 - Screenshot type: **Actual native application captures**
 
-Device/runtime/date information was supplied by the student. The student confirmed Android 12, Expo Go 58.0.5 and project Expo SDK 58 on a physical Android device. All 14 files decode as PNG images at 720 x 1600 pixels and were visually reviewed. Captures include scrolled views where appropriate; original image bytes are preserved.
+Device/runtime/date information was supplied by the student. The student confirmed Android 12, Expo Go 58.0.5 and project Expo SDK 58 on a physical Android device. All 14 files decode as PNG images at 720 x 1600 pixels and were visually reviewed. Captures include scrolled views where appropriate. All 14 screenshots were converted to PNG format without altering the displayed application content.
 
 | Filename                                                   | Screen             | Feature demonstrated                                            |
 | ---------------------------------------------------------- | ------------------ | --------------------------------------------------------------- |
@@ -28,6 +28,8 @@ Device/runtime/date information was supplied by the student. The student confirm
 | [dark-mode-native.png](dark-mode-native.png)               | Dark appearance    | Profile with Dark selected                                      |
 
 The five required screenshot categories (Login, Home, Team Details, Favourites and Smart Search), registration, empty states and both appearance choices are present. The 12 obsolete desktop-browser JPEGs were removed after confirming native replacements; historical browser testing remains recorded in VERIFICATION.md.
+
+The screenshots were transferred from the student's phone and converted to PNG without intentionally changing their displayed application content. No screenshots were regenerated or modified during this documentation work.
 
 These still images do not prove secure storage, restart persistence, debounce timing, account isolation or accessibility behaviour. Student-reported runtime checks and outstanding verification are recorded separately in MANUAL_TEST_GUIDE.md and FINAL_SUBMISSION_AUDIT.md.
 
