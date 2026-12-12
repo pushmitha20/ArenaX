@@ -197,9 +197,11 @@ These explanations describe the implementation. **Review them against the code a
 3. **Debounced Smart Search.** The input stays responsive while a 400 ms timer waits for a pause in typing. Only its delayed value reaches the memoized filter. Search stays local to the selected free dataset, avoids rate-limit pressure and tells users what it covers.
 4. **Two storage responsibilities.** SecureStore protects native authentication tokens. AsyncStorage is appropriate for non-sensitive favourite summaries and theme preference, but not passwords or tokens. Separate keys and explicit restoration prevent one user's collection from leaking into another's state.
 
+[Technical reference for reviewing these four drafts](ARCHITECTURE_REFERENCE.md) includes source paths and concrete examples. It does not replace the student-written explanations.
+
 ## Optional Android APK configuration
 
-`eas.json` contains a preview profile with `android.buildType: apk`. No cloud build, upload, release or publication was run. After reviewing the source and approving a cloud source upload, configure your own Expo account/project and Android package identifier, then run:
+`eas.json` contains a preview profile with `android.buildType: apk`. No APK cloud build, build-service source upload or app release was run. After reviewing the source and approving a cloud source upload, configure your own Expo account/project and Android package identifier, then run:
 
 ```powershell
 npx eas-cli@latest build --platform android --profile preview
@@ -216,4 +218,4 @@ This is optional and requires Expo account/project setup and signing choices. Do
 
 ## Remaining submission work
 
-Complete the remaining checks in the manual guide, review the official assignment brief, record the video using [DEMO_GUIDE.md](DEMO_GUIDE.md), and prepare with [VIVA_GUIDE.md](VIVA_GUIDE.md). The guide targets at most three minutes; confirm the official duration, filename and submission format. Review the Key decisions drafts and complete the truthful human-review entry in [AI_USAGE.md](AI_USAGE.md), including a genuine correction only if one actually occurred. No video, official score or student explanation has been fabricated.
+Complete the remaining checks in the manual guide, review the official assignment brief, record the video using [DEMO_GUIDE.md](DEMO_GUIDE.md), and prepare with [VIVA_GUIDE.md](VIVA_GUIDE.md). The guide targets at most three minutes; confirm the official duration, filename and submission format. Review the Key decisions drafts and complete the truthful human-review entry in [AI_USAGE.md](AI_USAGE.md), including your own account of the student-discovered identity issue documented there; the coding agent performed that edit. No video, official score or student explanation has been fabricated.

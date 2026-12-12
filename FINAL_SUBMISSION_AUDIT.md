@@ -4,7 +4,17 @@ Audit date: **12 December 2026**. Auditor: Claude Code (read-only on Git). Stude
 
 Statuses: **READY**, **NEEDS CORRECTION**, **REQUIRES STUDENT ACTION**, **NOT VERIFIED**. No marks are awarded or guaranteed. The official assignment PDF was not in the repository or supplied; requirements were taken from the audit brief and the student must cross-check the official document.
 
-Screenshot follow-up: began at 62 local commits; supplied native evidence is now documented below. No application source was changed and no push was performed. Earlier audit results and plans are historical where labelled.
+Historical screenshot follow-up: began at 62 local commits; supplied native evidence is now documented below. No application source was changed and no push was performed. Earlier audit results and plans are historical where labelled.
+
+## Current readiness follow-up - 12 December 2026
+
+This documentation follow-up began on clean `main` at 74 commits (`905a4e9`), with zero unpushed commits. A live `git ls-remote` check matched that remote main SHA. GitHub repository metadata reports `private: false` and `visibility: public` for [ArenaX](https://github.com/pushmitha20/ArenaX). The student published the repository; these checks do not identify an AI publisher. New local documentation commits require explicit push approval, and final remote synchronization must be checked after an approved push. Earlier audit counts/plans below are historical.
+
+No official assignment PDF or other official brief was found in the workspace. The checklist maps the supplied requirements and cannot certify full rubric compliance. Implementation and tests support the authentication, validation, native token-storage adapter, protected native-stack/tab navigation, real sports API, ID-only independent Details, request/empty states, Redux state, favourites, 400 ms Smart Search, league chips, shared UI/theme, TypeScript and regression-test requirements. Native restoration evidence is student-performed on the documented Android device. iOS, screen readers, landscape, dynamic text and exhaustive keyboard/layout/contrast review remain unverified.
+
+Four draft Key decisions remain for the student to rewrite; [ARCHITECTURE_REFERENCE.md](ARCHITECTURE_REFERENCE.md) verifies their implementation details and examples. Tool use is declared in AI_USAGE.md. The real identity issue is recorded with student discovery and coding-agent edit attribution. A personally written correction explanation, and direct human modification if the official brief requires it, remain pending. No final video or student explanation is claimed complete.
+
+Current follow-up checks: `npm run check` passed (TypeScript, ESLint, 138 Jest tests / 13 suites); formatting passed. Expo Doctor initially hit sandbox `spawn EPERM`, then passed 20/20 with approved access. All 14 PNGs and 79 relative documentation/image references validated. See VERIFICATION.md for exact scope. Application source, dependencies and images are unchanged.
 
 ## Student-performed force-stop persistence test - 12 December 2026
 
@@ -49,7 +59,7 @@ These results were supplied by the student and were not independently repeated b
 | Smart Search (10)            | `shared/hooks/useDebounce.ts` (400 ms, `clearTimeout` cleanup), `search/utils/filterTeams.ts` (trim, lowercase, partial; name+country+league), `HomeScreen.tsx` (debounced value, league `FilterChip`s, clear, no-match state)         | `search.test.tsx` (399/400 ms, unmount cleanup)                                                                | READY                                                           |
 | UI/UX (10)                   | `shared/theme/tokens.ts` central tokens, Feather icons, `ScreenContainer` (SafeArea + KeyboardAvoidingView), `t.size.touch` min targets on chips/icon buttons/tabs                                                                     | Source review; student-reported native use                                                                     | READY; screen-reader/landscape/large-text NOT VERIFIED          |
 | Code quality (15)            | Strict TS, feature folders, no `any`/`console`/TODO in `src` (grep), ESLint zero warnings, 138 tests (assignment minimum is 3)                                                                                                         | check run                                                                                                      | READY                                                           |
-| Git/README/decisions (5)     | 62 commits before the screenshot follow-up; separate local screenshot commits; README sections all present; Key decisions (4); AI_USAGE.md; remote is `github.com/pushmitha20/ArenaX`                                                  | `git log`; see unpushed note                                                                                   | REQUIRES STUDENT ACTION (push, confirm public)                  |
+| Git/README/decisions (5)     | 74 commits at the start of this final documentation follow-up; README sections all present; Key decisions (4); AI_USAGE.md; remote is `github.com/pushmitha20/ArenaX`                                                                  | `git log`; see unpushed note                                                                                   | REQUIRES STUDENT ACTION (approved final push; own wording)      |
 | Demo video (5)               | `DEMO_GUIDE.md` covers Part 1 (login, browse, Details, favourite, restart, persistence, search) and Part 2 (navigation, auth, SecureStore, Redux/RTK Query, AsyncStorage, debounce, testing), at most 3 min                            | Guide reviewed. No video exists                                                                                | REQUIRES STUDENT ACTION                                         |
 | Bonus dark mode              | `settings/hooks/useAppearance.ts`, `shared/storage/preferences.ts` (`@arenax/theme/v1`), `ThemeProvider.tsx`, Profile toggle (Light/Dark/System)                                                                                       | `preferences.test.ts`; student-reported restart persistence                                                    | READY                                                           |
 
@@ -84,23 +94,23 @@ Native screenshot delivery is complete. Still images alone do not verify restart
 
 ## Remaining issues
 
-| Item                                                                                                                                | Status                     |
-| ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| Historical audit: `main` was 14 commits ahead of `origin/main` (then `bb578e1`); final local commits require explicit push approval | REQUIRES STUDENT ACTION    |
-| Final screenshot/documentation commits are prepared locally; pushing awaits explicit approval                                       | REQUIRES STUDENT ACTION    |
-| Confirm GitHub repository `pushmitha20/ArenaX` is public                                                                            | NOT VERIFIED               |
-| Android 12 / Expo Go 58.0.5 and Settings force-stop restoration                                                                     | PASSED (student-performed) |
-| Native screenshots (14 PNGs; see screenshot index)                                                                                  | READY                      |
-| Rewrite Key decisions and demo narration in own words                                                                               | REQUIRES STUDENT ACTION    |
-| AI_USAGE: student tool roles and identity issue recorded; personally written correction explanation/direct edit evidence pending    | REQUIRES STUDENT ACTION    |
-| Record and submit video (at most 3 minutes) and confirm the official format                                                         | REQUIRES STUDENT ACTION    |
-| iOS, TalkBack/VoiceOver, landscape, large text, keyboard avoidance details                                                          | NOT VERIFIED               |
-| Live API re-check on submission day (`node scripts/verify-sports-api.mjs`; may hit 429)                                             | Optional                   |
-| 22 moderate npm audit findings                                                                                                      | Disclosed, optional        |
+| Item                                                                                                                                | Status                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Historical audit: `main` was 14 commits ahead of `origin/main` (then `bb578e1`); final local commits require explicit push approval | REQUIRES STUDENT ACTION                        |
+| Final screenshot/documentation commits are prepared locally; pushing awaits explicit approval                                       | REQUIRES STUDENT ACTION                        |
+| Public repository confirmed; review and approved publication of final local commits                                                 | Public verified; final synchronization pending |
+| Android 12 / Expo Go 58.0.5 and Settings force-stop restoration                                                                     | PASSED (student-performed)                     |
+| Native screenshots (14 PNGs; see screenshot index)                                                                                  | READY                                          |
+| Rewrite Key decisions and demo narration in own words                                                                               | REQUIRES STUDENT ACTION                        |
+| AI_USAGE: student tool roles and identity issue recorded; personally written correction explanation/direct edit evidence pending    | REQUIRES STUDENT ACTION                        |
+| Record and submit video (at most 3 minutes) and confirm the official format                                                         | REQUIRES STUDENT ACTION                        |
+| iOS, TalkBack/VoiceOver, landscape, large text, keyboard avoidance details                                                          | NOT VERIFIED                                   |
+| Live API re-check on submission day (`node scripts/verify-sports-api.mjs`; may hit 429)                                             | Optional                                       |
+| 22 moderate npm audit findings                                                                                                      | Disclosed, optional                            |
 
 ## Mandatory missing deliverables
 
-Video, confirmed public repository and approved push of final commits, student-authored Key decisions and AI usage entries. Native screenshots are complete.
+Video, approved push/final remote verification, student-written Key decisions and personal correction explanation; direct human edit evidence if required by the official brief. Native screenshots, confirmed device configuration, student-performed force-stop results and factual tool declaration are complete.
 
 ## Historical GitHub Copilot commit handover
 
@@ -124,6 +134,6 @@ After the student is satisfied with the Key decisions and AI entries, those edit
 2. Review the confirmed Android 12 / Expo Go 58.0.5 physical-device record in `MANUAL_TEST_GUIDE.md`.
 3. Review the supplied 14 native screenshots and completed README gallery; retain the separate persistence testing record.
 4. Rewrite the Key decisions; complete the AI_USAGE entries truthfully.
-5. Review the separate local screenshot/documentation commits; push only after explicit approval and confirm the repository is public.
+5. Review the final local documentation commits; push only after explicit approval and verify final remote synchronization. Repository visibility is already confirmed public.
 6. Record the video (Part 1 about 1 minute, Part 2 about 2 minutes, total at most 3) and confirm the official format.
 7. Cross-check the official brief and submit before 13 December 2026, 11:59 PM.

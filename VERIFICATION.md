@@ -1,5 +1,23 @@
 # ArenaX final verification
 
+## Final documentation preparation checks - 12 December 2026
+
+Codex performed this repository/automated verification; it did not repeat the student's physical-device tests.
+
+| Check                          | Actual result                                                                                                                                                                                                  |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check`                | Passed: TypeScript, ESLint (zero warnings), Jest 138 tests / 13 suites; Jest 82.7 seconds                                                                                                                      |
+| `npm run format:check`         | Passed across the repository; final Markdown changes also checked before commit                                                                                                                                |
+| `npx expo-doctor`              | First sandbox attempt failed with `Error: spawn EPERM`; rerun with approved subprocess/network access passed 20/20                                                                                             |
+| PNG validation                 | All 14 expected PNGs, 720 x 1600; signatures, chunk CRCs, decompression and IEND validated                                                                                                                     |
+| Documentation links            | All 79 relative links/images across 12 Markdown documents resolve                                                                                                                                              |
+| README gallery                 | Twelve 240-pixel images with alt text and relative paths; mandatory screen categories and Light/Dark appearance present; new docs not yet pushed for remote render inspection                                  |
+| Obsolete screenshot references | No browser JPEGs or obsolete browser filenames remain; historical browser testing is explicitly labelled                                                                                                       |
+| Key decisions                  | All four original README drafts preserved; source-based ARCHITECTURE_REFERENCE.md added; own-words requirement still pending                                                                                   |
+| Git review                     | Documentation-only changes; no source, dependency, screenshot or test modifications; staged whitespace checks passed                                                                                           |
+| Repository publication         | GitHub metadata confirms public; student publication credited. Remote main matched starting local commit `905a4e9` (74 commits); final local documentation commits await approved push and remote verification |
+| Official brief                 | Not found in workspace; full rubric compliance cannot be certified                                                                                                                                             |
+
 ## Student-performed force-stop persistence test - 12 December 2026
 
 The student signed into ArenaX on the physical Samsung Galaxy A12 (Android 12, Expo Go 58.0.5, project SDK 58), saved favourite teams and enabled dark mode. They opened **Android Settings > Apps > Expo Go > Force stop**, confirmed, reopened Expo Go and launched ArenaX again.
@@ -18,7 +36,7 @@ The student discovered Home showing Pushmitha while authenticated as the DummyJS
 
 ## Native screenshot documentation update - 12 December 2026
 
-Fourteen actual native Android captures supplied by the student are now in `docs/screenshots/`; see the [complete screenshot index](docs/screenshots/README.md). Capture information: Samsung Galaxy A12, Android, Expo Go, 12 December 2026. All files decode as 720 x 1600 PNGs and were visually reviewed. No personal passwords, private credentials or tokens were visible; only public DummyJSON fixture credentials appear. The screenshots were transferred from the student's phone and converted to PNG: "All 14 screenshots were converted to PNG format without altering the displayed application content." This describes displayed content, not preservation of original image bytes. No screenshots were regenerated or modified in this documentation task. The main README uses relative image paths and 240-pixel previews. The 12 obsolete browser JPEGs were removed after the native replacements were validated.
+Fourteen actual native Android captures supplied by the student are now in `docs/screenshots/`; see the [complete screenshot index](docs/screenshots/README.md). Capture information: physical Samsung Galaxy A12, Android 12, Expo Go 58.0.5, project Expo SDK 58, 12 December 2026. All files decode as 720 x 1600 PNGs and were visually reviewed. No personal passwords, private credentials or tokens were visible; only public DummyJSON fixture credentials appear. The screenshots were transferred from the student's phone and converted to PNG: "All 14 screenshots were converted to PNG format without altering the displayed application content." This describes displayed content, not preservation of original image bytes. No screenshots were regenerated or modified in this documentation task. The main README uses relative image paths and 240-pixel previews. The 12 obsolete browser JPEGs were removed after the native replacements were validated.
 
 Screenshots establish visible UI states, not persistence across restarts. Android 12 and Expo Go 58.0.5 are student-confirmed; force-stop results are recorded separately. Native test results remain student-reported; iOS, accessibility and the other limitations below are unchanged. Historical browser observations below describe the earlier review, not the current screenshot inventory.
 
@@ -149,7 +167,7 @@ Sandboxed Expo commands initially encountered compiler/DevTools `spawn EPERM` an
 - Hardware Back protection, native keyboard avoidance, safe areas and narrow/dynamic-text layouts.
 - TalkBack/VoiceOver and native contrast/touch-target review.
 
-`MANUAL_TEST_GUIDE.md` gives exact expected results and the student-reported device record. The current README links the supplied native PNGs. An optional preview APK profile exists in `eas.json`, but no cloud build, signing, upload or release was run. No video has been recorded. Official rubric sign-off and student review and personally written correction explanation remain pending.
+`MANUAL_TEST_GUIDE.md` gives exact expected results and the student-reported device record. The current README links the supplied native PNGs. An optional preview APK profile exists in `eas.json`, but no cloud build, signing, upload or release was run. No video has been recorded. Official rubric sign-off, student review and personally written correction explanation remain pending.
 
 ## Git delivery
 
