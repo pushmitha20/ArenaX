@@ -47,10 +47,7 @@ async function request<T>(path: string, options: RequestInit, schema: z.ZodType<
     });
     if (!response.ok) {
       if (path === '/auth/login' && (response.status === 400 || response.status === 401)) {
-        throw new AuthError(
-          'credentials',
-          'Incorrect username or password. DummyJSON registration is simulated, so newly registered credentials cannot sign in. Select "Use public demo credentials", then tap "Sign In".',
-        );
+        throw new AuthError('credentials', 'Incorrect username or password.');
       }
       if (
         response.status === 401 ||

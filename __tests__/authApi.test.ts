@@ -83,8 +83,7 @@ it.each([400, 401])('handles incorrect login credentials (%s)', async (status) =
   fetchMock.mockResolvedValue(response({ message: 'raw secret message' }, status));
   await expect(authApi.login({ username: 'x', password: 'x' })).rejects.toMatchObject({
     kind: 'credentials',
-    message:
-      'Incorrect username or password. DummyJSON registration is simulated, so newly registered credentials cannot sign in. Select "Use public demo credentials", then tap "Sign In".',
+    message: 'Incorrect username or password.',
   });
 });
 it('distinguishes explicit authentication rejection from server failure', async () => {

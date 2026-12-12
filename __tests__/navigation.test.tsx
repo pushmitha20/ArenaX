@@ -129,9 +129,7 @@ it('keeps simulated registration and rejected login signed out until explicit de
   fireEvent.changeText(screen.getByLabelText('Password'), simulatedPassword);
   fetchMock.mockResolvedValueOnce(response({ message: 'Invalid credentials' }, 400));
   fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
-  await screen.findByText(
-    /DummyJSON registration is simulated, so newly registered credentials cannot sign in/,
-  );
+  await screen.findByText('Incorrect username or password.');
   expect(store.getState().auth).toMatchObject({ status: 'signedOut', user: null });
   expect(secureSession.write).not.toHaveBeenCalled();
   expect(screen.queryByText('Find your next favourite.')).toBeNull();
@@ -331,9 +329,7 @@ it('toggles password visibility and shows incorrect-credential errors', async ()
   fireEvent.press(screen.getByRole('button', { name: 'Use public demo credentials' }));
   fetchMock.mockResolvedValueOnce(response({ message: 'Invalid credentials' }, 400));
   fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
-  await screen.findByText(
-    'Incorrect username or password. DummyJSON registration is simulated, so newly registered credentials cannot sign in. Select "Use public demo credentials", then tap "Sign In".',
-  );
+  await screen.findByText('Incorrect username or password.');
   expect(store.getState().auth.status).toBe('signedOut');
 });
 it('validates registration and explains the successful simulated response on Login', async () => {
