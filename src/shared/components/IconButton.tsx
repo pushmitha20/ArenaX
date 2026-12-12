@@ -38,7 +38,11 @@ export function IconButton({ icon, selected = false, disabled, onFocus, onBlur, 
         backgroundColor: selected ? t.colors.primary : t.colors.surface,
       })}
     >
-      <Feather name={icon} size={t.size.icon} color={selected ? t.colors.onPrimary : t.colors.text} />
+      <Feather
+        name={icon}
+        size={t.size.icon}
+        color={selected ? t.colors.onPrimary : t.colors.text}
+      />
     </Pressable>
   );
 }
