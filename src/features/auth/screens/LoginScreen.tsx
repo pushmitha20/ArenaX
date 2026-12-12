@@ -40,9 +40,9 @@ export function LoginScreen({
     await dispatch(signIn(values));
   });
   return (
-    <ScreenContainer>
+    <ScreenContainer style={{ padding: t.spacing.lg, gap: t.spacing.lg }}>
       <AuthBrand />
-      <View style={{ gap: t.spacing.md, paddingTop: t.spacing.lg }}>
+      <View style={{ gap: t.spacing.sm, paddingTop: t.spacing.md }}>
         <AppText variant="eyebrow" tone="primary">
           THE GAME STARTS HERE
         </AppText>
@@ -60,7 +60,7 @@ export function LoginScreen({
           </AppText>
         </Surface>
       )}
-      <Surface>
+      <Surface style={{ gap: t.spacing.md, padding: t.spacing.lg }}>
         <View>
           <AppText variant="heading">Welcome to ArenaX</AppText>
           <AppText variant="caption" tone="secondary">
