@@ -1,5 +1,26 @@
 # ArenaX final verification
 
+## Final audit update - 12 December 2026
+
+Environment: Windows, Node.js 24.16.0, npm 11.13.0. Results below were obtained by Claude Code on this date and supersede the 10 December counts that follow where they differ.
+
+| Check                                | Actual result                                                                                                                           |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check`                      | Passed: TypeScript, ESLint (zero warnings) and Jest, **13 suites / 138 tests**                                                          |
+| `npm run doctor`                     | Initially 19/20 (Expo 58.1.2 vs expected ~58.1.3). After `npx expo install --fix`: **20/20**                                            |
+| `npx expo install --check`           | After the fix: dependencies up to date                                                                                                  |
+| `npm run export:android` / `:web`    | Both passed after the fix (output to ignored `artifacts/`)                                                                              |
+| `npm audit`                          | 22 moderate findings remain in the dependency graph; none were fixed with `--force`                                                     |
+| Secret scan of tracked files/history | No tokens, private keys or tracked `.env`; only `.env.example` is tracked. Public DummyJSON demo passwords are documented intentionally |
+| Live APIs                            | Not re-run in this audit; the 10 December live results below stand                                                                      |
+| Native/browser runtime               | Not performed by the auditor. Android Expo Go results are student-reported (Samsung Galaxy A12, 12 December 2026)                       |
+
+Local `main` is 14 commits ahead of `origin/main` (unpushed at audit time). Resolution of final formatting and documentation changes is listed in `FINAL_SUBMISSION_AUDIT.md`.
+
+---
+
+Historical record, 10 December 2026:
+
 Date: **10 December 2026** (Asia/Colombo). Environment: Windows, Node.js **24.16.0**, npm **11.13.0**, Expo **58.1.2**, React Native **0.88.2**, React **19.3.0**.
 
 This report covers the final implementation through Phases 3-5, preserving the completed authentication foundation. Automated, live-API, desktop-browser and native-device evidence are distinguished below. No university marks are claimed.
