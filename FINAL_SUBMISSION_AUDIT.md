@@ -92,7 +92,7 @@ Native screenshot delivery is complete. Still images alone do not verify restart
 | Android 12 / Expo Go 58.0.5 and Settings force-stop restoration                                                                     | PASSED (student-performed) |
 | Native screenshots (14 PNGs; see screenshot index)                                                                                  | READY                      |
 | Rewrite Key decisions and demo narration in own words                                                                               | REQUIRES STUDENT ACTION    |
-| AI_USAGE: confirm ChatGPT/Copilot use and write a genuine human-correction entry                                                    | REQUIRES STUDENT ACTION    |
+| AI_USAGE: student tool roles and identity issue recorded; personally written correction explanation/direct edit evidence pending    | REQUIRES STUDENT ACTION    |
 | Record and submit video (at most 3 minutes) and confirm the official format                                                         | REQUIRES STUDENT ACTION    |
 | iOS, TalkBack/VoiceOver, landscape, large text, keyboard avoidance details                                                          | NOT VERIFIED               |
 | Live API re-check on submission day (`node scripts/verify-sports-api.mjs`; may hit 429)                                             | Optional                   |

@@ -52,7 +52,17 @@ Independent results at that time: **138 tests in 13 suites**, TypeScript, ESLint
 
 ChatGPT, Codex, Claude Code and GitHub Copilot roles are confirmed by the student and recorded above. Historical implementation records remain attributed to their recorded tools. Automated checks, source inspection, student-performed native tests and screenshot inspection provide different types of evidence; none establishes the student's independent authorship of AI-written code or explanations.
 
-**Genuine human correction: awaiting student confirmation.** Git history shows fixes after the main phases that appear to respond to review feedback, for example `b3e2924` (prevent simulated registration identity overriding the authenticated user), `a616f88` and `0474b28` (clearer login failure feedback) and `6cbee63` (clarify simulated registration). If the student found these problems while testing and requested the changes, write that account in your own words, naming what you observed, what the AI first produced and what you asked to change. If you did not, do not claim it. No human correction has been recorded on the student's behalf.
+## Student-discovered authentication identity issue
+
+The student reports that during manual testing, Home displayed **Pushmitha** while signed into the public DummyJSON **Emily** account. The expected display was the authenticated provider identity. The student identified the problem; the coding agent investigated and edited the implementation. The student subsequently verified the corrected identity and tested Emily/Michael account isolation. These discovery and retest details are student testimony, not facts inferable from Git author metadata alone.
+
+Git corroborates the technical cause and correction:
+
+- `2f19728` introduced `userDisplayProfile`, a presentation override for provider user ID 1 / the primary demo username, substituting a hardcoded name and email. Authentication and collection ownership still used the provider identity; this was a display-identity mismatch, not evidence that the account itself changed.
+- `b3e2924` removed that override from `src/features/auth/userDisplay.ts` and its use in `src/features/sports/screens/HomeScreen.tsx` and `src/features/settings/screens/ProfileScreen.tsx`. Home now greets `user.firstName` (with a provider-derived fallback); Profile formats the authenticated user's name and initials.
+- The same commit updated `__tests__/authSession.test.ts` and `__tests__/navigation.test.tsx`. Current assertions check the validated `/me` Emily identity and Emily/Michael transitions. Tests use mocks; the student's native retest is separate evidence.
+
+This is a **student-discovered issue followed by an AI-assisted correction**. The coding agent performed the edit; this document does not credit the student with manually editing that code. Other historical fixes are not automatically claimed as student discoveries.
 
 ## Remaining human review and limitations
 
@@ -60,15 +70,17 @@ The student reports Android Expo Go passes for login/registration, search, leagu
 
 The student should understand and review `sessionService.ts`, the favourites listener/thunks/write queue, API normalization and the debounce effect rather than merely memorizing narration. README's key-decision explanations and the demo/viva guides are drafts requiring student review and rewriting.
 
-## Genuine student correction example - Pending
+## Personal correction explanation and direct modification - Pending
 
-No genuine human correction or explanation has been supplied. Do not describe an AI-generated fix as your own correction.
+The actual identity issue above is documented, but the student must still write their own explanation of what they observed, expected, requested and verified. No first-person account has been generated on their behalf. No direct human code modification has been evidenced. If the official assignment specifically requires a personal code edit, the student must supply an actual qualifying example and evidence; the official brief is not available here. Do not invent a correction or represent the coding agent's edit as a human edit.
 
-Review concrete areas such as: the source and meaning of provider founding-year/capacity fields; how an actual narrow-phone layout behaves; the wording of a real API/storage error; or the treatment of missing optional fields. If you find and change a real issue, record your actual reasoning and rerun the relevant checks. Do not invent a change just to fill this table.
-
-| Date    | Actual file/behaviour reviewed | Student's genuine change | Why it was needed | Verification performed |
-| ------- | ------------------------------ | ------------------------ | ----------------- | ---------------------- |
-| Pending | Pending student review         | Not yet supplied         | Not yet supplied  | Not yet supplied       |
+| Requirement                                                   | Current evidence                                                               | Status                                |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------- |
+| Student found a real problem                                  | Student-confirmed Home identity mismatch; Git corroborates technical cause/fix | Recorded, with attribution            |
+| AI-assisted implementation correction                         | `b3e2924`; current source and regression assertions                            | Recorded                              |
+| Student retest                                                | Student confirms correct authenticated identity and Emily/Michael isolation    | Student-performed                     |
+| Student's personally written correction explanation           | Not supplied                                                                   | Pending                               |
+| Direct human code modification, if required by official brief | Not evidenced; coding agent performed this fix                                 | Pending official requirement/evidence |
 
 ## Primary references consulted
 

@@ -12,6 +12,10 @@ The student signed into ArenaX on the physical Samsung Galaxy A12 (Android 12, E
 
 These results were supplied by the student and were not independently repeated by an AI agent. They demonstrate the observed restoration on this configuration, not every SecureStore security property, iOS behaviour, screen-reader/accessibility support or all device configurations. Still screenshots alone do not prove persistence or security.
 
+## Identity correction evidence
+
+The student discovered Home showing Pushmitha while authenticated as the DummyJSON Emily account and reports verifying the corrected identity and Emily/Michael isolation afterward. Source history confirms `2f19728` introduced a presentation override and `b3e2924` removed it from `userDisplay.ts`, Home and Profile, updating auth/navigation regressions. The coding agent edited the implementation. See [AI_USAGE.md](AI_USAGE.md) for the attributed account and pending personal explanation; this is not evidence of a direct human code edit.
+
 ## Native screenshot documentation update - 12 December 2026
 
 Fourteen actual native Android captures supplied by the student are now in `docs/screenshots/`; see the [complete screenshot index](docs/screenshots/README.md). Capture information: Samsung Galaxy A12, Android, Expo Go, 12 December 2026. All files decode as 720 x 1600 PNGs and were visually reviewed. No personal passwords, private credentials or tokens were visible; only public DummyJSON fixture credentials appear. The screenshots were transferred from the student's phone and converted to PNG: "All 14 screenshots were converted to PNG format without altering the displayed application content." This describes displayed content, not preservation of original image bytes. No screenshots were regenerated or modified in this documentation task. The main README uses relative image paths and 240-pixel previews. The 12 obsolete browser JPEGs were removed after the native replacements were validated.
@@ -145,7 +149,7 @@ Sandboxed Expo commands initially encountered compiler/DevTools `spawn EPERM` an
 - Hardware Back protection, native keyboard avoidance, safe areas and narrow/dynamic-text layouts.
 - TalkBack/VoiceOver and native contrast/touch-target review.
 
-`MANUAL_TEST_GUIDE.md` gives exact expected results and the student-reported device record. The current README links the supplied native PNGs. An optional preview APK profile exists in `eas.json`, but no cloud build, signing, upload or release was run. No video has been recorded. Official rubric sign-off and genuine student review/correction remain pending.
+`MANUAL_TEST_GUIDE.md` gives exact expected results and the student-reported device record. The current README links the supplied native PNGs. An optional preview APK profile exists in `eas.json`, but no cloud build, signing, upload or release was run. No video has been recorded. Official rubric sign-off and student review and personally written correction explanation remain pending.
 
 ## Git delivery
 
