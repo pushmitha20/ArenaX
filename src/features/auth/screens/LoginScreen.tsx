@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Platform, View } from 'react-native';
+import Feather from '@expo/vector-icons/Feather';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -158,11 +159,14 @@ export function LoginScreen({
             dispatch(authActions.clearAuthError());
           }}
         />
-        <AppText variant="caption" tone="secondary">
-          {Platform.OS === 'web'
-            ? 'Browser preview: your session stays in memory and ends when you reload or close this page.'
-            : 'Your session is encrypted on this device using Expo SecureStore.'}
-        </AppText>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: t.spacing.sm }}>
+          <Feather name="info" size={t.spacing.lg} color={t.colors.secondary} />
+          <AppText variant="caption" tone="secondary" style={{ flex: 1 }}>
+            {Platform.OS === 'web'
+              ? 'Browser sessions end when you reload or close this page.'
+              : 'Your session is encrypted on this device using Expo SecureStore.'}
+          </AppText>
+        </View>
       </Surface>
     </ScreenContainer>
   );
