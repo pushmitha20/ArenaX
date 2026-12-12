@@ -51,7 +51,7 @@ Verified by actual login requests on **10 December 2026**:
 
 On Login, choose **Use public demo credentials**, then **Sign In**. This fills the primary account. The second account can be entered manually to test collection isolation. These are intentionally public DummyJSON fixtures. Use demonstration information only.
 
-The primary demo account is personalized in ArenaX to display **Pushmitha Vigneswaran**, **vpushmitha20@gmail.com** and initials **PV**, with a matching Home greeting. This is a presentation override; the provider identity, sign-in credentials and saved-team ownership stay the same. Other accounts display their provider profile. The browser screenshots below were captured before this personalization.
+Home and Profile display the authenticated DummyJSON user's identity, validated through `/auth/me`. Simulated registration does not establish a session or customize the signed-in profile. Favourites belong to the authenticated provider user ID.
 
 **Registration is simulated.** POST `/users/add` returns a response but does not persist an account. The new username/password cannot subsequently sign in. ArenaX explains this before submission and on returning to Login. DummyJSON has no server token-revocation/logout endpoint; logout clears this app's local credentials.
 

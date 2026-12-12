@@ -225,7 +225,7 @@ it('synchronizes saved teams across Home, Details and Favourites, then logs out 
   const store = renderApplication();
   await login();
   expect(store.getState().auth.status).toBe('authenticated');
-  expect(screen.getByText('WELCOME, Pushmitha')).toBeTruthy();
+  expect(screen.getByText('WELCOME, Emily')).toBeTruthy();
   await screen.findByRole('button', { name: 'View Arsenal, English Premier League' });
   await waitFor(() =>
     expect(screen.getByRole('button', { name: 'Save Arsenal to favourites' })).toBeEnabled(),
@@ -249,10 +249,10 @@ it('synchronizes saved teams across Home, Details and Favourites, then logs out 
   await screen.findByText('Behind the badge.');
   fireEvent.press(screen.getByLabelText('Profile and appearance'));
   await screen.findByText('Your corner.');
-  expect(screen.getByText('Pushmitha Vigneswaran')).toBeTruthy();
+  expect(screen.getByText('Emily Johnson')).toBeTruthy();
   expect(screen.getByText('@emilys')).toBeTruthy();
-  expect(screen.getByText('vpushmitha20@gmail.com')).toBeTruthy();
-  expect(screen.getByLabelText('Profile initials: PV')).toBeTruthy();
+  expect(screen.getByText('emily@example.com')).toBeTruthy();
+  expect(screen.getByLabelText('Profile initials: EJ')).toBeTruthy();
   expect(store.getState().auth.user).toMatchObject({
     id: 1,
     firstName: 'Emily',

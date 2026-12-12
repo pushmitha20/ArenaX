@@ -3,7 +3,7 @@ import { Platform, View } from 'react-native';
 import { useAppDispatch, useAppSelector } from '../../../app/store/hooks';
 import { logout } from '../../auth/store/authThunks';
 import { SessionNotice } from '../../auth/components/SessionNotice';
-import { userDisplayName, userDisplayProfile, userInitials } from '../../auth/userDisplay';
+import { userDisplayName, userInitials } from '../../auth/userDisplay';
 import { useAppearance } from '../hooks/useAppearance';
 import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 import { ScreenContainer } from '../../../shared/components/ScreenContainer';
@@ -17,8 +17,7 @@ import { APP } from '../../../shared/constants/app';
 export function ProfileScreen() {
   const t = useAppTheme();
   const dispatch = useAppDispatch();
-  const account = useAppSelector((state) => state.auth.user);
-  const user = userDisplayProfile(account);
+  const user = useAppSelector((state) => state.auth.user);
   const [confirmingLogout, setConfirmingLogout] = useState(false);
   const { themeMode, saveError, selectTheme } = useAppearance();
   return (
