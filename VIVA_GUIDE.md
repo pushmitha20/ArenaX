@@ -60,7 +60,7 @@ These are implementation-based study notes, not a claim of student review. Open 
 
 29. **How does persistent dark mode work?** `useAppearance` updates the theme selection and saves it through `preferences.ts`. ThemeProvider resolves System using the device colour scheme. Bootstrap loads the saved preference before navigation. Shared tokens recolour screens, states, controls and navigation consistently.
 
-30. **What evidence do the tests provide, and what remains unverified?** The final run has 108 passing Jest tests across 11 suites, plus TypeScript, ESLint, SDK checks and exports. Fixtures and mocks cover API mapping, failure paths, debounce timing, persistence/isolation and navigation. Actual browser captures exist, but native storage, hardware Back, keyboard, screen readers and phone layouts still require the manual device matrix. Tests do not award university marks or replace student understanding.
+30. **What evidence do the tests provide, and what remains unverified?** The 12 December audit passed 138 Jest tests across 13 suites, TypeScript, ESLint, formatting and current web/Android exports. Expo Doctor passes 20/20 after the Expo patch update to `58.1.3`. Fixtures and mocks cover API mapping, failure paths, debounce timing, persistence/isolation and navigation. Historical browser captures exist. Android Expo Go testing is student-reported, on a Samsung Galaxy A12 on 12 December 2026, with Android/Expo Go versions and force-stop details awaiting confirmation; it was not independently repeated by the auditor. Hardware Back, keyboard, screen readers, iOS and detailed phone-layout checks remain unverified. Tests do not award university marks or replace student understanding.
 
 ## Suggested live explanation exercise
 
