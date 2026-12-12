@@ -16,22 +16,38 @@ Project: University of Moratuwa, IN3210 Mobile Applications Development, Assignm
 
 No subagents were used. No repository publication, release upload or cloud build was performed. No student video or human code correction was fabricated.
 
-## Verification actually performed
+## Verification recorded during Phases 1-5
 
 - Read the Expo SDK 58 documentation and relevant official React Native, React Navigation and Redux documentation before implementation.
 - Called real DummyJSON login, authenticated-user, refresh and simulated user-add endpoints. Verified public accounts emilys / emilyspass and michaelw / michaelwpass. Raw live tokens and returned passwords were not printed or saved. The documented passwords are intentionally public demonstration fixtures.
 - The DummyJSON `/auth/me` response includes unnecessary test fields including a password and bank information. Generated code uses an explicit allowlist before putting profile data in Redux. Credentials remain outside Redux/query caches and AsyncStorage.
 - Called real TheSportsDB free league, team search/lookup, league-list and venue endpoints. Inspected actual current image and capacity field names. Recorded rate-limit responses, capped data and a discrepancy between documented search restrictions and observed Chelsea availability. No mock team records were used in production code.
-- Ran strict TypeScript, ESLint, Jest, formatting, Expo Doctor and SDK compatibility checks, plus web and Android Hermes exports. The final verified code run contains 108 passing tests in 11 suites; exact evidence is in `VERIFICATION.md`.
+- Ran strict TypeScript, ESLint, Jest, formatting, Expo Doctor and SDK compatibility checks, plus web and Android Hermes exports. The 10 December phase record contained 108 passing tests in 11 suites; the current audit results below supersede that count.
 - Used native Chrome UI automation because the browser-access host was unavailable. Captured genuine browser screenshots, observed real discovery/Details/favourites/search/league switching and dark mode, and observed restored dark appearance and collection after reload/sign-in. A manual interaction occurred during the browser review; this was refreshed and observed rather than represented as an automated login action.
 
 ## Corrections made during AI-assisted implementation
 
 Codex corrected its own generated work when checks or review exposed issues: submitting-state handling, response field assumptions, a pending animation-frame teardown in tests, explicit React test timing around delayed filtering, and background-refresh display when cached results exist. Persistent summaries are canonicalized and stripped to safe fields. These are **AI-assisted corrections**, not the student's genuine correction example.
 
+## Final audit assistance - 12 December 2026
+
+Codex inspected the current implementation, tests, tracked files and reachable Git history, ran the complete verification command and current bundle exports, checked the live remote head, and made factual documentation corrections with a submission audit report. No application code or dependencies were changed in that audit. No subagents, generated screenshots, student explanations or fabricated correction examples were used.
+
+Independent results at that time: **138 tests in 13 suites**, TypeScript, ESLint, formatting and web/Android exports passed. Expo Doctor was **19/20** because Expo `58.1.2` was installed while `~58.1.3` was expected; a later audit corrected this (see below). The registry-backed npm audit reports 22 moderate findings, none high/critical. The sports probe encountered HTTP 429 at IPL; its later venue request did not run. See `VERIFICATION.md` and `FINAL_SUBMISSION_AUDIT.md` for scope and limitations. No current native or browser interaction was performed by this auditor.
+
+## Second final audit - Claude (12 December 2026)
+
+**Claude Code (Claude Sonnet 5.5)** performed a read-only audit of the repository and Git history, ran the verification commands, and made documentation corrections and one dependency patch update (`expo` 58.1.2 to 58.1.3, via `npx expo install --fix`, touching `package.json` and `package-lock.json`). It created `FINAL_SUBMISSION_AUDIT.md`. It made no Git commits, staging or pushes, and no application source changes. Live DummyJSON/TheSportsDB requests were not repeated in this audit.
+
+## Tools and corrections awaiting student confirmation
+
+The student's audit brief names ChatGPT and GitHub Copilot as possible assistants. This repository contains no record of what either produced during implementation, so that involvement is **awaiting student confirmation**: add one honest line per tool describing what it was used for, or state that it was not used. GitHub Copilot reviewed and selectively staged these existing audit changes, then committed them separately. No application source changes or student explanations were created during that workflow.
+
+**Genuine human correction: awaiting student confirmation.** Git history shows fixes after the main phases that appear to respond to review feedback, for example `b3e2924` (prevent simulated registration identity overriding the authenticated user), `a616f88` and `0474b28` (clearer login failure feedback) and `6cbee63` (clarify simulated registration). If the student found these problems while testing and requested the changes, write that account in your own words, naming what you observed, what the AI first produced and what you asked to change. If you did not, do not claim it. No human correction has been recorded on the student's behalf.
+
 ## Remaining human review and limitations
 
-There was no Android emulator tool or physical-device test in the environment. Mocked SecureStore/AsyncStorage tests do not prove actual Keychain/Keystore behaviour, process termination, screen readers, native keyboard/safe-area layout or hardware Back. Desktop images do not establish native responsiveness. TheSportsDB is a public capped/rate-limited source and can return inaccurate or missing facts. DummyJSON registration is simulated; browser authentication is memory-only. The native manual matrix, official rubric cross-check, video and final submission remain human tasks.
+The student reports Android Expo Go passes for login/registration, search, league filters, Details refresh/back, session/favourites/dark-mode persistence and account isolation. These are student-reported results, not tests independently performed by Codex. The device (Samsung Galaxy A12) and date (12 December 2026) were supplied by the student; Android version, Expo Go version, force-stop procedure and native captures are awaiting student confirmation. Mocked SecureStore/AsyncStorage tests do not prove actual Keychain/Keystore behaviour, process termination, screen readers, native keyboard/safe-area layout or hardware Back. Desktop images do not establish native responsiveness. TheSportsDB is a public capped/rate-limited source and can return inaccurate or missing facts. DummyJSON registration is simulated; browser authentication is memory-only. Completing the evidence record and remaining native checks, official rubric cross-check, video and final submission remain human tasks.
 
 The student should understand and review `sessionService.ts`, the favourites listener/thunks/write queue, API normalization and the debounce effect rather than merely memorizing narration. README's key-decision explanations and the demo/viva guides are drafts requiring student review and rewriting.
 
