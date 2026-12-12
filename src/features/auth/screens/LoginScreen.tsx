@@ -143,11 +143,10 @@ export function LoginScreen({
           }}
         />
       </Surface>
-      <Surface>
-        <AppText variant="label">Try the public demo</AppText>
+      <Surface style={{ gap: t.spacing.md, padding: t.spacing.lg }}>
+        <AppText variant="label">Public test credentials</AppText>
         <AppText variant="caption" tone="secondary">
-          Verified DummyJSON test account: emilys / emilyspass. These credentials are public. Use
-          demo data only.
+          Username: emilys / Password: emilyspass. Demo data only.
         </AppText>
         <AppButton
           title="Use public demo credentials"
