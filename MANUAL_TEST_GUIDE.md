@@ -1,6 +1,6 @@
 # ArenaX manual test guide
 
-Use this guide on a real Android/iOS device or supported emulator before submission. **No native test result is claimed here.** Desktop-browser captures and automated evidence are in `VERIFICATION.md`.
+Use this guide to complete the device evidence record and remaining checks before submission. **Android Expo Go results below are student-reported and were not independently repeated by the auditor.** Historical desktop-browser captures and independent automated evidence are in `VERIFICATION.md`.
 
 ## Preparation
 
@@ -66,9 +66,9 @@ These native files are **pending**. Existing `*-web.jpg` images are genuine desk
 
 ## Test record - fill with actual results
 
-| Date    | Device/OS/runtime         | Flows exercised                    | Result and defect/reference            |
-| ------- | ------------------------- | ---------------------------------- | -------------------------------------- |
-| Pending | Android physical/emulator | A-H, keyboard, Back, accessibility | Not run in the development environment |
-| Pending | iPhone/iOS simulator      | A-H, safe areas, VoiceOver         | Not run in the development environment |
+| Date                                | Device/OS/runtime                                                                        | Flows exercised                                                                                                          | Result and defect/reference                                                                                                                                                |
+| ----------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 12 December 2026 (student-reported) | Samsung Galaxy A12 / Expo Go; Android and Expo Go versions awaiting student confirmation | Login/registration, search, filters, Details refresh/back, session/favourites/theme persistence, Emily/Michael isolation | Student reports pass, including native back navigation and refresh; force-stop method awaiting student confirmation; accessibility checks and device captures not supplied |
+| Pending                             | iPhone/iOS simulator                                                                     | A-H, safe areas, VoiceOver                                                                                               | Not run in the development environment                                                                                                                                     |
 
 After testing, add exact results to `VERIFICATION.md` and update `ASSIGNMENT_CHECKLIST.md`. Do not convert a status to Verified just because a guide exists.
