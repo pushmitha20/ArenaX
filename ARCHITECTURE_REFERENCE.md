@@ -1,6 +1,6 @@
 # Key decisions: technical reference for student review
 
-This source-based reference covers the four README decisions. The student has supplied personal wording for decisions 1-3; decision 4 remains a draft awaiting student wording. This reference is technical review material, not the student's personal explanation or a completion of the remaining own-words requirement.
+This technical reference covers the three student-reviewed README decisions and the separate storage design. The supplied assignment requirements call for at least three Key decisions in the student's own words; all three explanations are supplied. The storage section remains architecture reference material, not an additional pending personal explanation.
 
 ## 1. Redux Toolkit and RTK Query
 
@@ -34,6 +34,6 @@ Native access/refresh tokens are validated and written together under `arenax.se
 
 This separates credentials from reusable non-sensitive state and supports account-scoped collections. Example: Emily's Arsenal summary is stored under her provider ID; switching to Michael restores his own collection. Dark is device-wide. The student confirms session/favourites/dark restoration after Android Settings force-stopped Expo Go on the documented Galaxy A12; this is observed behaviour on one configuration, not proof of all storage security properties or iOS behaviour.
 
-## Required student work
+## Use of this reference
 
-Supply decision 4 in your own words after reviewing the linked source; decisions 1-3 have already been supplied by the student. Describe what you understand and an actual ArenaX example; do not claim independent design/coding work that was AI-assisted. The personal correction explanation and any direct human code edit required by the official brief remain separate pending items in AI_USAGE.md.
+The three student-reviewed explanations are in README.md. This report supports source review and retains the SecureStore/AsyncStorage explanation separately. The recorded AI assistance does not imply independent student implementation. See AI_USAGE.md for the actual student-identified issue and correction attribution.
