@@ -424,9 +424,13 @@ it('synchronizes saved teams across Home, Details and Favourites, then logs out 
   expect(store.getState().favourites.teams).toHaveLength(1);
   fireEvent.press(screen.getByRole('button', { name: 'View Arsenal, English Premier League' }));
   await screen.findByText('At a glance');
-  fireEvent.press(screen.getByRole('button', { name: 'Remove Arsenal from favourites' }));
+  fireEvent.press(
+    screen.getByRole('button', { name: 'Remove Arsenal from favourites', selected: true }),
+  );
   expect(store.getState().favourites.teams).toHaveLength(0);
-  fireEvent.press(screen.getByRole('button', { name: 'Add Arsenal to favourites' }));
+  fireEvent.press(
+    screen.getByRole('button', { name: 'Add Arsenal to favourites', selected: false }),
+  );
   fireEvent.press(screen.getByRole('button', { name: 'Go back' }));
   await screen.findByText('Find your next favourite.');
   expect(screen.getByRole('button', { name: 'Remove Arsenal from favourites' })).toBeTruthy();
@@ -505,6 +509,98 @@ it('debounces local search, clears no-match results and preserves query across c
   fireEvent.press(screen.getByRole('button', { name: 'NBA' }));
   await screen.findByRole('button', { name: 'View Atlanta Hawks, NBA' });
   expect(fetchMock).toHaveBeenCalledTimes(withNba);
+});
+it.each([
+  ['NBA', hawks],
+  [
+    'NFL',
+    {
+      ...arsenal,
+      idTeam: '100001',
+      strTeam: 'NFL fixture team',
+      strLeague: 'NFL',
+      strSport: 'American Football',
+    },
+  ],
+  [
+    'NHL',
+    {
+      ...arsenal,
+      idTeam: '100002',
+      strTeam: 'NHL fixture team',
+      strLeague: 'NHL',
+      strSport: 'Ice Hockey',
+    },
+  ],
+  [
+    'IPL',
+    {
+      ...arsenal,
+      idTeam: '100003',
+      strTeam: 'IPL fixture team',
+      strLeague: 'Indian Premier League',
+      strSport: 'Cricket',
+    },
+  ],
+] as const)(
+  'loads the selected %s league and derives its displayed count from the response',
+  async (label, fixture) => {
+    renderApplication();
+    await login();
+    expect(screen.getByRole('button', { name: 'Premier League', selected: true })).toBeTruthy();
+    expect(screen.getByText('2 available teams')).toBeTruthy();
+    fetchMock.mockResolvedValueOnce(jsonResponse({ teams: [fixture] }));
+    fireEvent.press(screen.getByRole('button', { name: label }));
+    await screen.findByRole('button', { name: `View ${fixture.strTeam}, ${fixture.strLeague}` });
+    expect(screen.getByRole('button', { name: label, selected: true })).toBeTruthy();
+    expect(screen.getByText(`${fixture.strLeague} / ${fixture.strSport}`)).toBeTruthy();
+    expect(screen.getByText('1 available team')).toBeTruthy();
+    expect(
+      screen.queryByRole('button', { name: 'View Arsenal, English Premier League' }),
+    ).toBeNull();
+    const [request] = fetchMock.mock.calls[fetchMock.mock.calls.length - 1];
+    const url = new URL(typeof request === 'string' ? request : request.url);
+    expect(url.pathname).toContain('search_all_teams.php');
+    expect(url.searchParams.get('l')).toBe(fixture.strLeague);
+  },
+);
+it('retains search text while hiding stale teams and counts during an uncached league change', async () => {
+  renderApplication();
+  await login();
+  fireEvent.changeText(screen.getByLabelText('Smart Search'), 'a');
+  await screen.findByText('2 of 2 teams match your search');
+  let finishLeague!: (value: Response) => void;
+  fetchMock.mockReturnValueOnce(
+    new Promise<Response>((resolve) => {
+      finishLeague = resolve;
+    }),
+  );
+  fireEvent.press(screen.getByRole('button', { name: 'NBA' }));
+  await screen.findByLabelText('Loading teams');
+  expect(screen.getByLabelText('Smart Search').props.value).toBe('a');
+  expect(screen.queryByRole('button', { name: 'View Arsenal, English Premier League' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'View Chelsea, English Premier League' })).toBeNull();
+  expect(screen.queryByText('2 of 2 teams match your search')).toBeNull();
+  expect(screen.queryByText('No teams found')).toBeNull();
+  await act(async () => {
+    finishLeague(jsonResponse({ teams: [hawks] }));
+  });
+  await screen.findByRole('button', { name: 'View Atlanta Hawks, NBA' });
+  expect(screen.getByText('1 of 1 teams match your search')).toBeTruthy();
+  expect(screen.getByLabelText('Smart Search').props.value).toBe('a');
+});
+it('recovers the selected league through explicit retry after a network failure', async () => {
+  renderApplication();
+  await login();
+  fetchMock.mockRejectedValueOnce(new Error('offline fixture'));
+  fireEvent.press(screen.getByRole('button', { name: 'NBA' }));
+  await screen.findByText('Teams could not load');
+  expect(screen.getByRole('button', { name: 'NBA', selected: true })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'View Arsenal, English Premier League' })).toBeNull();
+  fetchMock.mockResolvedValueOnce(jsonResponse({ teams: [hawks] }));
+  fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+  await screen.findByRole('button', { name: 'View Atlanta Hawks, NBA' });
+  expect(screen.getByText('1 available team')).toBeTruthy();
 });
 it('keeps registration disabled during a pending request and prevents duplicate submissions', async () => {
   renderApplication();

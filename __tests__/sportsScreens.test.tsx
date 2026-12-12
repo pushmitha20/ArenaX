@@ -1,6 +1,6 @@
 import Feather from '@expo/vector-icons/Feather';
 import { Provider } from 'react-redux';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react-native';
 import type { ComponentProps } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { createAppStore } from '../src/app/store';
@@ -16,7 +16,7 @@ import {
   useGetVenueQuery,
 } from '../src/features/sports/api/sportsApi';
 import { normalizeTeamsResponse } from '../src/features/sports/api/sportsTransforms';
-import { arsenal } from './fixtures/sports';
+import { arsenal, chelsea } from './fixtures/sports';
 
 jest.mock(
   'react-native-safe-area-context',
@@ -107,6 +107,64 @@ function details(teamId = '133604') {
     />,
   );
 }
+it.each([0, 1, 7])('reports the actual available count for %i returned teams', (count) => {
+  const currentData = Array.from({ length: count }, (_, index) => ({
+    id: String(index + 1),
+    name: `Fixture team ${index + 1}`,
+  }));
+  jest.mocked(useGetTeamsByLeagueQuery).mockReturnValue(homeState({ currentData }));
+  home();
+  expect(screen.getByText(`${count} available ${count === 1 ? 'team' : 'teams'}`)).toBeTruthy();
+  expect(screen.getByText('Free API preview. Some teams may not be available.')).toBeTruthy();
+});
+it('shows accessible search instructions and updates results and counts only after the debounce', () => {
+  jest.useFakeTimers();
+  try {
+    jest
+      .mocked(useGetTeamsByLeagueQuery)
+      .mockReturnValue(
+        homeState({ currentData: normalizeTeamsResponse({ teams: [arsenal, chelsea] }) }),
+      );
+    home();
+    const input = screen.getByLabelText('Smart Search');
+    expect(input.props.placeholder).toBe('Search teams, countries or leagues');
+    expect(input.props.accessibilityHint).toBe('Search within your selected league.');
+    expect(screen.getByText('2 available teams')).toBeTruthy();
+    fireEvent.changeText(input, ' ARS ');
+    act(() => jest.advanceTimersByTime(399));
+    expect(screen.getByText('Updating search...')).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: 'View Chelsea, English Premier League' }),
+    ).toBeTruthy();
+    act(() => jest.advanceTimersByTime(1));
+    expect(screen.getByText('1 of 2 teams match your search')).toBeTruthy();
+    expect(
+      screen.queryByRole('button', { name: 'View Chelsea, English Premier League' }),
+    ).toBeNull();
+    fireEvent.press(screen.getByRole('button', { name: 'Clear search' }));
+    act(() => jest.advanceTimersByTime(400));
+    expect(input.props.value).toBe('');
+    expect(screen.getByText('2 available teams')).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: 'View Chelsea, English Premier League' }),
+    ).toBeTruthy();
+  } finally {
+    jest.useRealTimers();
+  }
+});
+it('reports zero filtered matches without claiming the league dataset is empty', () => {
+  jest.useFakeTimers();
+  try {
+    home();
+    fireEvent.changeText(screen.getByLabelText('Smart Search'), 'no-such-team');
+    act(() => jest.advanceTimersByTime(400));
+    expect(screen.getByText('0 of 1 teams match your search')).toBeTruthy();
+    expect(screen.getByText('No teams found')).toBeTruthy();
+    expect(screen.queryByText('No teams returned')).toBeNull();
+  } finally {
+    jest.useRealTimers();
+  }
+});
 it('shows skeletons without empty messaging during initial loading', () => {
   jest
     .mocked(useGetTeamsByLeagueQuery)
