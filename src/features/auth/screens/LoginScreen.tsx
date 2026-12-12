@@ -57,7 +57,7 @@ export function LoginScreen({
           <AppText variant="heading">Demo registration complete</AppText>
           <AppText accessibilityLiveRegion="polite">
             DummyJSON simulated your registration. No permanent account was created, so your new
-            credentials cannot sign in. Choose �Use public demo credentials� below, then Sign In.
+            credentials cannot sign in. Choose "Use public demo credentials" below, then Sign In.
           </AppText>
         </Surface>
       )}
