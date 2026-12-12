@@ -2,6 +2,8 @@
 
 Captured from the running application in desktop Chrome on 10 December 2026. These JPEGs contain actual rendered UI and real API data; none was generated as a mockup. They are not native-device evidence. A few frames are scrolled to show a particular section.
 
+Audit note, 12 December 2026: all twelve JPEG files exist and have JPEG signatures. The saved Login, Home and Smart Search images visibly predate current labels/layout and favourite feedback. They are historical captures, not evidence of the final UI. No images were created or altered during this audit.
+
 | File                               | Observed content                                  |
 | ---------------------------------- | ------------------------------------------------- |
 | `login-web.jpg`                    | Public demo Login controls                        |
@@ -18,3 +20,5 @@ Captured from the running application in desktop Chrome on 10 December 2026. The
 | `favourites-restored-dark-web.jpg` | Restored Arsenal collection after reload/sign-in  |
 
 The native filenames described in README and MANUAL_TEST_GUIDE are future capture instructions. They do not exist yet. Replace or supplement browser evidence with honest device captures before submission. Attribution for team data/artwork is TheSportsDB, as displayed in the app.
+
+Create the project-planned phone captures at these exact paths: `docs/screenshots/login-native.png`, `docs/screenshots/home-native.png`, `docs/screenshots/team-details-native.png`, `docs/screenshots/favourites-native.png`, `docs/screenshots/smart-search-native.png` and `docs/screenshots/dark-mode-native.png`. Capture the final submitted version and record the device/OS/runtime/date. Whether all six are specifically mandated by the university must be checked against the official brief.
