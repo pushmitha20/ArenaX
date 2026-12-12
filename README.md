@@ -188,16 +188,37 @@ Actual native application captures from **Samsung Galaxy A12 / Android 12 / Expo
 | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
 | <img src="docs/screenshots/light-mode-native.png" alt="Light mode on Android" width="240"> | <img src="docs/screenshots/dark-mode-native.png" alt="Dark mode on Android" width="240"> |
 
-## Key decisions - drafts for student review
+## Key decisions
 
-These explanations describe the implementation. **Review them against the code and rewrite them in your own words before submission. They are not a claim that the student independently selected or reviewed every decision.**
+Decisions 1-3 below were supplied by the student. They describe an AI-assisted implementation; the assistance record remains in [AI_USAGE.md](AI_USAGE.md). **Decision 4 is still an AI-drafted reference awaiting the student's own explanation.**
 
-1. **Redux Toolkit and RTK Query.** Favourites, account status and appearance need to stay synchronized across screens. Reducers keep those updates predictable; RTK Query separately manages server data, loading/error state and request caching. This avoids copying fetched teams into a second manually maintained store.
-2. **Feature-based architecture.** Authentication, sports, favourites and search keep their logic close to the screens that use it. Shared UI and theme code are reused. A provider field change can be fixed in the sports adapter without rewriting a screen.
-3. **Debounced Smart Search.** The input stays responsive while a 400 ms timer waits for a pause in typing. Only its delayed value reaches the memoized filter. Search stays local to the selected free dataset, avoids rate-limit pressure and tells users what it covers.
-4. **Two storage responsibilities.** SecureStore protects native authentication tokens. AsyncStorage is appropriate for non-sensitive favourite summaries and theme preference, but not passwords or tokens. Separate keys and explicit restoration prevent one user's collection from leaking into another's state.
+### 1. Redux Toolkit and RTK Query
 
-[Technical reference for reviewing these four drafts](ARCHITECTURE_REFERENCE.md) includes source paths and concrete examples. It does not replace the student-written explanations.
+I used Redux Toolkit to manage shared application data in one central place rather than passing data through multiple components. This reduced repetitive code and made the application easier to maintain.
+
+I used RTK Query to simplify API requests, caching, and loading and error state management. Its caching mechanism helps reduce unnecessary network requests and improves the user experience.
+
+For example, when a user adds Arsenal to their favourites, the central Redux store updates immediately. The Home, Team Details and Favourites screens reflect the same updated state without requiring a manual refresh.
+
+### 2. Feature-based architecture
+
+I organized the application by features so that related screens, components and business logic are grouped together. This makes it easier to locate files without searching through unrelated parts of the project.
+
+For example, if there is a login issue, I can focus on the authentication feature. Separating features also reduces the risk of changes affecting unrelated functionality and makes the project easier to maintain. This structure would also help other developers understand the codebase and work on individual features.
+
+### 3. Smart Search with debouncing and filter chips
+
+I used a 400 ms debounce delay so that the application waits until the user pauses typing before filtering the results. This prevents unnecessary filtering operations for every keystroke and provides a smoother search experience.
+
+I chose local filtering because the sports data is already loaded on the device, allowing users to search without making additional API requests for every letter they type.
+
+League filter chips make browsing easier by allowing users to select leagues such as the Premier League, NBA or IPL with a single tap. This reduces unnecessary typing and helps users find relevant teams quickly, especially on mobile devices.
+
+### 4. Two storage responsibilities - draft awaiting student wording
+
+SecureStore protects native authentication tokens. AsyncStorage is appropriate for non-sensitive favourite summaries and theme preference, but not passwords or tokens. Separate keys and explicit restoration prevent one user's collection from leaking into another's state.
+
+[Technical reference for reviewing these four decisions](ARCHITECTURE_REFERENCE.md) includes source paths and concrete examples. It does not replace the remaining student-written explanation.
 
 ## Optional Android APK configuration
 
@@ -218,4 +239,4 @@ This is optional and requires Expo account/project setup and signing choices. Do
 
 ## Remaining submission work
 
-Complete the remaining checks in the manual guide, review the official assignment brief, record the video using [DEMO_GUIDE.md](DEMO_GUIDE.md), and prepare with [VIVA_GUIDE.md](VIVA_GUIDE.md). The guide targets at most three minutes; confirm the official duration, filename and submission format. Review the Key decisions drafts and complete the truthful human-review entry in [AI_USAGE.md](AI_USAGE.md), including your own account of the student-discovered identity issue documented there; the coding agent performed that edit. No video, official score or student explanation has been fabricated.
+Complete the remaining checks in the manual guide, review the official assignment brief, record the video using [DEMO_GUIDE.md](DEMO_GUIDE.md), and prepare with [VIVA_GUIDE.md](VIVA_GUIDE.md). The guide targets at most three minutes; confirm the official duration, filename and submission format. Supply your own wording for decision 4 (SecureStore and AsyncStorage) and complete the truthful human-review entry in [AI_USAGE.md](AI_USAGE.md), including your own account of the student-discovered identity issue documented there; the coding agent performed that edit. No video, official score or student explanation has been fabricated.

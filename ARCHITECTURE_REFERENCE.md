@@ -1,6 +1,6 @@
 # Key decisions: technical reference for student review
 
-This source-based reference checks the four existing README drafts. It is not the student's personal explanation and does not complete the own-words requirement. The README drafts and warning remain unchanged.
+This source-based reference covers the four README decisions. The student has supplied personal wording for decisions 1-3; decision 4 remains a draft awaiting student wording. This reference is technical review material, not the student's personal explanation or a completion of the remaining own-words requirement.
 
 ## 1. Redux Toolkit and RTK Query
 
@@ -36,4 +36,4 @@ This separates credentials from reusable non-sensitive state and supports accoun
 
 ## Required student work
 
-Write the four decisions in your own words after reviewing the linked source. Describe what you understand and an actual ArenaX example; do not claim independent design/coding work that was AI-assisted. The personal correction explanation and any direct human code edit required by the official brief remain separate pending items in AI_USAGE.md.
+Supply decision 4 in your own words after reviewing the linked source; decisions 1-3 have already been supplied by the student. Describe what you understand and an actual ArenaX example; do not claim independent design/coding work that was AI-assisted. The personal correction explanation and any direct human code edit required by the official brief remain separate pending items in AI_USAGE.md.

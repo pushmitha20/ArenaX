@@ -1,5 +1,9 @@
 # ArenaX final verification
 
+## Student-written decisions follow-up
+
+The student supplied decisions 1-3, covering Redux Toolkit/RTK Query, feature architecture and 400 ms local Smart Search with league chips. README incorporates that wording with paragraph formatting. Decision 4 (SecureStore and AsyncStorage) retains the draft warning. The personal correction explanation remains pending. The earlier four-draft preservation check below describes the state before this student-supplied update.
+
 ## Final documentation preparation checks - 12 December 2026
 
 Codex performed this repository/automated verification; it did not repeat the student's physical-device tests.

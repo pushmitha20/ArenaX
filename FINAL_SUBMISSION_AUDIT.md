@@ -12,7 +12,7 @@ This documentation follow-up began on clean `main` at 74 commits (`905a4e9`), wi
 
 No official assignment PDF or other official brief was found in the workspace. The checklist maps the supplied requirements and cannot certify full rubric compliance. Implementation and tests support the authentication, validation, native token-storage adapter, protected native-stack/tab navigation, real sports API, ID-only independent Details, request/empty states, Redux state, favourites, 400 ms Smart Search, league chips, shared UI/theme, TypeScript and regression-test requirements. Native restoration evidence is student-performed on the documented Android device. iOS, screen readers, landscape, dynamic text and exhaustive keyboard/layout/contrast review remain unverified.
 
-Four draft Key decisions remain for the student to rewrite; [ARCHITECTURE_REFERENCE.md](ARCHITECTURE_REFERENCE.md) verifies their implementation details and examples. Tool use is declared in AI_USAGE.md. The real identity issue is recorded with student discovery and coding-agent edit attribution. A personally written correction explanation, and direct human modification if the official brief requires it, remain pending. No final video or student explanation is claimed complete.
+The student supplied decisions 1-3, now incorporated in README; decision 4 (SecureStore/AsyncStorage) still awaits student wording; [ARCHITECTURE_REFERENCE.md](ARCHITECTURE_REFERENCE.md) verifies their implementation details and examples. Tool use is declared in AI_USAGE.md. The real identity issue is recorded with student discovery and coding-agent edit attribution. A personally written correction explanation, and direct human modification if the official brief requires it, remain pending. The final video, decision 4 and personal correction explanation are not claimed complete.
 
 Current follow-up checks: `npm run check` passed (TypeScript, ESLint, 138 Jest tests / 13 suites); formatting passed. Expo Doctor initially hit sandbox `spawn EPERM`, then passed 20/20 with approved access. All 14 PNGs and 79 relative documentation/image references validated. See VERIFICATION.md for exact scope. Application source, dependencies and images are unchanged.
 
@@ -86,7 +86,7 @@ No application source under `src/` or `__tests__/` was changed. Working function
 
 README contains: overview, assignment table, stack, install and exact commands (`npm ci`, `npm start`, `npm run android|ios|web`), demo credentials, simulated registration, native secure persistence, browser memory-only limitation, TheSportsDB limits, architecture and folder tree, Redux/RTK Query, Smart Search, favourites persistence, dark mode, test commands, Key decisions, screenshots.
 
-**Key decisions** (Redux Toolkit + RTK Query, feature architecture, debounced local search, SecureStore vs AsyncStorage) are technically accurate but are AI-drafted. The student must rewrite them in their own words. Also review `DEMO_GUIDE.md` narration and `VIVA_GUIDE.md`.
+**Key decisions:** student wording is supplied for Redux Toolkit + RTK Query, feature architecture, and debounced Smart Search/filter chips. SecureStore vs AsyncStorage remains an AI-drafted reference awaiting student wording. The own-words requirement remains partially complete. Also review `DEMO_GUIDE.md` narration and `VIVA_GUIDE.md`.
 
 **Screenshots (updated 12 December 2026).** All 14 actual native PNGs are supplied from Samsung Galaxy A12, Android, Expo Go, captured 12 December 2026. They decode at 720 x 1600 and have been visually reviewed. The [screenshot index](docs/screenshots/README.md) records every filename; the README gallery covers Login, Registration, Home, team listing, Details/facts, Favourites/empty state, Smart Search/no results, and Light/Dark appearance. All image paths are relative. The 12 obsolete browser JPEGs were removed after native replacement validation.
 
@@ -101,7 +101,7 @@ Native screenshot delivery is complete. Still images alone do not verify restart
 | Public repository confirmed; review and approved publication of final local commits                                                 | Public verified; final synchronization pending |
 | Android 12 / Expo Go 58.0.5 and Settings force-stop restoration                                                                     | PASSED (student-performed)                     |
 | Native screenshots (14 PNGs; see screenshot index)                                                                                  | READY                                          |
-| Rewrite Key decisions and demo narration in own words                                                                               | REQUIRES STUDENT ACTION                        |
+| Supply decision 4 in own words and review/rewrite demo narration                                                                    | REQUIRES STUDENT ACTION                        |
 | AI_USAGE: student tool roles and identity issue recorded; personally written correction explanation/direct edit evidence pending    | REQUIRES STUDENT ACTION                        |
 | Record and submit video (at most 3 minutes) and confirm the official format                                                         | REQUIRES STUDENT ACTION                        |
 | iOS, TalkBack/VoiceOver, landscape, large text, keyboard avoidance details                                                          | NOT VERIFIED                                   |
@@ -110,7 +110,7 @@ Native screenshot delivery is complete. Still images alone do not verify restart
 
 ## Mandatory missing deliverables
 
-Video, approved push/final remote verification, student-written Key decisions and personal correction explanation; direct human edit evidence if required by the official brief. Native screenshots, confirmed device configuration, student-performed force-stop results and factual tool declaration are complete.
+Video, approved push/final remote verification, student-written decision 4 and personal correction explanation; direct human edit evidence if required by the official brief. Native screenshots, confirmed device configuration, student-performed force-stop results and factual tool declaration are complete.
 
 ## Historical GitHub Copilot commit handover
 
@@ -133,7 +133,7 @@ After the student is satisfied with the Key decisions and AI entries, those edit
 1. `npm ci`, then `npm run check` and `npm run doctor` on your machine; start `npm start` and do one login, favourite and search on the Galaxy A12.
 2. Review the confirmed Android 12 / Expo Go 58.0.5 physical-device record in `MANUAL_TEST_GUIDE.md`.
 3. Review the supplied 14 native screenshots and completed README gallery; retain the separate persistence testing record.
-4. Rewrite the Key decisions; complete the AI_USAGE entries truthfully.
+4. Supply your own decision 4 explanation; complete the personal correction explanation in AI_USAGE truthfully.
 5. Review the final local documentation commits; push only after explicit approval and verify final remote synchronization. Repository visibility is already confirmed public.
 6. Record the video (Part 1 about 1 minute, Part 2 about 2 minutes, total at most 3) and confirm the official format.
 7. Cross-check the official brief and submit before 13 December 2026, 11:59 PM.
