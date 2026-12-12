@@ -115,7 +115,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
             <AppTextInput
               label="Smart Search"
               icon="search"
-              placeholder="Your next team is out there"
+              placeholder="Search teams, countries or leagues"
               value={query}
               onChangeText={setQuery}
               autoCapitalize="none"
@@ -123,7 +123,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
               autoComplete="off"
               returnKeyType="search"
               submitBehavior="blurAndSubmit"
-              hint="Search team names, country or league within this league’s available teams. Results update after 400 ms."
+              hint="Search within your selected league."
               trailing={
                 query ? (
                   <IconButton
