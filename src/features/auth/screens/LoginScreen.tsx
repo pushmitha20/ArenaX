@@ -11,6 +11,7 @@ import { authActions } from '../store/authSlice';
 import { DEMO_ACCOUNT } from '../api/authApi';
 import { loginSchema, type LoginValues } from '../validation/authSchemas';
 import { AuthBrand } from '../components/AuthBrand';
+import { RegistrationSuccessBanner } from '../components/RegistrationSuccessBanner';
 import { AppText } from '../../../shared/components/AppText';
 import { AppButton } from '../../../shared/components/AppButton';
 import { AppTextInput } from '../../../shared/components/AppTextInput';
@@ -53,13 +54,9 @@ export function LoginScreen({
         <AppText tone="secondary">Welcome back. Your next discovery is waiting.</AppText>
       </View>
       {route.params?.registrationSimulated && (
-        <Surface>
-          <AppText variant="heading">Demo registration complete</AppText>
-          <AppText accessibilityLiveRegion="polite">
-            DummyJSON simulated your registration. No permanent account was created, so your new
-            credentials cannot sign in. Choose "Use public demo credentials" below, then Sign In.
-          </AppText>
-        </Surface>
+        <RegistrationSuccessBanner
+          onDismiss={() => navigation.setParams({ registrationSimulated: undefined })}
+        />
       )}
       <Surface style={{ gap: t.spacing.md, padding: t.spacing.lg }}>
         <View>
