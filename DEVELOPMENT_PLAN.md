@@ -6,13 +6,13 @@ The implementation follows the user's successive phase requests. In the supplied
 
 ## Five phases
 
-| Phase                                  | Actual work                                                                                                                                                                                   | Delivery status                                                                                 |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 1. Foundation                          | Expo/strict TypeScript, feature architecture, React Navigation native stacks/tabs, Redux/RTK Query setup, theme tokens and shared components, tooling and documentation                       | Implemented; previous history retained                                                          |
-| 2. Authentication                      | Real DummyJSON login/me/refresh, simulated registration with explicit explanation, RHF/Zod validation, secure native sessions, browser memory sessions, root protection, profile and logout   | Implemented; native storage/device restart checks still need device evidence                    |
-| 3. Sports discovery                    | Verified free TheSportsDB endpoints and five leagues, normalized models, RTK Query caching/errors, FlatList Home, independent Details and optional venue lookup                               | Implemented; live API/browser and automated verification recorded                               |
-| 4. Favourites, Smart Search, dark mode | Account-specific saved summaries, hydration/write guards, corruption/save recovery, synchronized screens, 400 ms local search, working league chips, System default and persistent appearance | Implemented; automated tests and browser restoration evidence recorded; native matrix pending   |
-| 5. Quality and submission preparation  | Functional/source review, screen-state regressions, dependency checks, web/Hermes exports, actual browser screenshots, checklist and manual/demo/viva guides, optional APK profile            | Engineering handover implemented; student review, native QA, final video and submission pending |
+| Phase                                  | Actual work                                                                                                                                                                                   | Delivery status                                                                      |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 1. Foundation                          | Expo/strict TypeScript, feature architecture, React Navigation native stacks/tabs, Redux/RTK Query setup, theme tokens and shared components, tooling and documentation                       | Implemented; previous history retained                                               |
+| 2. Authentication                      | Real DummyJSON login/me/refresh, simulated registration with explicit explanation, RHF/Zod validation, secure native sessions, browser memory sessions, root protection, profile and logout   | Implemented; native storage/device restart checks still need device evidence         |
+| 3. Sports discovery                    | Verified free TheSportsDB endpoints and five leagues, normalized models, RTK Query caching/errors, FlatList Home, independent Details and optional venue lookup                               | Implemented; live API/browser and automated verification recorded                    |
+| 4. Favourites, Smart Search, dark mode | Account-specific saved summaries, hydration/write guards, corruption/save recovery, synchronized screens, 400 ms local search, working league chips, System default and persistent appearance | Implemented; Android passes student-reported; dated native evidence incomplete       |
+| 5. Quality and submission preparation  | Functional/source review, screen-state regressions, dependency checks, web/Hermes exports, actual browser screenshots, checklist and manual/demo/viva guides, optional APK profile            | Audit completed; student review, native evidence, final video and submission pending |
 
 ## Architectural decisions retained
 
@@ -48,12 +48,12 @@ Appearance already persisted through a serialized service; the final implementat
 
 ## Phase 5 verification and remaining work
 
-- Final code checks: strict TypeScript and ESLint passed; **108 tests in 11 suites** passed; formatting passed.
-- Expo Doctor **20/20** and SDK dependency compatibility passed. Final web and Android Hermes exports succeeded. No APK build or installed-device launch is claimed.
+- Current audit code checks, 12 December 2026: strict TypeScript and ESLint passed; **138 tests in 13 suites** passed; formatting passed.
+- The audit found Expo `58.1.2` installed where `~58.1.3` is expected; `npx expo install --fix` corrected it and Expo Doctor now passes **20/20**. Web and Android Hermes exports succeeded. No APK build or auditor device launch is claimed.
 - Actual desktop captures are under `docs/screenshots/`; no native screenshots were fabricated. Browser review covered real login, discovery, Details, favourite selection/collection, search/no-match/clear, league switch, dark mode and restoration.
-- No Android emulator tools were available and no Android/iOS device test ran. `MANUAL_TEST_GUIDE.md` supplies the remaining native matrix, force-quit, isolation, accessibility and screenshot steps.
+- The student reports Android Expo Go passes for the principal flows, persistence and account isolation. The auditor did not repeat native tests. Device (Samsung Galaxy A12) and date (12 December 2026) were supplied; Android/Expo Go versions and force-stop details are awaiting student confirmation, as are native screenshots. iOS and detailed accessibility/layout checks are unverified. See `MANUAL_TEST_GUIDE.md`.
 - `DEMO_GUIDE.md` provides a maximum three-minute plan; `VIVA_GUIDE.md` provides 30 implementation-based questions. These are preparation materials, not evidence of a recorded video or student understanding.
-- `AI_USAGE.md` records assistance and leaves genuine student review/correction pending. Student must review the official brief, perform native QA, record the video and submit their work.
+- `AI_USAGE.md` records assistance and leaves genuine student review/correction pending. Student must review the official brief, complete native evidence and outstanding checks, record the video and submit their work.
 - `eas.json` prepares an optional preview APK profile. No cloud build, source upload, repository publication or release was performed.
 
 See `VERIFICATION.md` for exact commands and environment limitations and `git log --oneline` for the preserved feature-based history.
