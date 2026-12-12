@@ -9,7 +9,7 @@ A sports discovery app for **University of Moratuwa, IN3210 - Mobile Application
 | Compulsory twist | **Smart Search**         |
 | Selected bonus   | **Persistent dark mode** |
 
-ArenaX connects to real public APIs, lets you browse teams from five sports, opens independent team profiles and saves a separate collection for each signed-in account. The student reports Android Expo Go testing on a Samsung Galaxy A12 on 12 December 2026; Android/Expo Go versions, force-stop method, native screenshots, student review and the final video remain submission tasks. See [FINAL_SUBMISSION_AUDIT.md](FINAL_SUBMISSION_AUDIT.md) for the 12 December 2026 readiness audit.
+ArenaX connects to real public APIs, lets you browse teams from five sports, opens independent team profiles and saves a separate collection for each signed-in account. The student reports Android Expo Go testing on a Samsung Galaxy A12 on 12 December 2026; Android/Expo Go versions, force-stop method, student review and the final video remain submission tasks. See [FINAL_SUBMISSION_AUDIT.md](FINAL_SUBMISSION_AUDIT.md) for the 12 December 2026 readiness audit.
 
 ## Features
 
@@ -105,7 +105,7 @@ src/
     theme/            Central palettes, typography, spacing and sizing
 __tests__/            API, session, persistence, search, navigation and UI regressions
 scripts/              Optional live API contract probe
-docs/screenshots/     Actual desktop-browser captures
+docs/screenshots/     Actual native Android captures
 ```
 
 Startup restores appearance and validates the native session before exposing navigation. Signed-out users see Login/Register; authenticated users see Home, Favourites and Profile. Each discovery stack opens Details with **`{ teamId: string }` only**. Login cannot be reached with Back after sign-in, and logout unmounts protected routes. Details has a safe fallback to discovery if no previous route exists.
@@ -148,23 +148,45 @@ npm run export:android -- --output-dir artifacts/submission-android
 
 The 12 December 2026 audit independently passed `npm run check`: **13 suites and 138 tests**, TypeScript and ESLint. Formatting and current web/Android Hermes exports also passed. The audit found Expo `58.1.2` installed where SDK 58 expects `~58.1.3`; it was updated with `npx expo install --fix`, after which Expo Doctor passes **20/20** and `npx expo install --check` is clean. Export is a bundle check, not an APK install. Tests mock network/native services and cover failure paths, storage races, account isolation, debounce timing, image fallback and protected navigation.
 
-See [VERIFICATION.md](VERIFICATION.md) for evidence, [ASSIGNMENT_CHECKLIST.md](ASSIGNMENT_CHECKLIST.md) for the supplied marking criteria, and [MANUAL_TEST_GUIDE.md](MANUAL_TEST_GUIDE.md) for the device record. The student reports Android Expo Go passes for login/registration, Smart Search, league filters, Details refresh/back, session/favourites/dark-mode persistence and Emily/Michael account isolation. These were not independently repeated by the auditor. The device (Samsung Galaxy A12) and test date (12 December 2026) were supplied by the student; the Android version, Expo Go version and force-stop method are awaiting student confirmation. iOS, keyboard/accessibility checks and native screenshots remain unverified.
+See [VERIFICATION.md](VERIFICATION.md) for evidence, [ASSIGNMENT_CHECKLIST.md](ASSIGNMENT_CHECKLIST.md) for the supplied marking criteria, and [MANUAL_TEST_GUIDE.md](MANUAL_TEST_GUIDE.md) for the device record. The student reports Android Expo Go passes for login/registration, Smart Search, league filters, Details refresh/back, session/favourites/dark-mode persistence and Emily/Michael account isolation. These were not independently repeated by the auditor. The device (Samsung Galaxy A12) and test date (12 December 2026) were supplied by the student; the Android version, Expo Go version and force-stop method are awaiting student confirmation. The 14 native Android screenshots are supplied and reviewed; iOS and keyboard/accessibility checks remain unverified.
 
 ## Screenshots
 
-These are **desktop Chrome captures recorded on 10 December 2026**, not proof of native testing. They predate the current Login, Home, search and favourite-control changes. Retain them as historical evidence or replace them with genuine captures of the final version. Some screens are scrolled to show the relevant content.
+Actual native application captures from **Samsung Galaxy A12 / Android / Expo Go / 12 December 2026**. The five required screen categories and dark-mode bonus are shown below. Screenshots show UI states; they do not alone prove persistence across restarts. [All 14 captures and capture details](docs/screenshots/README.md).
 
-| Screen        | Actual capture                                                                                                                                                                             | Native capture still required              |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
-| Login         | [Login](docs/screenshots/login-web.jpg)                                                                                                                                                    | `docs/screenshots/login-native.png`        |
-| Home          | [Discovery cards](docs/screenshots/home-web.jpg)                                                                                                                                           | `docs/screenshots/home-native.png`         |
-| Team Details  | [Team hero](docs/screenshots/team-details-web.jpg), [facts](docs/screenshots/team-facts-web.jpg)                                                                                           | `docs/screenshots/team-details-native.png` |
-| Favourites    | [Saved collection](docs/screenshots/favourites-web.jpg)                                                                                                                                    | `docs/screenshots/favourites-native.png`   |
-| Smart Search  | [Filtered result](docs/screenshots/smart-search-web.jpg), [no matches](docs/screenshots/search-empty-web.jpg)                                                                              | `docs/screenshots/smart-search-native.png` |
-| League filter | [NBA results](docs/screenshots/league-filter-web.jpg)                                                                                                                                      | Optional extra                             |
-| Dark mode     | [Profile](docs/screenshots/profile-dark-web.jpg), [restored Login](docs/screenshots/login-dark-restored-web.jpg), [restored collection](docs/screenshots/favourites-restored-dark-web.jpg) | `docs/screenshots/dark-mode-native.png`    |
+### Authentication
 
-Use the matching steps in the manual guide, take a phone screenshot using the device controls, copy it to the expected path above, then record device/OS/date. Those native filenames are instructions, not files claimed to exist.
+| Login                                                                            | Registration                                                                               |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| <img src="docs/screenshots/login-native.png" alt="Login on Android" width="240"> | <img src="docs/screenshots/register-native.png" alt="Registration on Android" width="240"> |
+
+### Sports Discovery
+
+| Home                                                                           | Team listing                                                                                 |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/home-native.png" alt="Home on Android" width="240"> | <img src="docs/screenshots/home-teams-native.png" alt="Team listing on Android" width="240"> |
+
+| Team Details                                                                                   | Team facts                                                                                 |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| <img src="docs/screenshots/team-details-native.png" alt="Team Details on Android" width="240"> | <img src="docs/screenshots/team-facts-native.png" alt="Team facts on Android" width="240"> |
+
+### Favourites
+
+| Saved favourites                                                                                 | Empty favourites state                                                                                       |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| <img src="docs/screenshots/favourites-native.png" alt="Saved favourites on Android" width="240"> | <img src="docs/screenshots/favourites-empty-native.png" alt="Empty favourites state on Android" width="240"> |
+
+### Smart Search
+
+| Filtered search results                                                                                   | No-results state                                                                                   |
+| --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/smart-search-native.png" alt="Filtered search results on Android" width="240"> | <img src="docs/screenshots/search-empty-native.png" alt="No-results state on Android" width="240"> |
+
+### Appearance
+
+| Light mode                                                                                 | Dark mode                                                                                |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/light-mode-native.png" alt="Light mode on Android" width="240"> | <img src="docs/screenshots/dark-mode-native.png" alt="Dark mode on Android" width="240"> |
 
 ## Key decisions - drafts for student review
 
@@ -189,9 +211,9 @@ This is optional and requires Expo account/project setup and signing choices. Do
 
 - DummyJSON registration is simulated and browser authentication is memory-only, as explained above.
 - TheSportsDB's free data is capped, rate-limited and sometimes incomplete; search covers only the selected available dataset.
-- Android Expo Go QA (Samsung Galaxy A12, 12 December 2026) is student-reported; Android/Expo Go versions, force-stop details and native captures are absent. iOS and full accessibility/device-layout coverage are unverified. The APK profile is prepared, but no APK was built or uploaded.
+- Android Expo Go QA (Samsung Galaxy A12, 12 December 2026) is student-reported; Android/Expo Go versions and force-stop details await confirmation; 14 native captures are supplied. iOS and full accessibility/device-layout coverage are unverified. The APK profile is prepared, but no APK was built or uploaded.
 - The registry-backed audit on 12 December 2026 reports **22 moderate, 0 high and 0 critical** findings. Expo compatibility passes after the patch update. No forced SDK/toolchain downgrade was applied; review compatible upstream fixes before a release. See the verification report.
 
 ## Remaining submission work
 
-Complete the native evidence record (Android/Expo Go versions, force-stop method) and missing checks in the manual guide, capture the native screenshots, review the official assignment brief, record the video using [DEMO_GUIDE.md](DEMO_GUIDE.md), and prepare with [VIVA_GUIDE.md](VIVA_GUIDE.md). The guide targets at most three minutes; confirm the official duration, filename and submission format. Review the Key decisions drafts and complete the truthful human-review entry in [AI_USAGE.md](AI_USAGE.md), including a genuine correction only if one actually occurred. No video, official score, native evidence or student explanation has been fabricated.
+Complete the native evidence record (Android/Expo Go versions, force-stop method) and missing checks in the manual guide, review the official assignment brief, record the video using [DEMO_GUIDE.md](DEMO_GUIDE.md), and prepare with [VIVA_GUIDE.md](VIVA_GUIDE.md). The guide targets at most three minutes; confirm the official duration, filename and submission format. Review the Key decisions drafts and complete the truthful human-review entry in [AI_USAGE.md](AI_USAGE.md), including a genuine correction only if one actually occurred. No video, official score or student explanation has been fabricated.
