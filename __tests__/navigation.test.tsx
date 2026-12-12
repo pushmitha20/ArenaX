@@ -95,7 +95,7 @@ async function login() {
   fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
   await screen.findByText('Find your next favourite.');
 }
-async function registerSuccessfully(registrationResponse: unknown = simulatedUser) {
+async function fillDemoRegistration() {
   await screen.findByText('Welcome to ArenaX');
   fireEvent.press(screen.getByRole('button', { name: 'Try demo registration' }));
   await screen.findByText('Demo registration');
@@ -108,6 +108,9 @@ async function registerSuccessfully(registrationResponse: unknown = simulatedUse
     ['Confirm password', simulatedPassword],
   ])
     fireEvent.changeText(screen.getByLabelText(label!), value!);
+}
+async function registerSuccessfully(registrationResponse: unknown = simulatedUser) {
+  await fillDemoRegistration();
   fetchMock.mockResolvedValueOnce(response(registrationResponse, 201));
   fireEvent.press(screen.getByRole('button', { name: 'Submit demo registration' }));
   await screen.findByText('Demo registration complete');
@@ -130,6 +133,9 @@ it('keeps simulated registration and rejected login signed out until explicit de
   fetchMock.mockResolvedValueOnce(response({ message: 'Invalid credentials' }, 400));
   fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
   await screen.findByText('Incorrect username or password.');
+  expect(
+    screen.getByText('No permanent account was created. Sign in with the public demo account.'),
+  ).toBeTruthy();
   expect(store.getState().auth).toMatchObject({ status: 'signedOut', user: null });
   expect(secureSession.write).not.toHaveBeenCalled();
   expect(screen.queryByText('Find your next favourite.')).toBeNull();
@@ -322,6 +328,8 @@ it('validates empty login fields without making an API request', async () => {
 it('toggles password visibility and shows incorrect-credential errors', async () => {
   const store = renderApplication();
   await screen.findByText('Welcome to ArenaX');
+  expect(screen.getByText('Sign in with an existing DummyJSON account.')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Create an account' })).toBeNull();
   expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(true);
   fireEvent.press(screen.getByRole('button', { name: 'Show password' }));
   expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(false);
@@ -330,7 +338,79 @@ it('toggles password visibility and shows incorrect-credential errors', async ()
   fetchMock.mockResolvedValueOnce(response({ message: 'Invalid credentials' }, 400));
   fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
   await screen.findByText('Incorrect username or password.');
+  expect(screen.queryByText('Demo registration complete')).toBeNull();
+  expect(screen.queryByText(/No permanent account/)).toBeNull();
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect(secureSession.write).not.toHaveBeenCalled();
   expect(store.getState().auth.status).toBe('signedOut');
+});
+it.each([
+  [
+    'network failure',
+    () => Promise.reject(new Error('raw transport secret')),
+    'Could not connect to DummyJSON. Check your internet connection and try again.',
+  ],
+  [
+    'server failure',
+    async () => response({ message: 'raw server secret' }, 503),
+    'DummyJSON is temporarily unavailable. Please try again later.',
+  ],
+  [
+    'malformed response',
+    async () => response({ accessToken: 'incomplete-response' }),
+    'DummyJSON returned an unexpected response. Please try again.',
+  ],
+] as const)(
+  'preserves genuine %s feedback without suggesting registration caused it',
+  async (_kind, result, message) => {
+    const store = renderApplication();
+    await screen.findByText('Welcome to ArenaX');
+    fireEvent.press(screen.getByRole('button', { name: 'Use public demo credentials' }));
+    fetchMock.mockImplementationOnce(result);
+    fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
+    await screen.findByText(message);
+    expect(screen.queryByText('Incorrect username or password.')).toBeNull();
+    expect(screen.queryByText('Demo registration complete')).toBeNull();
+    expect(screen.queryByText(/No permanent account/)).toBeNull();
+    expect(store.getState().auth).toMatchObject({ status: 'signedOut', user: null });
+    expect(secureSession.write).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  },
+);
+it('explains simulation before submission and keeps rejected registration on its form', async () => {
+  const store = renderApplication();
+  await fillDemoRegistration();
+  expect(
+    screen.getByText(
+      'Registration is simulated. No permanent account is created, so these credentials cannot sign in.',
+    ),
+  ).toBeTruthy();
+  expect(screen.queryByText('Create your account')).toBeNull();
+  fetchMock.mockResolvedValueOnce(response({ message: 'raw failure' }, 503));
+  fireEvent.press(screen.getByRole('button', { name: 'Submit demo registration' }));
+  await screen.findByText('DummyJSON is temporarily unavailable. Please try again later.');
+  expect(screen.getByText('Demo registration')).toBeTruthy();
+  expect(screen.queryByText('Demo registration complete')).toBeNull();
+  expect(store.getState().auth).toMatchObject({ status: 'signedOut', user: null });
+  expect(secureSession.write).not.toHaveBeenCalled();
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect(fetchMock.mock.calls[0][0]).toBe('https://dummyjson.com/users/add');
+});
+it('keeps dismissed registration guidance out of later credential errors', async () => {
+  const store = renderApplication();
+  await registerSuccessfully();
+  fireEvent.press(screen.getByRole('button', { name: 'Dismiss success notification' }));
+  fireEvent.changeText(screen.getByLabelText('Username'), simulatedUser.username);
+  fireEvent.changeText(screen.getByLabelText('Password'), simulatedPassword);
+  fetchMock.mockResolvedValueOnce(response({ message: 'Invalid credentials' }, 401));
+  fireEvent.press(screen.getByRole('button', { name: 'Sign In' }));
+  await screen.findByText('Incorrect username or password.');
+  expect(screen.queryByText('Demo registration complete')).toBeNull();
+  expect(screen.queryByText(/No permanent account/)).toBeNull();
+  expect(store.getState().auth).toMatchObject({ status: 'signedOut', user: null });
+  expect(secureSession.write).not.toHaveBeenCalled();
+  expect(screen.getByLabelText('Username').props.value).toBe(simulatedUser.username);
+  expect(fetchMock).toHaveBeenCalledTimes(2);
 });
 it('validates registration and explains the successful simulated response on Login', async () => {
   const store = renderApplication();
